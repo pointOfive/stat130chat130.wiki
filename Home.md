@@ -2,5 +2,5 @@ Click the [00 STA130 Course Wiki-Textbook](https://github.com/pointOfive/stat130
 
 - This material, as well as MarkDown conversions of other course documents are stored at https://github.com/pointOfive/chat130 for the purposes of creating custom STA130 ChatBots using https://notebooklm.google/.
 
-- At the moment, this process is manual and students must upload individual files into a https://notebooklm.google/ "notebook" (associated with a gmail account) to create a custom STA130 ChatBot which answers questions based on the materials of the course. 
+- At the moment, this process is manual and students must download and upload individual files (or provide direct links to files) within a https://notebooklm.google/ "notebook" (associated with a gmail account) in order to create a custom STA130 ChatBot which answers questions based on the materials of the course. 
 - While the STA130 instructional team does not currently provide a "notebook sharing" service, we encourage students to share created notebooks with each other.
