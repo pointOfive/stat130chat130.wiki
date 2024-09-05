@@ -24,10 +24,9 @@
 
 > Topic numbers below correspond to extensions of topic items above.
 
-2\. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (and return vs side-effect)\
+2\. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
 3\. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)\
-5\.\
-___ i. [_.dtypes_ and _.astype()_](01-Data-Summarization#pandas-column-data-types)\
+5\. _ i. [_.dtypes_ and _.astype()_](01-Data-Summarization#pandas-column-data-types)\
 ___ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations) 
 
 **LEC New Topics**
@@ -48,7 +47,7 @@ ___ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-
 **TUT/HW Topics**
 
 1. first data types... [_tuple_](02-Coding#Types-II), [_list_](02-Coding#Types-II), [_dict_](02-Coding#Types-II)
-2. another key data type... [_np.array_](02-Coding#np.array) [and _np.random.choice_]
+2. another key data type... [_np.array_](02-Coding#np.array) (and `np.random.choice`)
 3. loops... [_for i in range(n):_](02-Coding#for-loops) and [_print()_](02-Coding#for-loops)
 4. logical flow control... with [_if_](02-Coding#Logical-Flow-Control) and [_else_](02-Coding#Logical-Flow-Control)
     1. [_try-except_ blocks](02-Coding#Logical-Flow-Control)
@@ -148,7 +147,7 @@ ___ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-
 **TUT/HW Topics**
 
 1. [null and alternative hypotheses](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
-2. the sampling distribution under the null 
+2. the sampling distribution under the null
     1. one sample "difference" hypothesis tests with a "no effect" null
 3. [p-values](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#p-values)
 4. [one- or two-sided hypothesis tests](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#One-or-Two-Sided Hypothesis-Tests)
