@@ -1,43 +1,45 @@
 # 00 Tools
 
-1. [GitHub](https://github.com/pointOfive/STA130_ChatGPT/blob/main/README.md)
-2. [UofT Jupyterhub](https://datatools.utoronto.ca) (or[google collab](https://colab.research.google.com/)) `.ipynb` notebook files
-3. [Copilot](https://copilot.microsoft.com/) (or [ChatGPT](https://chat.openai.com/))
-4. Course [wiki-textbook](https://github.com/pointOfive/STA130_ChatGPT/wiki/)
+1. [UofT Jupyterhub](https://datatools.utoronto.ca) (classic notebook, jupyterhub, or [google colab](https://colab.research.google.com/) are all fine) `.ipynb` notebook files
+2. [ChatGPT](https://chat.openai.com/) (or [Copilot](https://copilot.microsoft.com/)) "vanilla" ChatBots
+3. Course [GitHub](https://github.com/pointOfive/stat130chat130/blob/main/README.md)
+4. Course [wiki-textbook](https://github.com/pointOfive/stat130chat130/wiki/)
+5. Course [Quercus Homepage](https://q.utoronto.ca/courses/354091/)
+6. Course [Piazza Discussion Board](https://piazza.com/utoronto.ca/fall2024/sta130)
 
 
 # Week 01 Data Summarization
 
 **TUT/HW Topics**
 
-1. importing libraries... like [`pandas`](01-Data-Summarization#import)
-2. loading data... with [`pd.read_csv()`](01-Data-Summarization#read_csv)
-3. counting missing values... with [`df.isna.sum()`](01-Data-Summarization#Missingness-I)
-4. observations (rows) and variables (columns)... [`df.shape`](01-Data-Summarization#Variables-and-Observations) and [`df.columns`](01-Data-Summarization#Variables-and-Observations)
-5. numeric versus non-numeric... [`df.describe()`](01-Data-Summarization#Types-I) and [`df.value_counts()`](01-Data-Summarization#Types-I)
-6. removing missing data... with [`df.dropna()`](01-Data-Summarization#Missingness-II) and [`del df['col']`](01-Data-Summarization#Missingness-II)
-7. grouping and aggregation.... with [`df.groupby("col1")["col2"].describe()`](01-Data-Summarization#Grouping-and-Aggregation)
+1. importing libraries... like [_pandas_](01-Data-Summarization#import)
+2. loading data... with [_pd.read_csv()_](01-Data-Summarization#read_csv)
+3. counting missing values... with [_df.isna.sum()_](01-Data-Summarization#Missingness-I)
+4. observations (rows) and variables (columns)... [_df.shape_](01-Data-Summarization#Variables-and-Observations) and [_df.columns_](01-Data-Summarization#Variables-and-Observations)
+5. numeric versus non-numeric... [_df.describe()_](01-Data-Summarization#Types-I) and [_df.value_counts()_](01-Data-Summarization#Types-I)
+6. removing missing data... with [_df.dropna()_](01-Data-Summarization#Missingness-II) and [_del df['col']_](01-Data-Summarization#Missingness-II)
+7. grouping and aggregation.... with [_df.groupby("col1")["col2"].describe()_](01-Data-Summarization#Grouping-and-Aggregation)
 
 **LEC Extensions**
 
-2. [function/method arguments](01-Data-Summarization#functionmethod-arguments)
-    1. ~function side-effects~
-3. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)
-5. 
-    1. [`.dtypes` and `.astype()`](01-Data-Summarization#pandas-column-data-types)
-    2. dictionary `dict()` objects
-    3. statistic calculation functions
+> Topic numbers below correspond to extensions of topic items above.
+
+2\. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (and return vs side-effect)\
+3\. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)\
+5\.\
+___ i. [_.dtypes_ and _.astype()_](01-Data-Summarization#pandas-column-data-types)\
+___ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations) 
 
 **LEC New Topics**
 
-1. sorting and (0-based) indexing
-2. subsetting and boolean selection
+1. [sorting and (0-based) indexing](01-Data-Summarization#sorting-and-iloc-indexing)
+2. [subsetting via conditionals and boolean selection](01-Data-Summarization#logical-conditionals-boolean-selectionsubsetting-and-loc-indexing-v2)
 
 **Out of Scope**
 
 1. Material covered in future weeks
 2. Anything not substantively addressed above...
-3. ...such as how to handle missing values using more advanced techniques that don't just "ignore" or "remove" them (for example by filling or imputing the missing values and assumption required when doing so)
+3. ...such as how to handle missing values using more advanced techniques that don't just "ignore" or "remove" them (for example by filling or imputing the missing values and the assumptions required when doing so...)
 4. ...further "data wrangling topics" such as "joining" and "merging"; "pivoting", "wide to long", and "tidy" data formats; etc.
 
 
@@ -45,26 +47,26 @@
 
 **TUT/HW Topics**
 
-1. first data types... [`tuple`](02-Coding#Types-II), [`list`](02-Coding#Types-II), [`dict`](02-Coding#Types-II)
-2. another key data type... [`np.array`](02-Coding#np.array) [and `np.random.choice`]
-3. loops... [`for i in range(n)`](02-Coding#for-loops) and [`print()`](02-Coding#for-loops)
-4. logical flow control... with [`if`](02-Coding#Logical-Flow-Control)/[`else`](02-Coding#Logical-Flow-Control)
-    1. [`try-except` blocks](02-Coding#Logical-Flow-Control)
+1. first data types... [_tuple_](02-Coding#Types-II), [_list_](02-Coding#Types-II), [_dict_](02-Coding#Types-II)
+2. another key data type... [_np.array_](02-Coding#np.array) [and _np.random.choice_]
+3. loops... [_for i in range(n):_](02-Coding#for-loops) and [_print()_](02-Coding#for-loops)
+4. logical flow control... with [_if_](02-Coding#Logical-Flow-Control) and [_else_](02-Coding#Logical-Flow-Control)
+    1. [_try-except_ blocks](02-Coding#Logical-Flow-Control)
 
 **LEC Extensions / New Topics**
 
-1. 
-    1. "object" `type()` [as opposed to "data type" (like numerical or categorical)]
+> Topic numbers below correspond to related extensions and developments building from the topic items above.
+
+1.  1. "object" `type()` [as opposed to "data type" (like numerical or categorical)]
     2. `str` (and `sentence.split()`) as opposed to `int` versus `float` versus `bool`
     3. operator overloading polymorphism with `+` and `.sum()`
-2. `from scipy import stats`, `stats.multinomial`, and probability [and `np.random.choice`]
+2. `from scipy import stats`, `stats.multinomial`, and probability (and `np.random.choice`)
     1. conditional probability Pr(Y=y|X=x)
-3.
-    1. [`for x in lst`](02-Coding#More-Loops) and [`for word in sentence.split()`](02-Coding#More-Loops) and 
+3.  1. [_for x in lst:_](02-Coding#More-Loops) and [_for word in sentence.split():_](02-Coding#More-Loops) and 
         1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re`~
-    2. more loops... such as [`for i,x in enumerate(a_list)`](02-Coding#More-Loops)
-        1. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
-4. [`elif`](02-Coding#Logical-Flow-Control)
+    2. more loops... such as [_for i,x in enumerate(a_list):_](02-Coding#More-Loops)
+        1. ~`for key,val in dictionary.items():` and `dictionary.keys()` and `dictionary.values()`~
+4. [_elif_](02-Coding#Logical-Flow-Control)
 
 **Out of scope**
 
@@ -80,26 +82,27 @@
 **TUT/HW Topics**
 
 1. ["types of data"](03-Data-Visualization#Types-III)... continuous, discrete, nominal and ordinal categorical, and binary
-2. [bar plots](03-Data-Visualization#Bar-plots-and-modes) and the [mode](03-Data-Visualization#Bar-plots-and-modes)    
+2. [bar plots](03-Data-Visualization#Bar-plots-and-modes) and the [mode](03-Data-Visualization#Bar-plots-and-modes)
 3. [histograms](03-Data-Visualization#Histograms)
 4. [box plots](03-Data-Visualization#Box-plots-and-spread), [range](03-Data-Visualization#Box-plots-and-spread), [IQR](03-Data-Visualization#Box-plots-and-spread) and [outliers](03-Data-Visualization#Box-plots-and-spread)
-5. [skew](03-Data-Visualization#skew-and-multimodality) and [multimodality](03-Data-Visualization#skew-and-multimodality) 
+5. [skew](03-Data-Visualization#skew-and-multimodality) and [multimodality](03-Data-Visualization#skew-and-multimodality)
     1. [mean versus median](03-Data-Visualization#skew-and-multimodality)
     2. [normality and standard deviations](03-Data-Visualization#skew-and-multimodality)
     
 **LEC Extensions**
 
-2. plotting... plotly, seaborn, matplotlib, pandas
-3. kernel density estimation "violin plots"
-4. legends, annotations, figure panels
-5. log transformations
+> Topic numbers below correspond to extensions of topic items above.
+
+2\. plotting... plotly, seaborn, matplotlib, pandas\
+3\. kernel density estimation "violin plots"\
+4\. legends, annotations, figure panels\
+5\. log transformations
 
 **LEC New Topics**
 
-1. populations [`from scipy import stats`](03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm` and `stats.poisson`
-2. [samples](03-Data-Visualization#Sampling) from populations (distributions) 
+1. populations [_from scipy import stats_](03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
+2. [samples](03-Data-Visualization#Sampling) from populations (distributions)
 3. [statistics estimate parameters](03-Data-Visualization#Statistics-Estimate-Parameters)
-
 
 **Out of scope**
 1. Material covered in future weeks
@@ -118,6 +121,8 @@
 4. [how standard error is driven by n](04-Bootstrapping#How-n-Drives-Standard-Error)
 
 **LEC Extensions**
+
+> Topic numbers below correspond to extensions of topic items above.
 
 1. `df.sample(n=n_, frac=1, replace=False)`
     1. skewed distributions
@@ -150,10 +155,12 @@
     
 **LEC Extensions / New Topics**
 
-2. independent "random" samples
-    1. one sample hypothesized parameter value tests
-3. using p-values
-    1. Type I and Type II errors
+> Topic numbers below correspond to related extensions and developments building from the topic items above.
+
+2\. independent "random" samples\
+___ i\. one sample hypothesized parameter value tests\
+3\. using p-values\
+___ i\. Type I and Type II errors
 
 **Out of Scope**
 
@@ -186,5 +193,5 @@
 2. two sample group comparisons
 3. normality assumption diagnostic
 4. one, paired, and two sample tests
-4. two sample permutation tests
-5. two sample bootstrapping
+5. two sample permutation tests
+6. two sample bootstrapping
