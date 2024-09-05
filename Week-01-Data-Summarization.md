@@ -10,12 +10,10 @@
 
 **LEC Extensions**
 
-2. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (like `encoding` and `inplace` and `dropna`)
-3. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)
-
-
-...5. i. [`.dtypes` and `.astype()`](01-Data-Summarization#pandas-column-data-types)<br>
-......ii. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations)
+2\. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
+3\. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)\
+5\. _ i. [_.dtypes_ and _.astype()_](01-Data-Summarization#pandas-column-data-types)\
+___ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations) 
 
 **LEC New Topics**
 
@@ -253,7 +251,7 @@ Missing values in the grouping column (`"col1"`) will result in a separate group
 
 > **LEC Extensions**
 >
-> 2. [function/method arguments](01-Data-Summarization#Function-Arguments) (like `encoding` and `inplace`)
+> 2\. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)
 
 The `pandas.read_csv` `python` (`pandas`) **function** is used to read a CSV (Comma Separated Values) file as a `pandas DataFrame object` (that can be assigned into a `python` variable). Running the following in a `jupyter notebook cell` will show you that the `pandas.read_csv` **function** can be controlled with a huge number of **arguments**.
 
@@ -314,7 +312,7 @@ df.dropna(inplace=True) # where the so-called "side-effect" of this *method*
 
 > **LEC Extensions**
 >
-> 3. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)
+> 3\. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)
 
 In pandas, **boolean** values are represented as `True` or `False`. When you use the `.isna()` method on a DataFrame, it returns a DataFrame of boolean values, where each value is `True` if the corresponding element is missing and `False` otherwise.
 
@@ -351,8 +349,7 @@ In the output, `bool_df` shows that in data in the DataFrame is boolean after ap
 
 > **LEC Extensions**
 > 
-> 5. 
->    1. [`.dtypes` and `.astype()`](01-Data-Summarization#pandas-column-data-types)
+> 5\. _ i. [_.dtypes_ and _.astype()_](01-Data-Summarization#pandas-column-data-types)
 
 As demonstrated below
 
@@ -404,8 +401,8 @@ Tying these "data" types back to the `.describe()` and `...value_counts()` **met
 
 > **LEC Extensions**
 > 
-> 5. 
->     2. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations)
+> 5\. _ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations)
+
 
 The `.describe()` method in `pandas` provides a quick statistical summary of numerical columns in a `pandas DataFrame object`. It computes several key statistics, which are especially useful for understanding the nature of the distribution of the data (such as 
 its usual values and the general spread of values around this usual value, as will be discussed later in Week 03). Here's an explanation of the statistical functions computed by `.describe()` and their corresponding programatic or mathematical notations as applicable.
