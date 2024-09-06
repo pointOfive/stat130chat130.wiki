@@ -4,7 +4,7 @@ This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/
 
 1. [UofT Jupyterhub](https://datatools.utoronto.ca) (classic notebook, jupyterhub, or [google colab](https://colab.research.google.com/) are all fine) `.ipynb` notebook files
 2. [ChatGPT](https://chat.openai.com/) (or [Copilot](https://copilot.microsoft.com/)) "vanilla" ChatBots
-3. [STA130 custom NBLM ChatBot](https://notebooklm.google.com/notebook/442a57a9-cfaf-4066-8428-b62f66218130?_gl=1*mpdctw*_up*MQ..*_ga*MjAxOTc5NjE1NC4xNzI1NTg2MTAz*_ga_W0LDH41ZCB*MTcyNTU4NjEwMy4xLjAuMTcyNTU4NjEwMy4wLjAuMA..&original_referer=https:%2F%2Fnotebooklm.google%23&pli=1)
+3. [STA130 custom NBLM ChatBot](https://github.com/pointOfive/stat130chat130/wiki)
 4. Course [GitHub](https://github.com/pointOfive/stat130chat130/blob/main/README.md)
 5. Course [Quercus Homepage](https://q.utoronto.ca/courses/354091/)
 6. Course [Piazza Discussion Board](https://piazza.com/utoronto.ca/fall2024/sta130)
