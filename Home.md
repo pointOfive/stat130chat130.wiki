@@ -7,4 +7,4 @@ Click the [00 STA130 Course Wiki-Textbook](https://github.com/pointOfive/stat130
 
 This **STA130 Custom NBLM ChatBot** was made by downloading the MarkDown conversions of course documents are stored at [https://github.com/pointOfive/chat130](https://github.com/pointOfive/chat130) and uploading them into a notebook on [https://notebooklm.google/](https://notebooklm.google/).
 
-    - You ChatBot might be out of date... these files were updated at 9:25PM ET on Thursday, September 5th 2024.
+- Your ChatBot might be out of date... these files were updated at 9:25PM ET on Thursday, September 5th 2024.
