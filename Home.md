@@ -4,6 +4,7 @@ Click the [00 STA130 Course Wiki-Textbook](https://github.com/pointOfive/stat130
     - wrapped around the STA130 course materials, including the wiki-textbook, TUT, LEC, and HW
     - allowing you to interact to interact with a ChatBot that wants to answer ALL your questions as if they could be answered based on the STA130 wiki-textbook, TUT, LEC, and HW materials
     - while supplies last... there may be a limit on the share count that the link above will support...
+    - and with patience as "Loading Notebook..." seems to take a while...
 
 This **STA130 Custom NBLM ChatBot** was made by downloading the MarkDown conversions of course documents are stored at [https://github.com/pointOfive/chat130](https://github.com/pointOfive/chat130) and uploading them into a notebook on [https://notebooklm.google/](https://notebooklm.google/).
 
