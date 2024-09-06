@@ -14,7 +14,7 @@
 
 1. importing libraries... like [_pandas_](01-Data-Summarization#import)
 2. loading data... with [_pd.read_csv()_](01-Data-Summarization#read_csv)
-3. counting missing values... with [_df.isna.sum()_](01-Data-Summarization#Missingness-I)
+3. counting missing values... with [_df.isna().sum()_](01-Data-Summarization#Missingness-I)
 4. observations (rows) and variables (columns)... [_df.shape_](01-Data-Summarization#Variables-and-Observations) and [_df.columns_](01-Data-Summarization#Variables-and-Observations)
 5. numeric versus non-numeric... [_df.describe()_](01-Data-Summarization#Types-I) and [_df.value_counts()_](01-Data-Summarization#Types-I)
 6. removing missing data... with [_df.dropna()_](01-Data-Summarization#Missingness-II) and [_del df['col']_](01-Data-Summarization#Missingness-II)
