@@ -1,12 +1,12 @@
 **TUT/HW Topics**
 
-1. ["types of data"](03-Data-Visualization#Types-III)... continuous, discrete, nominal and ordinal categorical, and binary
-2. [bar plots](03-Data-Visualization#Bar-plots-and-modes) and the [mode](03-Data-Visualization#Bar-plots-and-modes)    
-3. [histograms](03-Data-Visualization#Histograms)
-4. [box plots](03-Data-Visualization#Box-plots-and-spread), [range](03-Data-Visualization#Box-plots-and-spread), [IQR](03-Data-Visualization#Box-plots-and-spread) and [outliers](03-Data-Visualization#Box-plots-and-spread)
-5. [skew](03-Data-Visualization#skew-and-multimodality) and [multimodality](03-Data-Visualization#skew-and-multimodality) 
-    1. [mean versus median](03-Data-Visualization#skew-and-multimodality)
-    2. [normality and standard deviations](03-Data-Visualization#skew-and-multimodality)
+1. ["types of data"](week-03-Data-Visualization#Types-III)... continuous, discrete, nominal and ordinal categorical, and binary
+2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)    
+3. [histograms](week-03-Data-Visualization#Histograms)
+4. [box plots](week-03-Data-Visualization#Box-plots-and-spread), [range](week-03-Data-Visualization#Box-plots-and-spread), [IQR](week-03-Data-Visualization#Box-plots-and-spread) and [outliers](week-03-Data-Visualization#Box-plots-and-spread)
+5. [skew](week-03-Data-Visualization#skew-and-multimodality) and [multimodality](week-03-Data-Visualization#skew-and-multimodality) 
+    1. [mean versus median](week-03-Data-Visualization#skew-and-multimodality)
+    2. [normality and standard deviations](week-03-Data-Visualization#skew-and-multimodality)
     
 **LEC Extensions**
 
@@ -17,9 +17,9 @@
 
 **LEC New Topics**
 
-1. populations [`from scipy import stats`](03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
-2. [samples](03-Data-Visualization#Sampling) from populations (distributions) 
-3. [statistics estimate parameters](03-Data-Visualization#Statistics-Estimate-Parameters)
+1. populations [`from scipy import stats`](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
+2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions) 
+3. [statistics estimate parameters](week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
 **Out of scope**
 1. Material covered in future weeks
@@ -33,7 +33,7 @@
 
 ## Types III
 
-> 1. ["types of data"](03-Data-Visualization#Types-III)
+> 1. ["types of data"](week-03-Data-Visualization#Types-III)
 
 Not to be confused with `type()`, `.astype()`, and `.dtypes`; or, `list`, `tuple`, `dict`, `str`, and `float` and `int` (although the latter two correspond to **continuous** and **discrete** numerical variables...). 
 
@@ -44,7 +44,7 @@ Not to be confused with `type()`, `.astype()`, and `.dtypes`; or, `list`, `tuple
 
 ## Bar plots and modes
 
-> 2. [bar plots](03-Data-Visualization#Bar-plots-and-modes) and the [mode](03-Data-Visualization#Bar-plots-and-modes)
+> 2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)
 
 A **bar plot** is a chart that presents categorical data with rectangular bars with heights (or lengths) proportional to the values that they represent. 
 
@@ -97,7 +97,7 @@ The **mode** in statistics is the value (or values) that appears most frequently
 
 ## Histograms
 
-> 3. [histograms](03-Data-Visualization#Histograms)
+> 3. [histograms](week-03-Data-Visualization#Histograms)
 
 A **histogram** is a graphical display of data using bars of different heights. It is similar to a **bar plot**, but a histogram instead counts groups of numbers within ranges. That is, the height of each bar shows how many data points fall into each range. For example if you measure the [heights of trees in an orchard](https://www.mathsisfun.com/data/histograms.html), you could put the heights data into 
 and the heights vary from 100 cm to 350 cm in intervals 50 cm, so a tree that is 260 cm tall would be added to the "250-300" range.  Histograms are a great way to show results of numeric data, such as weight, height, time, etc.
@@ -143,7 +143,7 @@ fig2.show()
 
 ## Box plots and spread
 
-> 4. [box plots](03-Data-Visualization#Box-plots-and-spread), [range](03-Data-Visualization#Box-plots-and-spread), [IQR](03-Data-Visualization#Box-plots-and-spread) and [outliers](03-Data-Visualization#Box-plots-and-spread)
+> 4. [box plots](week-03-Data-Visualization#Box-plots-and-spread), [range](week-03-Data-Visualization#Box-plots-and-spread), [IQR](week-03-Data-Visualization#Box-plots-and-spread) and [outliers](week-03-Data-Visualization#Box-plots-and-spread)
 
 In statistics, the term **range** refers to the difference between the highest and lowest values in a dataset, so it provides a simple measure of the spread (or dispersion or variability) of the data. For example, in the set {4, 6, 9, 3, 7}, the lowest value is 3, and the highest is 9. So the range is 9 - 3 = 6. 
 > The range can sometimes be misleading if the highest and lowest values are extremely exceptional relative to most of the values in the data set, so be careful when considering the range of a numeric variable. For example, the range of salaries is not very representative of most "working class" salaries. 
@@ -167,9 +167,9 @@ Data points that fall outside this range of the whiskers are typically termed **
 
 ## Skew and Multimodality
 
-> 5. [skew](03-Data-Visualization#skew-and-multimodality) and [multimodality](03-Data-Visualization#skew-and-multimodality) 
->     1. [mean versus median](03-Data-Visualization#skew-and-multimodality)
->     2. [normality and standard deviations](03-Data-Visualization#skew-and-multimodality)
+> 5. [skew](week-03-Data-Visualization#skew-and-multimodality) and [multimodality](week-03-Data-Visualization#skew-and-multimodality) 
+>     1. [mean versus median](week-03-Data-Visualization#skew-and-multimodality)
+>     2. [normality and standard deviations](week-03-Data-Visualization#skew-and-multimodality)
 
 [**Skewness**](https://stats.libretexts.org/Courses/Penn_State_University_Greater_Allegheny/STAT_200%3A_Introductory_Statistics_%28OpenStax%29_GAYDOS/02%3A_Descriptive_Statistics/2.06%3A_Skewness_and_the_Mean_Median_and_Mode) is a measure of the asymmetry of a data distribution. If skewness is present, then it's either left "negative" or right "positive" skew. 
 
@@ -230,7 +230,7 @@ A normal distribution has several key features:
 
 ## Populations and Distributions
 
-> 1. populations [`from scipy import stats`](03-Data-Visualization#Populations-and-Distributions) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
+> 1. populations [`from scipy import stats`](week-03-Data-Visualization#Populations-and-Distributions) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
 
 A **populations** is generally a theoretical idea that imagines the collection of all possible values the **observations** made for a **variable** could hypothetically be. It can refer to concrete group, such as "All Canadians" or "All UofT Students" or "All UofT International Students"; but, for all but very small populations, it would for all practical purposes not be possible to actually measure every **observation** in a **population** that could possibly occur.
 
@@ -269,7 +269,7 @@ Gamma_distribution_object = stats.gamma(a=α, scale=θ)
 
 ## Sampling 
 
-> 2. [samples](03-Data-Visualization#Sampling) from populations (distributions) 
+> 2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions) 
 
 In statistics, sampling refers to the process of selecting a subset of individuals from a population. Ideally, the sample should be collected in such a way that it is representative of the population. This is because the primary purpose of sampling is to estimate the characteristics of the whole population when it is impractical or impossible to collect data from an entire population. Estimating population characteristics based on a sample is called inference.
 
@@ -296,7 +296,7 @@ The $n$ samples from any of the above calls would typically be notated as $x_1, 
 
 ## Statistics Estimate Parameters 
 
-> 3. [statistics estimate parameters](03-Data-Visualization#Statistics-Estimate-Parameters)
+> 3. [statistics estimate parameters](week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
 The greek letters above (μ, σ, λ, α, and θ) are the parameters of their corresponding distributions. Parameters are the characteristics of population which we are trying to estimate by sampling. To make inferences on the population parameters, we estimate the parameter values with appropriately constructed statistics (which are mathematical functions of) samples. For example:
 
