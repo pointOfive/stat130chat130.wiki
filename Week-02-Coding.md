@@ -1,10 +1,10 @@
 **TUT/HW Topics**
 
-1. first data types... [`tuple`](02-Coding#Types-II), [`list`](02-Coding#Types-II), [`dict`](02-Coding#Types-II)
-2. another key data type... [`np.array`](02-Coding#np.array) [and `np.random.choice`]
-3. loops... [`for i in range(n)`](02-Coding#for-loops) and [`print()`](02-Coding#for-loops)
-4. logical flow control... with [`if`](02-Coding#Logical-Flow-Control)/[`else`](02-Coding#Logical-Flow-Control)
-    1. [`try-except` blocks](02-Coding#Logical-Flow-Control)
+1. first data types... [`tuple`](week-02-Coding#Types-II), [`list`](week-02-Coding#Types-II), [`dict`](week-02-Coding#Types-II)
+2. another key data type... [`np.array`](week-02-Coding#np.array) [and `np.random.choice`]
+3. loops... [`for i in range(n)`](week-02-Coding#for-loops) and [`print()`](week-02-Coding#for-loops)
+4. logical flow control... with [`if`](week-02-Coding#Logical-Flow-Control)/[`else`](week-02-Coding#Logical-Flow-Control)
+    1. [`try-except` blocks](week-02-Coding#Logical-Flow-Control)
 
 **LEC Extensions / New Topics**
 
@@ -12,22 +12,22 @@
     1. `type()` not "types of data" like quantitative or qualitative
     2. `str` (and `sentence.split()`) as opposed to `int` versus `float` versus `bool`
     3. operator overloading polymorphism with `+` and `.sum()`
-    4. [What are `pandas DataFrame objects`?](02-Coding#what-are-pandas-dataframe-objects)
+    4. [What are `pandas DataFrame objects`?](week-02-Coding#what-are-pandas-dataframe-objects)
 2. `from scipy import stats`, `stats.multinomial`, and probability [and `np.random.choice`]
     1. conditional probability Pr(Y=y|X=x)
 3.
-    1. [`for x in lst`](02-Coding#More-Loops) and [`for word in sentence.split()`](02-Coding#More-Loops) and 
+    1. [`for x in lst`](week-02-Coding#More-Loops) and [`for word in sentence.split()`](week-02-Coding#More-Loops) and 
         1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re`~
-    2. more loops... such as [`for i,x in enumerate(a_list)`](02-Coding#More-Loops)
+    2. more loops... such as [`for i,x in enumerate(a_list)`](week-02-Coding#More-Loops)
         1. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
-4. [`elif`](02-Coding#Logical-Flow-Control)
+4. [`elif`](week-02-Coding#Logical-Flow-Control)
 
 
 # TUT/HW Topics
 
 ## Types II
 
-> 1. first data types... [`tuple`](02-Coding#Types-II), [`list`](02-Coding#Types-II), [`dict`](02-Coding#Types-II)
+> 1. first data types... [`tuple`](week-02-Coding#Types-II), [`list`](week-02-Coding#Types-II), [`dict`](week-02-Coding#Types-II)
 
 A `tuple` is an object containing an "sequential collection" of "things" that is created and represented with round brackets.
 Tuples are **immutable**, which means that after a tuple is created you cannot change, add, or remove items; so, tuples's are ideal for representing data that shouldn’t really change, like birthday dates or geolocation coordinates of natural landmarks.
@@ -57,13 +57,13 @@ example_dict['quantity'] = 10 # adds a new "key-value" pair
 del example_dict['quantity'] # removes a "key-value" pair
 ```
 
-The use of **dictionaries** to rename the columns of `pandas DataFrame objects` was previously seen in the [Variables and Observations](01-Data-Summarization#Variables-and-Observations) section of Week 01 of the course wiki-textbook; and an example of a more elaborate **dictionary** object and its extension (again related to the `pandas DataFrame objects` context) is given in the 
-"[What are `pandas DataFrame objects`?](02-Coding#what-are-pandas-dataframe-objects)" section below.
+The use of **dictionaries** to rename the columns of `pandas DataFrame objects` was previously seen in the [Variables and Observations](week-01-Data-Summarization#Variables-and-Observations) section of Week 01 of the course wiki-textbook; and an example of a more elaborate **dictionary** object and its extension (again related to the `pandas DataFrame objects` context) is given in the 
+"[What are `pandas DataFrame objects`?](week-02-Coding#what-are-pandas-dataframe-objects)" section below.
 
 
 ## `np.arary`
 
-> 2. another key data type... [`np.array`](02-Coding#np.array)
+> 2. another key data type... [`np.array`](week-02-Coding#np.array)
 
 NumPy is a `Python` library that contains the most efficient versions of standard numerical routines.
 For example, a NumPy `np.array` is preferred over a list for its speed and functionality in numerical tasks.
@@ -83,7 +83,7 @@ random_element
 
 ## for loops
 
-> 3. loops... [`for i in range(n)`](02-Coding#for-loops) and [`print()`](02-Coding#for-loops)
+> 3. loops... [`for i in range(n)`](week-02-Coding#for-loops) and [`print()`](week-02-Coding#for-loops)
 
 The `range(n)` function in `Python` **generates** numbers from `0` to `n-1`.
 > If you try to run the `range(n)` function to produce these values, it won't do anything because it is a so-called **generator** which means it will only produce the actual values within the context of a looping structure which sequentially requests the values.  This is actually clever because it means the actual numbers themselves don't actually have to be stored in memory anywhere, and can instead just be sequentially produced one at a time as needed. 
@@ -123,7 +123,7 @@ Here's a step by step break down of what the `for` loop code above is doing.
 
 ## Logical Flow Control
 
-> 4. logical flow control... with [`if`](02-Coding#Logical-Flow-Control)/[`else`](02-Coding#Logical-Flow-Control)
+> 4. logical flow control... with [`if`](week-02-Coding#Logical-Flow-Control)/[`else`](week-02-Coding#Logical-Flow-Control)
 
 FizzBuzz is a classic programming challenge that’s often used to teach basic programming concepts like loops and conditionals. 
 In the FizzBuzz problem, you loop through a range of numbers, and then do the follow for each number.
@@ -179,9 +179,9 @@ except Exception as e:
 > **LEC Extensions / New Topics**
 >
 > 1. 
->     4. [What are `pandas DataFrame objects`?](02-Coding#what-are-pandas-dataframe-objects)
+>     4. [What are `pandas DataFrame objects`?](week-02-Coding#what-are-pandas-dataframe-objects)
   
-Week 02 formally introduced `list`, `dict`, `np.array` and `str` "object" `types` (as opposed to "data" `types`); but, you actually encountered `str`, `list`, and `dict` (**dictionary**) `python object types` in Week 01 (perhaps without particularly noticing) in the [Missingness I](01-Data-Summarization#Missingness-I), [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion), and [`Pandas` column data `types`](01-Data-Summarization#pandas-column-data-types) sections of the course wiki-textbook where they were used to defined `pandas DataFrame objects`.
+Week 02 formally introduced `list`, `dict`, `np.array` and `str` "object" `types` (as opposed to "data" `types`); but, you actually encountered `str`, `list`, and `dict` (**dictionary**) `python object types` in Week 01 (perhaps without particularly noticing) in the [Missingness I](week-01-Data-Summarization#Missingness-I), [boolean values and coercion](week-01-Data-Summarization#Boolean-Values-and-Coercion), and [`Pandas` column data `types`](week-01-Data-Summarization#pandas-column-data-types) sections of the course wiki-textbook where they were used to defined `pandas DataFrame objects`.
 
 ```python
 # Python `dict` types can be defined with curly brackets "{" and "}"
@@ -198,7 +198,7 @@ So a `pandas DataFrame object` is fundamentally a **dictionary**, with column na
 
 > Technically, `pandas` first transforms each `list` (or `tuple`) into an `np.array` and then further transforms this into a `pd.Series`, finally making the `pandas DataFrame object` a collection of columns of  `pd.Series` objects which are accessed in the manner of a dictionary.
 
-The fundamental **dictionary** nature of a `pandas DataFrame object` is reflected in the way columns are referenced when working in `pandas`, as seen in the [Types I](01-Data-Summarization#Types-I) and [Missingness II](01-Data-Summarization#Missingness-II) sections in Week 01:
+The fundamental **dictionary** nature of a `pandas DataFrame object` is reflected in the way columns are referenced when working in `pandas`, as seen in the [Types I](week-01-Data-Summarization#Types-I) and [Missingness II](week-01-Data-Summarization#Missingness-II) sections in Week 01:
 
 ```python
 df['age']  # returns the 'age' column
@@ -215,9 +215,9 @@ data['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 ## More Loops 
 
 > 3.
->     1. [`for x in lst`](02-Coding#More-Loops) and [`for word in sentence.split()`](02-Coding#More-Loops) and 
+>     1. [`for x in lst`](week-02-Coding#More-Loops) and [`for word in sentence.split()`](week-02-Coding#More-Loops) and 
 >         1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re`~
->     2. more loops... such as [`for i,x in enumerate(a_list)`](02-Coding#More-Loops)
+>     2. more loops... such as [`for i,x in enumerate(a_list)`](week-02-Coding#More-Loops)
 >         1. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
 
 It is sometimes useful to iterate through a custom list rather than a `range(n)` generator. 
