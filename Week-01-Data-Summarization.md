@@ -12,15 +12,15 @@
 
 > Topic numbers below correspond to extensions of topic items above.
 
-2\. [function/method arguments](01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
-3\. [boolean values and coercion](01-Data-Summarization#Boolean-Values-and-Coercion)\
-5\. _ i. [_.dtypes_ and _.astype()_](01-Data-Summarization#pandas-column-data-types)\
-___ ii. [statistic calculation functions](01-Data-Summarization#some-statistics-calculations) 
+2\. [function/method arguments](#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
+3\. [boolean values and coercion](#Boolean-Values-and-Coercion)\
+5\. _ i. [_.dtypes_ and _.astype()_](#pandas-column-data-types)\
+___ ii. [statistic calculation functions](#some-statistics-calculations) 
 
 **LEC New Topics**
 
-1. [sorting and (0-based) indexing](01-Data-Summarization#sorting-and-iloc-indexing)
-2. [subsetting via conditionals and boolean selection](01-Data-Summarization#logical-conditionals-boolean-selectionsubsetting-and-loc-indexing-v2)
+1. [sorting and (0-based) indexing](#sorting-and-iloc-indexing)
+2. [subsetting via conditionals and boolean selection](#logical-conditionals-boolean-selectionsubsetting-and-loc-indexing-v2)
 
 **Out of Scope**
 
