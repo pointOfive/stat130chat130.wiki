@@ -273,10 +273,10 @@ df.dropna(inplace=True) # where the so-called "side-effect" of this *method*
 > Technically, `pd.read_csv` is a **function** while `df.value_counts(...)`, `df.rename(...), `df.dropna(...)`, `df.isna()...`, etc., are all **methods**. The reason for the difference is that a **method** is a "function" that belongs to the `df` `pandas DataFrame object`. You can think of a **method** like `.dropna(...)` as a "function" who's first (default) **argument** is the `df` `pandas DataFrame object`.
 >
 > We have already used the term **method** above (without explicitly defining it) in sections
-> - [Variables and Observations](01-Data-Summarization#Variables-and-Observations)
-> - [Types I](01-Data-Summarization#Types-I)
-> - [Missingness II](01-Data-Summarization#Missingness-II)
-> - [Grouping and Aggregation](01-Data-Summarization#Grouping-and-Aggregation)
+> - [Variables and Observations](week-01-Data-Summarization#Variables-and-Observations)
+> - [Types I](week-01-Data-Summarization#Types-I)
+> - [Missingness II](week-01-Data-Summarization#Missingness-II)
+> - [Grouping and Aggregation](week-01-Data-Summarization#Grouping-and-Aggregation)
 
 
 ## Boolean Values and Coercion
@@ -309,7 +309,7 @@ print(missing_values_sum)
 
 In the output, `bool_df` shows that in data in the DataFrame is boolean after applying `.isna()`. The `missing_values_sum` shows the sum of missing values per column, where `True` values have been coerced to `1` and summed up.
 
-> For more details regarding "counting missing values", see [Missingness I](01-Data-Summarization#Missingness-I) and [Missingness II](01-Data-Summarization#Missingness-II). For additional examples creating boolean values using logical conditionals, see [Logical Conditionals and Boolean Selection/Subsetting](01-Data-Summarization#logical-conditionals-and-boolean-selection-subsetting) below.
+> For more details regarding "counting missing values", see [Missingness I](week-01-Data-Summarization#Missingness-I) and [Missingness II](week-01-Data-Summarization#Missingness-II). For additional examples creating boolean values using logical conditionals, see [Logical Conditionals and Boolean Selection/Subsetting](week-01-Data-Summarization#logical-conditionals-and-boolean-selection-subsetting) below.
 
 
 ## _pandas_ column data _types_
@@ -350,7 +350,7 @@ df['income'] = df['income'].astype('float64') # `income` has been converted from
 df.dtypes
 ```
 
-Tying these "data" types back to the `.describe()` and `...value_counts()` **methods** addressed in the [Types I](01-Data-Summarization#Types-I) section above
+Tying these "data" types back to the `.describe()` and `...value_counts()` **methods** addressed in the [Types I](week-01-Data-Summarization#Types-I) section above
 
 - `df['income'].astype('float64').describe()` is appropriate since this is a numeric data type
 - `df['has_pet'].astype('category')` is appropriate since this is a non-numeric (**categorical**) data type
