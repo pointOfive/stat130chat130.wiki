@@ -72,7 +72,7 @@ titanic_df = pd.read_csv(working_url)
 # links directly to an actual "raw" `.csv` file
 ```
 
-See the [Function/Method Arguments](01-Data-Summarization#functionmethod-arguments) section below for further details!
+See the [Function/Method Arguments](#functionmethod-arguments) section below for further details!
  
 
 ## Missingness I
