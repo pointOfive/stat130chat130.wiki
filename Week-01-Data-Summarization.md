@@ -113,7 +113,7 @@ print("Number of rows with at least one missing value:", rows_with_missing_value
 print(missing_values_per_row)
 ```
 
-For more details regarding "boolean values and coercion", see [Boolean Values and Coercion](01-Data-Summarization#Boolean-Values-and-Coercion).
+For more details regarding "boolean values and coercion", see [Boolean Values and Coercion](#Boolean-Values-and-Coercion).
 
 ## Variables and Observations
 
@@ -202,7 +202,7 @@ df.dropna(subset=['col1', 'col2'], axis='columns', inplace=True)
 
 The order in which you remove rows or columns with missing values to some degree determines the number of non-missing values that are "thrown away" when rows and columns are removed... so proceed intentionally and cautiously to when removing data so you don't "unnecessarily" through away data when you're removing rows and columns from a dataset.
 
-> The `del df['col']` expression is a somewhat unusual looking line of `python` code which is the result of the `python dict type` structure underlying `pandas DataFrame objects` which will be addressed in Week 02, and in the "[What are pandas DataFrame objects?](02-Coding#what-are-pandas-dataframe-objects)" section of the Week 02 course wiki-textbook.
+> The `del df['col']` expression is a somewhat unusual looking line of `python` code which is the result of the `python dict type` structure underlying `pandas DataFrame objects` which will be addressed in Week 02, and in the "[What are pandas DataFrame objects?](week-02-Coding#what-are-pandas-dataframe-objects)" section of the Week 02 course wiki-textbook.
 
 
 ## Grouping and Aggregation
