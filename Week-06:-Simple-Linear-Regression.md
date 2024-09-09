@@ -7,15 +7,15 @@
 
 **TUT/HW Topics**
 
-1. [`import statsmodels.formula.api as smf`](06-Simple-Linear-Regression#statsmodel`)
-2. [`smf.ols`](06-Simple-Linear-Regression#smf-ols])
-    1. ["R-style" formulas I](06-Simple-Linear-Regression#r-style-formulas-i])
-    2. ["quoting" non-standard columns](06-Simple-Linear-Regression#quoting])
-3. [`smf.ols("y~x", data=df).fit()` and `.params` $\hat \beta_k$ versus $\beta_k$](06-Simple-Linear-Regression#fitting-models)
-    1. [`.fittedvalues`](06-Simple-Linear-Regression#fittedvalues)
-    2. [`.rsquared` "variation proportion explained"](06-Simple-Linear-Regression#rsquared-variation-proportion-explained)
-    3. [`.resid` residuals and assumption diagnostics](06-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
-4. [smf.ols("y~x", data=df).fit().summary()` and `.tables[1]`](06-Simple-Linear-Regression#testing-on-average-linear-association)
+1. [`import statsmodels.formula.api as smf`](week-06-Simple-Linear-Regression#statsmodel`)
+2. [`smf.ols`](week-06-Simple-Linear-Regression#smf-ols])
+    1. ["R-style" formulas I](week-06-Simple-Linear-Regression#r-style-formulas-i])
+    2. ["quoting" non-standard columns](week-06-Simple-Linear-Regression#quoting])
+3. [`smf.ols("y~x", data=df).fit()` and `.params` $\hat \beta_k$ versus $\beta_k$](week-06-Simple-Linear-Regression#fitting-models)
+    1. [`.fittedvalues`](week-06-Simple-Linear-Regression#fittedvalues)
+    2. [`.rsquared` "variation proportion explained"](week-06-Simple-Linear-Regression#rsquared-variation-proportion-explained)
+    3. [`.resid` residuals and assumption diagnostics](week-06-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
+4. [smf.ols("y~x", data=df).fit().summary()` and `.tables[1]`](week-06-Simple-Linear-Regression#testing-on-average-linear-association)
     3. hypothesis testing no linear association "on average"
 
 **LEC 2 New Topics / Extensions**
