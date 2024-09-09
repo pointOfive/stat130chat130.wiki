@@ -1,10 +1,10 @@
 **TUT/HW Topics**
 
-1. [null and alternative hypotheses](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
-2. [sampling distribution under the null](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#The-Null-Sampling-Distribution)
-    1. [role of sample size n](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/04-Bootstrapping#How-n-Drives-Standard-Error))
-    2. [one sample "paired difference" hypothesis tests with a "no effect" null](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
-3. [p-values](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#p-values)
+1. [null and alternative hypotheses](week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
+2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
+    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error))
+    2. [one sample "paired difference" hypothesis tests with a "no effect" null](week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
+3. [p-values](week-05-Hypothesis-Testing#p-values)
 4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/_edit#one--versus-two-sided-hypothesis-tests)
     
 **LEC Extensions**
@@ -20,10 +20,10 @@
 
 ## Null and Alternative Hypotheses
 
-> 1. [null and alternative hypotheses](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
+> 1. [null and alternative hypotheses](week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
 
 Statistical hypothesis testing implements the scientific method of using data to falsify a theory. Specifically, it follows a very technically precise protocol of proposing an assumption about a population, and then giving (or failing to give) evidence against this assumption. The way this evidence (or lack of evidence) is created is by using statistics (of samples) to make inferences about the population. That is, a hypothesis about a parameter of the population is made, a statistic is then used to provide inference about this parameter, and this in turn allows us to consider the plausibility of the hypothesis regarding the parameter of the population (based on 
-the sample). In essence, hypothesis testing allows researchers to make probabilistic statements about [population parameters](https://github.com/pointOfive/STA130_ChatGPT/wiki/03-Data-Visualization#statistics-estimate-parameters) without knowing the entire population. 
+the sample). In essence, hypothesis testing allows researchers to make probabilistic statements about [population parameters](week-03-Data-Visualization#statistics-estimate-parameters) without knowing the entire population. 
 
 The methodical approach of hypothesis testing to making decisions about a population based on observed sample data begins by formulating the null hypothesis, $H_0$. Hypothesis testing works by giving (or failing to give) evidence against $H_0$, which at first may appear confusing because we are "assuming $H_0$ is true" just to immediately turn around and attempt to "give evidence $H_0$ is not true". The thing is, the null hypothesis is only assumed to be true until there is sufficient evidence to suggest otherwise.
 
@@ -49,9 +49,9 @@ A somewhat curious circumstance is the alternative hypothesis $H_A$, which initi
 
 ## The Null Sampling Distribution
 
-> 2. [sampling distribution under the null](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#The-Null-Sampling-Distribution)
->    1. [role of sample size n](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/04-Bootstrapping#How-n-Drives-Standard-Error))
->    2. [one sample "paired difference" hypothesis tests with a "no effect" null](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
+> 2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
+>    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error))
+>    2. [one sample "paired difference" hypothesis tests with a "no effect" null](week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
 
 The sampling distribution under the null characterizes the variability/uncertainty of the observed sample statistic in the hypothetical situation that the null hypothesis $H_0$ is true. Of course the observed sample statistic has already been observed, but we could nonetheless imagine using simulation to repeatedly create synthetic samples (and corresponding sample statistics) under the assumption of the null hypothesis $H_0$ to understand the variability/uncertainty sample statistic (in the hypothetical situation that the null hypothesis $H_0$ is true).
 
@@ -103,7 +103,7 @@ The exercise "creating the sampling distribution of the proportion of heads when
 
 Think of the "fair coin" example as just being an example of the template that we have when we collect data. We collect some number of data points (with a sample sample size of n), and then we can calculate a statistic using that sample.  The question now is, what is the variability/uncertainty of that sample statistic? And that (of course) depends on the sample size n. The statistic can then be used to provide inference regarding the population parameter it correspondingly estimates, and the strength of the evidence it provides depends on the variability/uncertainty of the statistic (which in turn depends on the sample size n used to construct the statistic).
 
-> This general concept was previously discussed in terms of the [standard error versus the standard deviation](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/04-Bootstrapping#How-n-Drives-Standard-Error) in the context of confidence intervals; and, the standard deviation of the sampling distribution (of a statistic) under the null exactly addresses the same topic; namely, there is a **standard error** of a statistic under the assumption of the null hypothesis which captures the variability/uncertainty of the statistic and therefore subsequently influences the strength of evidence that the data will be able to provide regarding the null hypothesis $H_0$.
+> This general concept was previously discussed in terms of the [standard error versus the standard deviation](week-04-Bootstrapping#How-n-Drives-Standard-Error) in the context of confidence intervals; and, the standard deviation of the sampling distribution (of a statistic) under the null exactly addresses the same topic; namely, there is a **standard error** of a statistic under the assumption of the null hypothesis which captures the variability/uncertainty of the statistic and therefore subsequently influences the strength of evidence that the data will be able to provide regarding the null hypothesis $H_0$.
 
 
 ### One Sample "paired difference" Hypothesis Tests with a "no effect" Null
@@ -122,7 +122,7 @@ The former null hypothesis results in what's known as a "paired t-test" but this
 
 ## p-values
 
-> 3. [p-values](https://github.com/pointOfive/STA130_ChatGPT/wiki/05-Hypothesis-Testing#p-values)
+> 3. [p-values](week-05-Hypothesis-Testing#p-values)
 
 A **p-value** is **the probability that a test statistic is as or more extreme than the observed test statistic if the null hypothesis is true**.
 
