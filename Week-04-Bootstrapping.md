@@ -1,9 +1,9 @@
 **TUT/HW Topics**
 
-1. [simulation](04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
-2. [the sampling distribution of the mean](04-Bootstrapping#Variability/Uncertainty-of-the-Sample-Mean)
-3. [standard deviation versus standard error](04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
-4. [how standard error is driven by n](04-Bootstrapping#How-n-Drives-Standard-Error)
+1. [simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
+2. [the sampling distribution of the mean](week-04-Bootstrapping#Variability/Uncertainty-of-the-Sample-Mean)
+3. [standard deviation versus standard error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
+4. [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error)
 
 **LEC Extensions**
 
@@ -30,7 +30,7 @@
 
 ## Simulation
 
-> 1. [simulation](04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
+> 1. [simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
 
 In statistics, simulation refers to the process of repeating a sampling process a large number of times in order to understand some aspect of the behavior of the process. The following code visualizes a Normal distribution, and the subsequent code shows the simulation based visualization of the Normal distribution. 
 
@@ -122,7 +122,7 @@ As this second simulation example shows, simulation can explore much more intere
 
 ## Variability/Uncertainty of the Sample Mean
 
-> 2. [the sampling distribution of the mean](04-Bootstrapping#Variability/Uncertainty-of-the-Sample-Mean)
+> 2. [the sampling distribution of the mean](week-04-Bootstrapping#Variability/Uncertainty-of-the-Sample-Mean)
 
 The previously code simulated the so-called **sampling distribution of the mean**, which captures the variability/uncertainty of the sample mean. So, just as data points are sampled from some distribution, statistics (which are mathematical functions) of samples as well can be viewed on a higher level as themselves (that is, the statistics themselves) as being "a sample" from the "distribution of the statistic". 
 
@@ -133,7 +133,7 @@ The concept that a statistics (such as the sample mean $\bar x$) would itself be
 
 ## Standard Deviation versus Standard Error
 
-> 3. [standard deviation versus standard error](04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
+> 3. [standard deviation versus standard error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
 
 A simple summary of the difference of these two concepts is that 
 1. "standard deviation" refers to the **standard deviation** of a sample or a population; whereas, 
@@ -164,7 +164,7 @@ and measures how much the sample mean (average) of the data is expected to vary 
 
 ## How n Drives Standard Error
 
-> 4. [how standard error is driven by n](04-Bootstrapping#How-n-Drives-Standard-Error)
+> 4. [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error)
 
 As seen above, **standard error of the mean** is $s_{\bar x} = \frac{s}{\sqrt{n}}$; so, the theoretical value of the **standard error** is calculated by dividing the standard deviation by the square root of the sample size $n$. 
 
