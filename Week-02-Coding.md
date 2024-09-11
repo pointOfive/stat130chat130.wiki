@@ -27,8 +27,6 @@
 
 ## Types II
 
-> 1. first data types... [`tuple`](week-02-Coding#Types-II), [`list`](week-02-Coding#Types-II), [`dict`](week-02-Coding#Types-II)
-
 A `tuple` is an object containing an "sequential collection" of "things" that is created and represented with round brackets.
 Tuples are **immutable**, which means that after a tuple is created you cannot change, add, or remove items; so, tuples's are ideal for representing data that shouldn’t really change, like birthday dates or geolocation coordinates of natural landmarks.
 
@@ -63,8 +61,6 @@ The use of **dictionaries** to rename the columns of `pandas DataFrame objects` 
 
 ## `np.arary`
 
-> 2. another key data type... [`np.array`](week-02-Coding#np.array)
-
 NumPy is a `Python` library that contains the most efficient versions of standard numerical routines.
 For example, a NumPy `np.array` is preferred over a list for its speed and functionality in numerical tasks.
 The NumPy library is imported and a `np.array` is created from a list object as follows.
@@ -82,8 +78,6 @@ random_element
 ```
 
 ## for loops
-
-> 3. loops... [`for i in range(n)`](week-02-Coding#for-loops) and [`print()`](week-02-Coding#for-loops)
 
 The `range(n)` function in `Python` **generates** numbers from `0` to `n-1`.
 > If you try to run the `range(n)` function to produce these values, it won't do anything because it is a so-called **generator** which means it will only produce the actual values within the context of a looping structure which sequentially requests the values.  This is actually clever because it means the actual numbers themselves don't actually have to be stored in memory anywhere, and can instead just be sequentially produced one at a time as needed. 
@@ -122,8 +116,6 @@ Here's a step by step break down of what the `for` loop code above is doing.
 6. Termination: once `i` has reached `4` there are no more `i` "iterations", the loop ends, and the program continues with any code following the loop.
 
 ## Logical Flow Control
-
-> 4. logical flow control... with [`if`](week-02-Coding#Logical-Flow-Control)/[`else`](week-02-Coding#Logical-Flow-Control)
 
 FizzBuzz is a classic programming challenge that’s often used to teach basic programming concepts like loops and conditionals. 
 In the FizzBuzz problem, you loop through a range of numbers, and then do the follow for each number.
@@ -173,13 +165,145 @@ except Exception as e:
 
 # LEC Extensions / New Topics
 
+## type and dtype
+
+The `type()` function in Python is used to determine the type of an **object** at runtime. It's different from discussing **types of data** (like **numerical** or **categorical**) because `type()` is focused on the specific data structure (called the **class**) of the **object** in the Python programming language. Whereas, we would instead consider **types of data** (like **numerical** or **categorical**) to inform decisions about what kind of analysis would be most appropriate. 
+
+For example:
+```python
+x = 10
+print(type(x))  # <class 'int'>
+
+y = "Hello"
+print(type(y))  # <class 'str'>
+
+z = [1, 2, 3]
+print(type(z))  # <class 'list'>
+
+import numpy as np
+my_array = np.array([1, 2, 3, 4])
+print(type(my_array))  # Output: <class 'numpy.ndarray'>
+
+a = True
+print(type(a))  # <class 'bool'>
+
+b = (5 > 3)  # This expression evaluates to True
+print(type(b))  # <class 'bool'>
+
+x2 = 3.14
+print(type(x2))  # <class 'float'>
+
+y = float(10)  # Converting an integer to a float
+print(type(y))  # <class 'float'>
+```
+
+Here, `type()` returns the **class** of the **object**, which tells you what kind of data structure it is: `int`, `str`, `list`, etc. In the `bool` examples, `True` and the result of a comparison `5 > 3` are both of **type** `bool`. In the `float` examples, `3.14` is a **numeric** (floating-point) decimal number, and converting `10` to a `float` gives a `float` type as well. And the final line of code explicitly converts (as opposed to implicitly **coercing**) an `int` type into a `float`. 
+
+Something to consider would be what might happen the other way, if we tried to convert a `float` (such as `x2` above) to an `int` (as in `int(x2)`).  More generally, what different **object types** types might naturally convert to other **object types**? If you recall how **coercion** converted `bool` types to `int` types (because there was a well-known rule that made it obvious how this would be done), this might be a good example to start thinking about what possibilities make sense (or don't make sense).  
+
+Different **object types** (of course) serve different purposes. It may be intuitive to imagine potential uses a `list` **object**; but, it's interesting to note that we **index** (and "negative" **index**) into a `list` (just as we **iterate** through `for` loops) using an `int`, and can rely on `bool` **objects** when constructing **logical conditionals** for **boolean selection*, as demonstrated below. 
+
+```python
+print(z[0])  # Output: 1
+print(z[-1])  # Output: 3
+print(z[1])  # Output: 2
+print(z[-2])  # Output: 2
+
+my_array[my_array<3]  # Output: array([1, 2])
+```
+
+While Python's built-in **object types** like `list` and `str` (as discussed below) are powerful, sometimes you need more specialized tools for handling **numeric** data. The `np.array()` function allows you to create "arrays" specifically designed for efficient computation of mathematical operations with large amounts of **numeric** data compared to a Python `list` (of **numeric** values). In addition to its extensive functionality, the computational speed benefits of `numpy` are a big reason why `numpy` is (indeed) a popular library for numerical computing. The reason `np.array` **objects** can be offer faster computational performance is because the **object type** of the items in an `np.array` **objects** must all be identical. 
+
+In the code above, `my_array` is an `np.array` **object**, and every element of  The reason `my_array` is of **type** `int` (or, technically, an `int64` which explicitly indicates that `numpy` is using a 64-bit integer **object type**). This can be seen using the `dtype` **attribute** of the `np.array` **object**. Notice the similarity, but distinction between `type()` and `.dtype` (with the latter being the way to see the homogenous **object type** of an `np.array` **object**). 
+
+```python
+print(type(my_array))  # Output: <class 'numpy.ndarray'>
+print(my_array.dtype)  # Output: int64 (or another integer type depending on your system)
+```
+
+> The `numpy` model and `np.arrays` are a key part of working with **numeric** data in Python, offering more advanced capabilities for mathematical operations and data manipulation than basic Python lists. So keep an eye on the the `numpy` library. It will likely be something that you'll likely come across in different context relatively frequently in the future. 
+
+
+## str (and sentence.split()) as opposed to int versus float versus bool
+
+In Python, a **string** (`str` **object type**) is a sequence of **characters** enclosed within (either single or double) quotes. **Strings** are one of the most commonly used **object types** for representing text (obviously), from single words to entire sentences or paragraphs. For example, `sentence` below is a **string object**. 
+
+```python
+sentence = "Learning Python is fun!"
+```
+
+You can treat strings as sequences of individual characters, and each character has an index (starting from 0), just as if it was a `list` or an `np.array`! For instance, to access the first, sixth, eleventh, and ninth, third to last, and last characters of the string we would use the following.
+
+```python
+first_char = sentence[0]
+print(first_char)  # Output: 'L'
+
+first_char = sentence[5]
+print(first_char)  # Output: 'i'
+
+first_char = sentence[10]
+print(first_char)  # Output: 't'
+
+first_char = sentence[8]
+print(first_char)  # Output: ' '
+
+first_char = sentence[-3]
+print(first_char)  # Output: 'u'
+
+first_char = sentence[-1]
+print(first_char)  # Output: '!'
+
+```
+
+**Strings**, however, are **immutable**, which means that once created, **strings** cannot change individual characters within the string. You may recall that this **immutable** behavior is what distinguishes a `tuple` (which like a **string** is **immutable**) compared to a `list` (which unlike a **string** is **mutable**). So, trying to modify a specific letter, like `sentence[8] = '-'` will result in an error. Nonetheless, **strings** can still be manipulated in various ways to simply create new strings as needed. So, to "change" a **string** means to just create a new different **string**, rather than editing the original **string**. 
+
+One of the most useful operations on **strings** is to break them apart into a **list**. As you know, a **list** in Python is an ordered collection of items, each of which can be of any **object type**. As you might expect, if you break a **string** apart into a **list**, the resulting elements of the **list** will be the (sub) **strings** (or **characters**) of the original **string**. But since a **list** is **mutable**, the "items" of the "string" in the converted **list** form could then be changed. Then (as should be reasonably expected) the modified **list** could be converted back into a **string**, producing an "edited" version of the original **string**.
+
+To convert a **string** into a **list** of words, you can use the `split()` method of the **string object**. By default, `split()` divides the **string** wherever there is a space, creating a list of words. **Strings** also have a `join()` method, the most useful construction of which is for the `" "` blank space string, which as demonstrated below can below can be used to reconstruct a **string** from a **list**.
+
+```python
+words = sentence.split()
+print(words)  # Output: ['Learning', 'Python', 'is', 'fun!']
+
+words[3] = 'not'
+
+words.append('too')  # the append method of a list modifies a list
+words.append('bad')  # by adding an item to the end of the list
+words += ['once', 'you', 'get', 'the', 'hang', 'of', 'the', 'process']  # '+' operator overloading
+
+" ".join(words)
+```
+
+As you can see above, converting a **string** to a **list** allows us to work with the words of a sentence individually, and leverage **list** all the functionality of **list** operations. For example, we could now iterate over the words with a `for` loop, count the number of words with `len(words)`, or access and modify individual words or expense the **list** "sentence" (as we've done above), etc. 
+
+
+## operator overloading polymorphism with + and .sum()
+
+In Python, the same **operator** can behave differently depending on the **object types** being operated on. This is called **operator overloading** and is a specific case of a broader concept known as **polymorphism** (meaning "many behaviors"). **Polymorphism** in the form of **operator overloading** allows different **object types** to respond to the same **operation** in ways that are most appropriate to their **object type**.
+
+Let's take the `+` **operator** as an example. In Python, `+` behaves differently depending on whether it’s applied to numbers (like `float` or `int`), **strings**, or `list` **object types**. For instance, `+` **concatenates** (or joins) **strings** together. This is of course an example of **operator overloading** because `+` is being used in a way that is specific to **strings**. 
+
+```python
+greeting = "Hello, " + "world!"
+print(greeting)  # Output: Hello, world!
+```
+
+Similarly, when `+` is applied to two `list` **object types**, it **concatenates** (or joins or combines) the two into one, extending the original `list` with the elements of the second one. You may recognize that you've already seen this behavior above, but here it is again in a slightly different manner. We used `+=` in the version of this example above, which is just shorthand for combining and assigning in one step. 
+
+```python
+words = ['Learning', 'Python', 'is', 'not', 'too', bad']
+new_words = ['once', 'you', 'get', 'the', 'hang', 'of', 'the', 'process']
+words = words + new_words  # words += ['once', 'you', 'get', 'the', 'hang', 'of', 'the', 'process']
+print(words)
+# Output: ['Learning', 'Python', 'is', 'not', 'too', 'bad', 'once', 'you', 'get', 'the', 'hang', 'of', 'the', 'process']
+```
+
+It actually makes a lot of sense that both **string** and `list` **object types** behave in a similar way regarding **concatenation**. Especially when you remember that you can **index** into a **string** using `int` just as you can with a `list` **object types**. 
+
+To drive the **concatenation** behavior of **operator overloading** when it comes to `+` and **strings**, recall how the construction `df.isna().sum(axis=1)` counts the number of missing values across rows by **coercing** `True` and `False` to `1` and `0` and summing them. What, then, would `df[["string_column_1","string_column_1"]].sum(axis=1)` do?
+ 
 
 ## What are `pandas DataFrame objects`?
-
-> **LEC Extensions / New Topics**
->
-> 1. 
->     4. [What are `pandas DataFrame objects`?](week-02-Coding#what-are-pandas-dataframe-objects)
   
 Week 02 formally introduced `list`, `dict`, `np.array` and `str` "object" `types` (as opposed to "data" `types`); but, you actually encountered `str`, `list`, and `dict` (**dictionary**) `python object types` in Week 01 (perhaps without particularly noticing) in the [Missingness I](week-01-Data-Summarization#Missingness-I), [boolean values and coercion](week-01-Data-Summarization#Boolean-Values-and-Coercion), and [`Pandas` column data `types`](week-01-Data-Summarization#pandas-column-data-types) sections of the course wiki-textbook where they were used to defined `pandas DataFrame objects`.
 
@@ -213,12 +337,6 @@ data['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 ```
 
 ## More Loops 
-
-> 3.
->     1. [`for x in lst`](week-02-Coding#More-Loops) and [`for word in sentence.split()`](week-02-Coding#More-Loops) and 
->         1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re`~
->     2. more loops... such as [`for i,x in enumerate(a_list)`](week-02-Coding#More-Loops)
->         1. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
 
 It is sometimes useful to iterate through a custom list rather than a `range(n)` generator. 
 Below, instead of "iterator" `i`, we denote the "iterator" as `x` to emphasize that it's not a "numerical index iterator".
