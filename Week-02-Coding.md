@@ -336,6 +336,60 @@ df['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 data['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 ```
 
+## scipy.stats and probability
+
+Probability is the mathematical framework that allows us to model chance (or uncertainty). In many real-world situations, we deal with events or outcomes that are not certain, and probability helps us quantify the likelihood of these events. Python, with libraries like `numpy` and `scipy`, provides powerful tools for handling probability distributions, statistical methods, and random events. The `stats`  module within the `scipy` library (i.e., `scipy.stats`) provides a wide range of statistical functions and probability distributions (such as the normal distribution, binomial distribution, and many others, some of which we will introduce later). These tools allow us to model different types of random events and calculate related probabilities of interest. To get started, we’ll import the `stats` submodule from `scipy` as follows, but you may sometimes see this functionality imported with alternative aliasing, such as `import scipy.stats as ss`, etc.
+
+```python
+from scipy import stats
+```
+
+Now that we have `stats`, let's consider our first **probability distributions**. We'll start with the **multinomial distribution**. This models the probabilities of selecting `N` things from `n` options (potentially choosing each option more than once if `N` is greater than `n`). The simplest version of this would be if `N=1`, then we'd just be choosing one of the `n` options. An example of a **multinomial distribution** would be rolling a six-sided die. If we just roll once, `N=1` and `n=6` and we'll see the face up side of the die (which will be one of the outcomes 1 through 6 if we're talking about a normal die).  If you roll the die multiple times, or roll multiple identical dice (like in Yahtzee where you start by rolling 5 dice), then `N` changes but `n` does not. So in Yahtzee where you roll five dice, `N=5` and `n=6`. 
+
+> Since we're using very similar notation for the two key ideas here, `N` and `n`, you'll need to think carefully and clearly about what the different `N` and `n` are actually referring to. But that's why we're naming them so similarly. We want to make sure that you pause to think carefully about the distinction between the two ideas. Hopefully right now the difference is pretty clear. But later in more general circumstances stances, things might not be so obvious. 
+
+So far you've probably been imagining a "fair die" or "fair dice", meaning that the chance of each of the `k` outcomes (or sides of a die in our ongoing example) is equally likely. But the **multinomial distribution** allows for some flexibility here. It has another aspect that we've not yet considered which is the "chance" of each of the `k` outcomes, and we usually refer to this as `p`.  The `p` needs to be a "list" of `k` probabilities which sum to one (which makes intuitive sense if you think about it a bit). So, in our die example, `p` will be six fractions (or decimal numbers) between 0 and 1 which together sum to 1. Here's how you use `scipy.stats` to model the two examples we've considered so far, followed by one more examples where we're rolling a die that not "fair".
+
+```python
+from scipy import stats
+
+# Suppose we're rolling a single die and the probabilities of each face are equal (1/6).
+one_fair_die = stats.multinomial(n=1, p = [1/6] * 6)  # ready to roll
+# `[1/6] * 6` above is another interesting example of *operator overloading*
+# `[1/6] * 6` turns out to produce `[1/6,1/6,1/6,1/6,1/6,1/6]`... if you can't guess why, ask a ChatBot!
+
+N = 1
+one_fair_die.rvs(N)  # rvs stand for "random variable sample"
+# which here just means, "role one die" since `N=1`
+
+N = 5
+one_fair_die.rvs(N)  # but here it means "role five dice"
+
+one_UNfair_die = stats.multinomial(n=1, p=[0.05, 0.1, 0.15, 0.2, 0.25, 0.25] )  # ready to roll
+# We'll have to make sure were know which die face outcome corresponds to each probability...
+
+one_UNfair_die.rvs(N)  # roll the unfair die five times
+# Or is it role five "identically unfair dice"? Well... it's the same thing!
+```
+
+There's actually another, more clear way to do this with code that we should consider using for now. Consider the output of the code below and see if makes sense to you. Then compare the nature of the output below to the nature of the output of the code above.  Are you able to figure out how the random is output from the `stats.multinomial(...).rvs(N)` code is formatted? if you can't guess why, ask a ChatBot!
+
+```python
+import numpy as np
+# Roll a six-sided die 10 times
+rolls = np.random.choice([1, 2, 3, 4, 5, 6], size=10, p=[1/6] * 6)
+print(rolls)
+```
+
+The last thing we want to consider here is something called **conditional probability**, which takes the notational form $\Pr(A|B)$. Here's a question: is there such a thing as a "hot streak" when rolling dice? Say you're trying to roll "sixes" on a die, and you've rolled three in a row already(!), do you think you're more likely than usual, or less likely than usual to get another "six" on your next roll? Let's ask this question in notation of **conditional probability**. Are these two equal?
+
+$\Pr(\textrm{rolling a six}) = Pr(\textrm{rolling a six} | \textrm{the last three roll were a six})?$
+
+If you think this equality is true, then you're saying there's no such thing as a "hot streak" and your next roll does not depend on your last roll. This is true, so long as you're really rolling a "fair die" randomly. When the **conditional probability** probability statement can simplify, like if $\Pr(A|B) = \Pr(A)$ is true and knowing $B$ does not change the probability of $A$ occurring, then we say $A$ and $B$ are **independent**.  In the **multinomial distribution**, the `N` selections of the `n` different possible options is assumed to be **independent**. So, the chances that we'll choose the `n` different possible options could be different (depending on their relative probabilities given by `p`), but each time we choose an outcome (one of the `N` selections we make), this does depend on which options we've previously chosen (if we're imagining choosing our `N` selections sequentially). This also does mean that we couldn't sequentially change our value of `p` in some sort of sequentially dynamic process that uses different **multinomial distributions** over time. But, it does mean that for  `N` selections from `n` options drawn from a **multinomial distributions** with a fixed unchanging `p`, the `N` selections are **independent** and do not change in response to each other or affect each other in any way. 
+
+But there might be other examples where this is not true? Can you think of any? How about an example of drawing cards from a deck? Does the probability of drawing an Ace change if you've previously drawn and removed cards from the deck? 
+
+
 ## More Loops 
 
 It is sometimes useful to iterate through a custom list rather than a `range(n)` generator. 
