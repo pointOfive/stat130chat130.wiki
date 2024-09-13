@@ -1,31 +1,35 @@
 **TUT/HW Topics**
 
-1. first data types... [`tuple`](week-02-Coding#Types-II), [`list`](week-02-Coding#Types-II), [`dict`](week-02-Coding#Types-II)
-2. another key data type... [`np.array`](week-02-Coding#np.array) [and `np.random.choice`]
-3. loops... [`for i in range(n)`](week-02-Coding#for-loops) and [`print()`](week-02-Coding#for-loops)
-4. logical flow control... with [`if`](week-02-Coding#Logical-Flow-Control)/[`else`](week-02-Coding#Logical-Flow-Control)
-    1. [`try-except` blocks](week-02-Coding#Logical-Flow-Control)
+1. python object types... [_tuple_](week-02-Coding#Types), [_list_](week-02-Coding#types), [_dict_](week-02-Coding#Types)
+2. another key data type... [_np.array_](week-02-Coding#np-array) (and `np.random.choice`)
+3. for loops... [_for i in range(n):_](week-02-Coding#for-loops)
+    1. [_print()_](week-02-Coding#for-loops)
+    2. [_for x in some_list:_](week-02-Coding#More-for-Loops)
+    3. [_for i,x in enumerate(some_list):_](week-02-Coding#More-for-Loops)
+    4. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
+4. logical flow control... [_if_](week-02-Coding#Logical-Flow-Control), [_elif_](week-02-Coding#Logical-Flow-Control), [_else_](week-02-Coding#Logical-Flow-Control)
+    1. ~[_try-except_ blocks](week-02-Coding#Logical-Flow-Control)~
 
-**LEC Extensions / New Topics**
+**LEC Extensions**
 
-1. 
-    1. `type()` not "types of data" like quantitative or qualitative
-    2. `str` (and `sentence.split()`) as opposed to `int` versus `float` versus `bool`
-    3. operator overloading polymorphism with `+` and `.sum()`
-    4. [What are `pandas DataFrame objects`?](week-02-Coding#what-are-pandas-dataframe-objects)
-2. `from scipy import stats`, `stats.multinomial`, and probability [and `np.random.choice`]
-    1. conditional probability Pr(Y=y|X=x)
-3.
-    1. [`for x in lst`](week-02-Coding#More-Loops) and [`for word in sentence.split()`](week-02-Coding#More-Loops) and 
-        1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re`~
-    2. more loops... such as [`for i,x in enumerate(a_list)`](week-02-Coding#More-Loops)
-        1. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
-4. [`elif`](week-02-Coding#Logical-Flow-Control)
+1. more object types... [_type()_](week-02-Coding#more-types) 
+    1. [more indexing for "lists"](week-02-Coding#more-indexing)
+    2. [more _np.array_ with _.dtype_](week-02-Coding#more-nparray) 
+    3. [more "list" behavior with _str_ and _.split()_](week-02-Coding#more-list-behavior-with-str-and-split)
+        1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, and `re`~
+    4. [operator overloading](week-02-Coding#operator-overloading)
+2. [What are _pandas DataFrame objects_?](week-02-Coding#what-are-pandas-dataframe-objects)
+3. [_for word_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding/week-02-Coding#More-for-Loops) _in_ [_sentence.split():_](week-02-Coding#more-list-behavior-with-str-and-split)
+
+**LEC New Topics**
+
+1. [_from scipy import stats_, _stats.multinomial_, and probability](week-02-Coding#scipystats) (and `np.random.choice`)
+    1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](week-02-Coding#conditional-probability-and-independence)
 
 
-# TUT/HW Topics
+## TUT/HW Topics
 
-## Types II
+### Types
 
 A `tuple` is an object containing an "sequential collection" of "things" that is created and represented with round brackets.
 Tuples are **immutable**, which means that after a tuple is created you cannot change, add, or remove items; so, tuples's are ideal for representing data that shouldn’t really change, like birthday dates or geolocation coordinates of natural landmarks.
@@ -41,7 +45,7 @@ Unlike tuples, lists are **mutable**, which means they can be altered after thei
 ```python
 example_list = [1, 'banana', 7.77, 1] # lists can also contain duplicate elements like tuples
 example_list.append('new item') # here we add a new element onto the list
-# to do the same thing with a tuple you'd have to completely create a completely new tuple 
+# to do the same thing with a tuple you'd have to completely create a completely new tuple
 # as `example_tuple_update = (1, 'banana', 7.77, 1, 'new item')`
 example_list
 ```
@@ -56,10 +60,10 @@ del example_dict['quantity'] # removes a "key-value" pair
 ```
 
 The use of **dictionaries** to rename the columns of `pandas DataFrame objects` was previously seen in the [Variables and Observations](week-01-Data-Summarization#Variables-and-Observations) section of Week 01 of the course wiki-textbook; and an example of a more elaborate **dictionary** object and its extension (again related to the `pandas DataFrame objects` context) is given in the 
-"[What are `pandas DataFrame objects`?](week-02-Coding#what-are-pandas-dataframe-objects)" section below.
+"[What are _pandas DataFrame objects_?](week-02-Coding#what-are-pandas-dataframe-objects)" section below.
 
 
-## `np.arary`
+### _np.arary_
 
 NumPy is a `Python` library that contains the most efficient versions of standard numerical routines.
 For example, a NumPy `np.array` is preferred over a list for its speed and functionality in numerical tasks.
@@ -77,7 +81,7 @@ random_element = np.random.choice(example_array)
 random_element
 ```
 
-## for loops
+### _for_ loops
 
 The `range(n)` function in `Python` **generates** numbers from `0` to `n-1`.
 > If you try to run the `range(n)` function to produce these values, it won't do anything because it is a so-called **generator** which means it will only produce the actual values within the context of a looping structure which sequentially requests the values.  This is actually clever because it means the actual numbers themselves don't actually have to be stored in memory anywhere, and can instead just be sequentially produced one at a time as needed. 
@@ -115,7 +119,45 @@ Here's a step by step break down of what the `for` loop code above is doing.
     5. This process repeats until `i` has "iterated" through all of the values produced by the `range` generator.
 6. Termination: once `i` has reached `4` there are no more `i` "iterations", the loop ends, and the program continues with any code following the loop.
 
-## Logical Flow Control
+### More _for_ Loops 
+
+It is sometimes useful to iterate through a custom list rather than a `range(n)` generator. 
+Below, instead of "iterator" `i`, we denote the "iterator" as `x` to emphasize that it's not a "numerical index iterator".
+> This is not strictly necessary, since you can name your "iterator" variable whatever you want to and then access it as such in the body of the for loop.
+
+```python
+a_list = ['apple', 'banana', 'cherry'] # or, equivalently: `a_list = "apple banana cherry".split()`
+for x in a_list: # note that we don't have to use the `range()` function here!
+    print(x)     # we can just "iterate" through the "iterable" list `a_list`!
+```
+
+It is additionally sometimes useful to both iterate through a custom list but also still have a "numerical index iterator" as well.
+This is done with by wrapping the `enumerate()` function around a list (or tuple) object.
+
+```python
+for i,x in enumerate(a_list):
+    print(f"Index: {i}") # this useful syntax pastes `i` into the displayed string
+    print(f"Value: {x}") # this useful syntax pastes `x` into the displayed string
+    print("Iteration Completed")
+```
+
+The `enumerate(a_list)` "numerical index iterator" (`i`) to the "iterable" list (`a_list`) and returns it as an enumerate object which the `for` loop understands and unpacks into `i` and `x` at each "iteration" as indicated by the `i,x` syntax. 
+
+One more `for` loop structure that can sometimes be useful is "iterating" through dictionaries based on the `.items()`, `.keys()`, or `.values()` methods of a dictionary.
+
+```python
+my_dict = {'a': 1, 'b': 2, 'c': 3}
+for key in my_dict.keys():
+    print(key)
+
+for key, value in my_dict.items():
+    print(f"Key: {key}, Value: {value}")
+
+for value in my_dict.values():
+    print(value)
+```
+
+### Logical Flow Control
 
 FizzBuzz is a classic programming challenge that’s often used to teach basic programming concepts like loops and conditionals. 
 In the FizzBuzz problem, you loop through a range of numbers, and then do the follow for each number.
@@ -163,11 +205,11 @@ except Exception as e:
 ```
 
 
-# LEC Extensions / New Topics
+## LEC Extensions / New Topics
 
-## type and dtype
+### More types
 
-The `type()` function in Python is used to determine the type of an **object** at runtime. It's different from discussing **types of data** (like **numerical** or **categorical**) because `type()` is focused on the specific data structure (called the **class**) of the **object** in the Python programming language. Whereas, we would instead consider **types of data** (like **numerical** or **categorical**) to inform decisions about what kind of analysis would be most appropriate. 
+While we will consider **types of data** (like **numerical** or **categorical**) to inform decisions about what kind of analysis are going to be the most appropriate for a given dataset (as we saw when discussing [_.describe()_](week-01-Data-Summarization#types-i) and [_.value_counts()_](week-01-Data-Summarization#types-i)), this is somewhat different than considering the **type** of an **object** in Python. To determine the **type** of an **object** in Python we us the `type()` function, which returns the specific data structure (called the **class**) of the **object** in the Python programming language. 
 
 For example:
 ```python
@@ -197,11 +239,13 @@ y = float(10)  # Converting an integer to a float
 print(type(y))  # <class 'float'>
 ```
 
-Here, `type()` returns the **class** of the **object**, which tells you what kind of data structure it is: `int`, `str`, `list`, etc. In the `bool` examples, `True` and the result of a comparison `5 > 3` are both of **type** `bool`. In the `float` examples, `3.14` is a **numeric** (floating-point) decimal number, and converting `10` to a `float` gives a `float` type as well. And the final line of code explicitly converts (as opposed to implicitly **coercing**) an `int` type into a `float`. 
+Here, `type()` returns the **class** of the **object**, which tells you what kind of data structure it is: `int`, `str`, etc. (and we've previously introduced [_tuple_](week-02-Coding#Types-II), [_list_](week-02-Coding#Types-II), [_dict_](week-02-Coding#Types-II) **object types**). In the `bool` examples, `True` and the result of a comparison `5 > 3` are both of **type** `bool`. In the `float` examples, `3.14` is a **numeric** (floating-point) decimal number, and converting `10` to a `float` gives a `float` type as well. And the final line of code explicitly converts (as opposed to implicitly **coercing**) an `int` type into a `float`. 
 
-Something to consider would be what might happen the other way, if we tried to convert a `float` (such as `x2` above) to an `int` (as in `int(x2)`).  More generally, what different **object types** types might naturally convert to other **object types**? If you recall how **coercion** converted `bool` types to `int` types (because there was a well-known rule that made it obvious how this would be done), this might be a good example to start thinking about what possibilities make sense (or don't make sense).  
+Something to consider would be what might happen the other way, if we tried to convert a `float` (such as `x2` above) to an `int` (as in `int(x2)`).  More generally, what different **object types** types might naturally convert to other **object types**? If you recall how [**coercion**](week-01-Data-Summarization#Boolean-Values-and-Coercion) automatically converted `bool` types to `int` types (because there was a well-known rule that made it obvious how this would be done), this might be a good example to start thinking about what possibilities make sense (or don't make sense).  
 
-Different **object types** (of course) serve different purposes. It may be intuitive to imagine potential uses a `list` **object**; but, it's interesting to note that we **index** (and "negative" **index**) into a `list` (just as we **iterate** through `for` loops) using an `int`, and can rely on `bool` **objects** when constructing **logical conditionals** for **boolean selection*, as demonstrated below. 
+### More indexing
+
+Different **object types** (of course) serve different purposes. It may be intuitive to imagine potential uses a `list` **object**; but, it's interesting to note that we **index** (and "negative" **index**) into a `list` (just as we **iterate** through `for` loops) using an `int` and can rely on `bool` **objects** when constructing **logical conditionals** for **boolean selection* as demonstrated below.
 
 ```python
 print(z[0])  # Output: 1
@@ -212,6 +256,10 @@ print(z[-2])  # Output: 2
 my_array[my_array<3]  # Output: array([1, 2])
 ```
 
+The indexing shown above is actually just analogous to the [row-based indexing](week-01-Data-Summarization#sorting-and-iloc-indexing) and [boolean selection indexing](week-01-Data-Summarization#logical-conditionals-boolean-selectionsubsetting-and-loc-indexing-v2) using **logical conditionals** that we previously. Indeed, you will be able to **slice** index into `list` and `np.array` **objects** just as with `pandas` **DataFrames**. Ask a ChatBot for examples of how to select elements from `list` and `np.array` **objects** if you are curious to see some of the options available for doing this. 
+
+### More _np.array_
+
 While Python's built-in **object types** like `list` and `str` (as discussed below) are powerful, sometimes you need more specialized tools for handling **numeric** data. The `np.array()` function allows you to create "arrays" specifically designed for efficient computation of mathematical operations with large amounts of **numeric** data compared to a Python `list` (of **numeric** values). In addition to its extensive functionality, the computational speed benefits of `numpy` are a big reason why `numpy` is (indeed) a popular library for numerical computing. The reason `np.array` **objects** can be offer faster computational performance is because the **object type** of the items in an `np.array` **objects** must all be identical. 
 
 In the code above, `my_array` is an `np.array` **object**, and every element of  The reason `my_array` is of **type** `int` (or, technically, an `int64` which explicitly indicates that `numpy` is using a 64-bit integer **object type**). This can be seen using the `dtype` **attribute** of the `np.array` **object**. Notice the similarity, but distinction between `type()` and `.dtype` (with the latter being the way to see the homogenous **object type** of an `np.array` **object**). 
@@ -221,10 +269,12 @@ print(type(my_array))  # Output: <class 'numpy.ndarray'>
 print(my_array.dtype)  # Output: int64 (or another integer type depending on your system)
 ```
 
+Also notice that `.dtype` **attribute** of an `np.array` **object** serves exactly the same purpose as the analogous `.dtypes` **attribute** of a `pd.DataFrame` **object** [introduced previously](week-01-Data-Summarization#pandas-column-data-types); and similarly; that the `type()` (and changing the **object type** demonstrated [above](week-02-Coding#more-types)) of an **object** should remind you of the `.astype()` **method** introduced alongside `.dtypes` for setting the **type** of data with a column of a `pd.DataFame` **object**.
+
 > The `numpy` model and `np.arrays` are a key part of working with **numeric** data in Python, offering more advanced capabilities for mathematical operations and data manipulation than basic Python lists. So keep an eye on the the `numpy` library. It will likely be something that you'll likely come across in different context relatively frequently in the future. 
 
 
-## str (and sentence.split()) as opposed to int versus float versus bool
+### More _list_ behavior with _str_ and _.split()_
 
 In Python, a **string** (`str` **object type**) is a sequence of **characters** enclosed within (either single or double) quotes. **Strings** are one of the most commonly used **object types** for representing text (obviously), from single words to entire sentences or paragraphs. For example, `sentence` below is a **string object**. 
 
@@ -277,7 +327,7 @@ words += ['once', 'you', 'get', 'the', 'hang', 'of', 'the', 'process']  # '+' op
 As you can see above, converting a **string** to a **list** allows us to work with the words of a sentence individually, and leverage **list** all the functionality of **list** operations. For example, we could now iterate over the words with a `for` loop, count the number of words with `len(words)`, or access and modify individual words or expense the **list** "sentence" (as we've done above), etc. 
 
 
-## operator overloading polymorphism with + and .sum()
+### Operator Overloading
 
 In Python, the same **operator** can behave differently depending on the **object types** being operated on. This is called **operator overloading** and is a specific case of a broader concept known as **polymorphism** (meaning "many behaviors"). **Polymorphism** in the form of **operator overloading** allows different **object types** to respond to the same **operation** in ways that are most appropriate to their **object type**.
 
@@ -303,7 +353,7 @@ It actually makes a lot of sense that both **string** and `list` **object types*
 To drive the **concatenation** behavior of **operator overloading** when it comes to `+` and **strings**, recall how the construction `df.isna().sum(axis=1)` counts the number of missing values across rows by **coercing** `True` and `False` to `1` and `0` and summing them. What, then, would `df[["string_column_1","string_column_1"]].sum(axis=1)` do?
  
 
-## What are `pandas DataFrame objects`?
+### What are `pandas DataFrame objects`?
   
 Week 02 formally introduced `list`, `dict`, `np.array` and `str` "object" `types` (as opposed to "data" `types`); but, you actually encountered `str`, `list`, and `dict` (**dictionary**) `python object types` in Week 01 (perhaps without particularly noticing) in the [Missingness I](week-01-Data-Summarization#Missingness-I), [boolean values and coercion](week-01-Data-Summarization#Boolean-Values-and-Coercion), and [`Pandas` column data `types`](week-01-Data-Summarization#pandas-column-data-types) sections of the course wiki-textbook where they were used to defined `pandas DataFrame objects`.
 
@@ -336,7 +386,7 @@ df['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 data['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 ```
 
-## scipy.stats and probability
+### _scipy.stats_
 
 Probability is the mathematical framework that allows us to model chance (or uncertainty). In many real-world situations, we deal with events or outcomes that are not certain, and probability helps us quantify the likelihood of these events. Python, with libraries like `numpy` and `scipy`, provides powerful tools for handling probability distributions, statistical methods, and random events. The `stats`  module within the `scipy` library (i.e., `scipy.stats`) provides a wide range of statistical functions and probability distributions (such as the normal distribution, binomial distribution, and many others, some of which we will introduce later). These tools allow us to model different types of random events and calculate related probabilities of interest. To get started, we’ll import the `stats` submodule from `scipy` as follows, but you may sometimes see this functionality imported with alternative aliasing, such as `import scipy.stats as ss`, etc.
 
@@ -381,6 +431,8 @@ rolls = np.random.choice([1, 2, 3, 4, 5, 6], size=10, p=[1/6] * 6)
 print(rolls)
 ```
 
+### Conditional Probability and Independence
+
 The last thing we want to consider here is something called **conditional probability**, which takes the notational form $\Pr(A|B)$. Here's a question: is there such a thing as a "hot streak" when rolling dice? Say you're trying to roll "sixes" on a die, and you've rolled three in a row already(!), do you think you're more likely than usual, or less likely than usual to get another "six" on your next roll? Let's ask this question in notation of **conditional probability**. Are these two equal?
 
 $\Pr(\textrm{rolling a six}) = Pr(\textrm{rolling a six} | \textrm{the last three roll were a six})?$
@@ -389,41 +441,3 @@ If you think this equality is true, then you're saying there's no such thing as 
 
 But there might be other examples where this is not true? Can you think of any? How about an example of drawing cards from a deck? Does the probability of drawing an Ace change if you've previously drawn and removed cards from the deck? 
 
-
-## More Loops 
-
-It is sometimes useful to iterate through a custom list rather than a `range(n)` generator. 
-Below, instead of "iterator" `i`, we denote the "iterator" as `x` to emphasize that it's not a "numerical index iterator".
-> This is not strictly necessary, since you can name your "iterator" variable whatever you want to and then access it as such in the body of the for loop.
-
-```python
-a_list = ['apple', 'banana', 'cherry'] # or, equivalently: `a_list = "apple banana cherry".split()`
-for x in a_list: # note that we don't have to use the `range()` function here!
-    print(x)     # we can just "iterate" through the "iterable" list `a_list`!
-```
-
-It is additionally sometimes useful to both iterate through a custom list but also still have a "numerical index iterator" as well.
-This is done with by wrapping the `enumerate()` function around a list (or tuple) object.
-
-```python
-for i,x in enumerate(a_list):
-    print(f"Index: {i}") # this useful syntax pastes `i` into the displayed string
-    print(f"Value: {x}") # this useful syntax pastes `x` into the displayed string
-    print("Iteration Completed")
-```
-
-The `enumerate(a_list)` "numerical index iterator" (`i`) to the "iterable" list (`a_list`) and returns it as an enumerate object which the `for` loop understands and unpacks into `i` and `x` at each "iteration" as indicated by the `i,x` syntax. 
-
-One more `for` loop structure that can sometimes be useful is "iterating" through dictionaries based on the `.items()`, `.keys()`, or `.values()` methods of a dictionary.
-
-```python
-my_dict = {'a': 1, 'b': 2, 'c': 3}
-for key in my_dict.keys():
-    print(key)
-
-for key, value in my_dict.items():
-    print(f"Key: {key}, Value: {value}")
-
-for value in my_dict.values():
-    print(value)
-```
