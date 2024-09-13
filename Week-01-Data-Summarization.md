@@ -29,9 +29,9 @@ ___ ii. [statistic calculation functions](#some-statistics-calculations)
 3. ...such as how to handle missing values using more advanced techniques that don't just "ignore" or "remove" them (for example by filling or imputing the missing values and the assumptions required when doing so...)
 4. ...further "data wrangling topics" such as "joining" and "merging"; "pivoting", "wide to long", and "tidy" data formats; etc.
 
-# TUT/HW Topics
+## TUT/HW Topics
 
-## import
+### import
 
 ```python
 import pandas as pd # aliasing usage is `pd.read_csv()`
@@ -39,7 +39,7 @@ import pandas # original name usaged is `pandas.read_csv()`
 from pandas import read_csv # funtion only import usage is `read_csv()`
 ```
 
-## read_csv
+### read_csv
 
 ```python
 import pandas as pd
@@ -75,7 +75,7 @@ titanic_df = pd.read_csv(working_url)
 See the [Function/Method Arguments](#functionmethod-arguments) section below for further details!
  
 
-## Missingness I
+### Missingness I
 
 In Python we generally use the `pandas` library to count missing values.
 Specifically, we use the `.isna()` (or equivalently `isnull()` since it is just an **alias** for `.isna()`) followed by `.sum()`.
@@ -115,7 +115,7 @@ print(missing_values_per_row)
 
 For more details regarding "boolean values and coercion", see [Boolean Values and Coercion](#Boolean-Values-and-Coercion).
 
-## Variables and Observations
+### Variables and Observations
 
 ```python
 import pandas as pd
@@ -152,7 +152,7 @@ Variables can be [numerical (quantitative) or categorical (qualitative)](https:/
 
 > Missing values in datasets need to be handled carefully during analysis because they can affect the results. Different statistical analyses and tools have their own ways of dealing with missing values, either by ignoring, removing them, or filling them in with estimated values. These techniques are beyond the scope of STA130 so we will not introduce or consider them here.
 
-## Types I
+### Types I
 
 The `.describe()` **method** provides descriptive statistics that summarize **numerical data** in terms of its location (or position) and scale (or spread). Its provides mean, standard deviation, median (50th percentile), quartiles (25th and 75th percentile), and minimum and maximum values.
 
@@ -179,7 +179,7 @@ print(numerical_stats)
 print(embarked_counts)
 ```
 
-## Missingness II
+### Missingness II
 
 ```python
 # Assuming 'df' is your DataFrame
@@ -202,7 +202,7 @@ The order in which you remove rows or columns with missing values to some degree
 > The `del df['col']` expression is a somewhat unusual looking line of `python` code which is the result of the `python dict type` structure underlying `pandas DataFrame objects` which will be addressed in Week 02, and in the "[What are pandas DataFrame objects?](week-02-Coding#what-are-pandas-dataframe-objects)" section of the Week 02 course wiki-textbook.
 
 
-## Grouping and Aggregation
+### Grouping and Aggregation
 
 Grouping and aggregation are powerful concepts in data analysis, particularly with pandas in Python. They allow you to organize data into groups and then perform operations on those groups to extract insights.
 
@@ -215,10 +215,10 @@ Grouping and aggregation are powerful concepts in data analysis, particularly wi
 Missing values in the grouping column (`"col1"`) will result in a separate group if there are any, while the `.describe()` **method** automatically excludes missing values when calculating descriptive statistics for `"col2"`.
 
 
-# LEC Extensions
+## LEC Extensions
 
 
-## Function/Method Arguments
+### Function/Method Arguments
 
 The `pandas.read_csv` `python` (`pandas`) **function** is used to read a CSV (Comma Separated Values) file as a `pandas DataFrame object` (that can be assigned into a `python` variable). Running the following in a `jupyter notebook cell` will show you that the `pandas.read_csv` **function** can be controlled with a huge number of **arguments**.
 
@@ -276,7 +276,7 @@ df.dropna(inplace=True) # where the so-called "side-effect" of this *method*
 > - [Grouping and Aggregation](week-01-Data-Summarization#Grouping-and-Aggregation)
 
 
-## Boolean Values and Coercion
+### Boolean Values and Coercion
 
 In pandas, **boolean** values are represented as `True` or `False`. When you use the `.isna()` method on a DataFrame, it returns a DataFrame of boolean values, where each value is `True` if the corresponding element is missing and `False` otherwise.
 
@@ -309,7 +309,7 @@ In the output, `bool_df` shows that in data in the DataFrame is boolean after ap
 > For more details regarding "counting missing values", see [Missingness I](week-01-Data-Summarization#Missingness-I) and [Missingness II](week-01-Data-Summarization#Missingness-II). For additional examples creating boolean values using logical conditionals, see [Logical Conditionals and Boolean Selection/Subsetting](week-01-Data-Summarization#logical-conditionals-and-boolean-selection-subsetting) below.
 
 
-## _pandas_ column data _types_
+### _pandas_ column data _types_
 
 As demonstrated below
 
@@ -357,7 +357,7 @@ Tying these "data" types back to the `.describe()` and `...value_counts()` **met
 > For methods that do support `inplace`, such as `drop()`, `fillna()`, or `replace()`, the `inplace=True` parameter modifies the original DataFrame without creating a new one. Since `.astype()` doesn't support `inplace`, you need to explicitly assign the result to the column you want to change.
 
   
-## Some Statistics Calculations
+### Some Statistics Calculations
 
 The `.describe()` method in `pandas` provides a quick statistical summary of numerical columns in a `pandas DataFrame object`. It computes several key statistics, which are especially useful for understanding the nature of the distribution of the data (such as its usual values and the general spread of values around this usual value, as will be discussed later in Week 03). Here's an explanation of the statistical functions computed by `.describe()` and their corresponding programatic or mathematical notations as applicable.
 
@@ -422,7 +422,7 @@ The `.describe()` method in `pandas` provides a quick statistical summary of num
 
 These are **statistics** for **numeric** data; whereas, the `df['x'].value_counts()` **method** returns the count of each unique value in the data and so is contrastingly appropriate when column `x` contains non-numeric (**categorical**) data. Using `df['x'].value_counts(dropna=False)` will additionally includes the number of missing values in the column in the returned counts; whereas, to determine this for **numeric** variables in the context of `df.describe()` would require a relative comparison to `df.shape` or `df['x'].size`.
 
-## Sorting and _.iloc_ Indexing
+### Sorting and _.iloc_ Indexing
 
 We can look into `pandas DataFrame object` datasets, such as the one introduced in LEC
 
@@ -469,7 +469,7 @@ df.iloc[0:5, :].index  # is also still (0, 1, 2, 3, 4)
 df.dropna().iloc[0:5, :].index  # is actually (0, 1, 2, 3, 6) instead of "indexes" (0, 1, 2, 3, 4) corresponding to "0:5"
 ```
 
-## Logical Conditionals, Boolean Selection/Subsetting, and _.loc_ indexing V2
+### Logical Conditionals, Boolean Selection/Subsetting, and _.loc_ indexing V2
 
 Sorting alphabetically (or even numerically) and then subsetting by actually row index numbers is going to end up feeling pretty tedious. Fortunately, we can use **logical conditionals** to **subset** to only the parts of a dataset we are interested in by using so-called **boolean selection**.
 
