@@ -1,4 +1,4 @@
-# 00 Tools
+## 00 Tools
 
 This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/wiki/). The other primary tools and resources of the course are as follows.
 
@@ -10,7 +10,7 @@ This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/
 6. Course [Piazza Discussion Board](https://piazza.com/utoronto.ca/fall2024/sta130)
 
 
-# Week 01 Data Summarization
+## Week 01 Data Summarization
 
 **TUT/HW Topics**
 
@@ -44,7 +44,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 4. ...further "data wrangling topics" such as "joining" and "merging"; "pivoting", "wide to long", and "tidy" data formats; etc.
 
 
-# Week 02 Coding
+## Week 02 Coding
 
 **TUT/HW Topics**
 
@@ -83,7 +83,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 5. ...such as text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re` (which are introduced but are generally out of scope for STA130)
 
 
-# Week 03 Data Visualization
+## Week 03 Data Visualization
 
 **TUT/HW Topics**
 
@@ -117,7 +117,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 4. ...such as kernel functions for kernel density estimation
 5. ...bokeh, shiny, d3, ...
 
-# Week 04 Bootstrapping
+## Week 04 Bootstrapping
 
 **TUT/HW Topics**
 
@@ -149,7 +149,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 4. ... the alternative sampling function `np.random.choice(size, p, replace=True)` which will be introduced for different purposes later
 
 
-# Week 05 Hypothesis Testing
+## Week 05 Hypothesis Testing
 
 **TUT/HW Topics**
 
@@ -175,7 +175,7 @@ ___ i\. Type I and Type II errors
 3. Simulation versus theoretical hypothesis testing frameworks, z-tests and t-tests, parametric versus nonparametric hypothesis testing frameworks, other tests such as Chi-squared or F-tests, etc...
 
 
-# Week 06 Simple Linear Regression
+## Week 06 Simple Linear Regression
 
 **LEC 1 New Topics**
 
