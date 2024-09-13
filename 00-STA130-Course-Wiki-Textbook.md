@@ -48,26 +48,31 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 
 **TUT/HW Topics**
 
-1. first data types... [_tuple_](week-02-Coding#Types-II), [_list_](week-02-Coding#Types-II), [_dict_](week-02-Coding#Types-II)
-2. another key data type... [_np.array_](week-02-Coding#np.array) (and `np.random.choice`)
-3. loops... [_for i in range(n):_](week-02-Coding#for-loops) and [_print()_](week-02-Coding#for-loops)
-4. logical flow control... with [_if_](week-02-Coding#Logical-Flow-Control) and [_else_](week-02-Coding#Logical-Flow-Control)
-    1. [_try-except_ blocks](week-02-Coding#Logical-Flow-Control)
+1. python object types... [_tuple_](week-02-Coding#Types), [_list_](week-02-Coding#types), [_dict_](week-02-Coding#Types)
+2. another key data type... [_np.array_](week-02-Coding#np-array) (and `np.random.choice`)
+3. for loops... [_for i in range(n):_](week-02-Coding#for-loops)
+    1. [_print()_](week-02-Coding#for-loops)
+    2. [_for x in some_list:_](week-02-Coding#More-for-Loops)
+    3. [_for i,x in enumerate(some_list):_](week-02-Coding#More-for-Loops)
+    4. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
+4. logical flow control... [_if_](week-02-Coding#Logical-Flow-Control), [_elif_](week-02-Coding#Logical-Flow-Control), [_else_](week-02-Coding#Logical-Flow-Control)
+    1. ~[_try-except_ blocks](week-02-Coding#Logical-Flow-Control)~
 
-**LEC Extensions / New Topics**
+**LEC Extensions**
 
-> Topic numbers below correspond to related extensions and developments building from the topic items above.
+1. more object types... [_type()_](week-02-Coding#more-types) 
+    1. [more indexing for "lists"](week-02-Coding#more-indexing)
+    2. [more _np.array_ with _.dtype_](week-02-Coding#more-nparray) 
+    3. [more "list" behavior with _str_ and _.split()_](week-02-Coding#more-list-behavior-with-str-and-split)
+        1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, and `re`~
+    4. [operator overloading](week-02-Coding#operator-overloading)
+2. [What are _pandas DataFrame objects_?](week-02-Coding#what-are-pandas-dataframe-objects)
+3. [_for word_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding/week-02-Coding#More-for-Loops) _in_ [_sentence.split():_](week-02-Coding#more-list-behavior-with-str-and-split)
 
-1.  1. "object" `type()` [as opposed to "data type" (like numerical or categorical)]
-    2. `str` (and `sentence.split()`) as opposed to `int` versus `float` versus `bool`
-    3. operator overloading polymorphism with `+` and `.sum()`
-2. `from scipy import stats`, `stats.multinomial`, and probability (and `np.random.choice`)
-    1. conditional probability Pr(Y=y|X=x)
-3.  1. [_for x in lst:_](week-02-Coding#More-Loops) and [_for word in sentence.split():_](week-02-Coding#More-Loops) and 
-        1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re`~
-    2. more loops... such as [_for i,x in enumerate(a_list):_](week-02-Coding#More-Loops)
-        1. ~`for key,val in dictionary.items():` and `dictionary.keys()` and `dictionary.values()`~
-4. [_elif_](week-02-Coding#Logical-Flow-Control)
+**LEC New Topics**
+
+1. [_from scipy import stats_, _stats.multinomial_, and probability](week-02-Coding#scipystats) (and `np.random.choice`)
+    1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](week-02-Coding#conditional-probability-and-independence)
 
 **Out of scope**
 
