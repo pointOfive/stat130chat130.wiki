@@ -18,7 +18,7 @@
     3. [more "list" behavior with _str_ and _.split()_](week-02-Coding#more-list-behavior-with-str-and-split)
         1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, and `re`~
     4. [operator overloading](week-02-Coding#operator-overloading)
-2. [What are _pandas DataFrame objects_?](week-02-Coding#what-are-pandas-dataframe-objects)
+2. [What are _pandas DataFrame objects_?](week-02-Coding#what-are-pddataframe-objects)
 3. [_for word_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding/week-02-Coding#More-for-Loops) _in_ [_sentence.split():_](week-02-Coding#more-list-behavior-with-str-and-split)
 
 **LEC New Topics**
@@ -60,7 +60,7 @@ del example_dict['quantity'] # removes a "key-value" pair
 ```
 
 The use of **dictionaries** to rename the columns of `pandas DataFrame objects` was previously seen in the [Variables and Observations](week-01-Data-Summarization#Variables-and-Observations) section of Week 01 of the course wiki-textbook; and an example of a more elaborate **dictionary** object and its extension (again related to the `pandas DataFrame objects` context) is given in the 
-"[What are _pandas DataFrame objects_?](week-02-Coding#what-are-pandas-dataframe-objects)" section below.
+"[What are _pd.DataFrame objects_?](week-02-Coding#what-are-pddataframe-objects)" section below.
 
 
 ### _np.arary_
@@ -353,7 +353,7 @@ It actually makes a lot of sense that both **string** and `list` **object types*
 To drive the **concatenation** behavior of **operator overloading** when it comes to `+` and **strings**, recall how the construction `df.isna().sum(axis=1)` counts the number of missing values across rows by **coercing** `True` and `False` to `1` and `0` and summing them. What, then, would `df[["string_column_1","string_column_1"]].sum(axis=1)` do?
  
 
-### What are `pandas DataFrame objects`?
+### What are _pd.DataFrame objects_?
   
 Week 02 formally introduced `list`, `dict`, `np.array` and `str` "object" `types` (as opposed to "data" `types`); but, you actually encountered `str`, `list`, and `dict` (**dictionary**) `python object types` in Week 01 (perhaps without particularly noticing) in the [Missingness I](week-01-Data-Summarization#Missingness-I), [boolean values and coercion](week-01-Data-Summarization#Boolean-Values-and-Coercion), and [`Pandas` column data `types`](week-01-Data-Summarization#pandas-column-data-types) sections of the course wiki-textbook where they were used to defined `pandas DataFrame objects`.
 
