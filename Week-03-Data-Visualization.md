@@ -29,9 +29,9 @@
 5. ...bokeh, shiny, d3, ...
 
 
-# TUT/HW Topics
+## TUT/HW Topics
 
-## Types III
+### Types III
 
 > 1. ["types of data"](week-03-Data-Visualization#Types-III)
 
@@ -42,7 +42,7 @@ Not to be confused with `type()`, `.astype()`, and `.dtypes`; or, `list`, `tuple
 ![](https://pbs.twimg.com/media/Ehh6v4kVoAIbotc?format=jpg&name=4096x4096)
 
 
-## Bar plots and modes
+### Bar plots and modes
 
 > 2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)
 
@@ -95,7 +95,7 @@ The **mode** in statistics is the value (or values) that appears most frequently
 > The term "modes" is also used to refer to "peaks" in a distribution of data... this will be discussed later in the context of "multimodality"
 
 
-## Histograms
+### Histograms
 
 > 3. [histograms](week-03-Data-Visualization#Histograms)
 
@@ -141,7 +141,7 @@ fig2.show()
 >
 > - Also... please note that the actual bin width in the histogram might not be exactly the same as the desired bin width due to the way that `Plotly` [automatically calculates the bin edges](https://community.plotly.com/t/histogram-bin-size-with-plotly-express/38927)
 
-## Box plots and spread
+### Box plots and spread
 
 > 4. [box plots](week-03-Data-Visualization#Box-plots-and-spread), [range](week-03-Data-Visualization#Box-plots-and-spread), [IQR](week-03-Data-Visualization#Box-plots-and-spread) and [outliers](week-03-Data-Visualization#Box-plots-and-spread)
 
@@ -165,7 +165,7 @@ Data points that fall outside this range of the whiskers are typically termed **
 
 ![](https://360digit.b-cdn.net/assets/img/Box-Plot.png)
 
-## Skew and Multimodality
+### Skew and Multimodality
 
 > 5. [skew](week-03-Data-Visualization#skew-and-multimodality) and [multimodality](week-03-Data-Visualization#skew-and-multimodality) 
 >     1. [mean versus median](week-03-Data-Visualization#skew-and-multimodality)
@@ -209,7 +209,7 @@ The "sigma" σ character in the figure below signifies the **standard deviation*
 
 ![](https://jblomo.github.io/datamining290/slides/img/quartiles.png)
 
-### Normal distributions 
+#### Normal distributions 
 
 In statistics, a normal distribution is a fundamental concept that describes how data points are spread out. It is also known as the Gaussian distribution, named after the mathematician Carl Friedrich Gauss. The normal distribution is essential because it often appears in real-world data and underpins many statistical methods.
 
@@ -224,11 +224,11 @@ A normal distribution has several key features:
 
 
 
-# LEC Extensions
+## LEC Extensions
 
-# LEC New Topics
+## LEC New Topics
 
-## Populations and Distributions
+### Populations and Distributions
 
 > 1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations-and-Distributions) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
 
@@ -267,7 +267,7 @@ Poisson_distribution_object = stats.poisson(loc=λ)
 Gamma_distribution_object = stats.gamma(a=α, scale=θ)
 ```
 
-## Sampling 
+### Sampling 
 
 > 2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions) 
 
@@ -294,7 +294,7 @@ Gamma_distribution_object.rvs(size=n)
 
 The $n$ samples from any of the above calls would typically be notated as $x_1, x_2, \cdots, x_n$.
 
-## Statistics Estimate Parameters 
+### Statistics Estimate Parameters 
 
 > 3. [statistics estimate parameters](week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
