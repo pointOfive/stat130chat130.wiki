@@ -17,7 +17,7 @@
 
 **LEC New Topics**
 
-1. populations [`from scipy import stats`](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
+1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
 2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions) 
 3. [statistics estimate parameters](week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
@@ -230,7 +230,7 @@ A normal distribution has several key features:
 
 ## Populations and Distributions
 
-> 1. populations [`from scipy import stats`](week-03-Data-Visualization#Populations-and-Distributions) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
+> 1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations-and-Distributions) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
 
 A **populations** is generally a theoretical idea that imagines the collection of all possible values the **observations** made for a **variable** could hypothetically be. It can refer to concrete group, such as "All Canadians" or "All UofT Students" or "All UofT International Students"; but, for all but very small populations, it would for all practical purposes not be possible to actually measure every **observation** in a **population** that could possibly occur.
 
