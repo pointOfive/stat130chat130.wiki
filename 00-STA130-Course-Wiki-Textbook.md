@@ -28,7 +28,7 @@ This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/
 
 2\. [function/method arguments](week-01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
 3\. [boolean values and coercion](week-01-Data-Summarization#Boolean-Values-and-Coercion)\
-5\. _ i. [_.dtypes_ and _.astype()_](week-01-Data-Summarization#pandas-column-data-types)\
+4\. _ i. [_.dtypes_ and _.astype()_](week-01-Data-Summarization#pandas-column-data-types)\
 ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statistics-calculations) 
 
 **LEC New Topics**
