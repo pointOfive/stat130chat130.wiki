@@ -44,7 +44,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 4. ...further "data wrangling topics" such as "joining" and "merging"; "pivoting", "wide to long", and "tidy" data formats; etc.
 
 
-## Week 02 Coding
+## Week 02 Coding and Probability
 
 **TUT/HW Topics**
 
