@@ -87,28 +87,28 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 
 **TUT/HW Topics**
 
-1. ["types of data"](week-03-Data-Visualization#Types-III)... continuous, discrete, nominal and ordinal categorical, and binary
+1. [more precise data types (as opposed to object types)](week-03-Data-Visualization#continuous-discrete-nominal-and-ordinal-categorical-and-binary)... continuous, discrete, nominal and ordinal categorical, and binary
 2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)
 3. [histograms](week-03-Data-Visualization#Histograms)
 4. [box plots](week-03-Data-Visualization#Box-plots-and-spread), [range](week-03-Data-Visualization#Box-plots-and-spread), [IQR](week-03-Data-Visualization#Box-plots-and-spread) and [outliers](week-03-Data-Visualization#Box-plots-and-spread)
-5. [skew](week-03-Data-Visualization#skew-and-multimodality) and [multimodality](week-03-Data-Visualization#skew-and-multimodality)
+5. [skew and multimodality](week-03-Data-Visualization#skew-and-multimodality)
     1. [mean versus median](week-03-Data-Visualization#skew-and-multimodality)
-    2. [normality and standard deviations](week-03-Data-Visualization#skew-and-multimodality)
+    2. [normality and standard deviations](week-03-Data-Visualization#normal-distributions)
     
 **LEC Extensions**
 
 > Topic numbers below correspond to extensions of topic items above.
 
-2\. plotting... plotly, seaborn, matplotlib, pandas\
-3\. kernel density estimation "violin plots"\
-4\. legends, annotations, figure panels\
-5\. log transformations
+2\. [plotting... plotly, VS seaborn, VS matplotlib, VS pandas vs. ... ?](week-03-Data-Visualization#modern-plotting)\
+___ i\. legends, annotations, figure panels, etc.\
+3\. [kernel density estimation "violin plots"](week-03-Data-Visualization#smoothed-histograms)\
+5\. [log transformations](week-03-Data-Visualization#log-transformations)
 
 **LEC New Topics**
 
-1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
-2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions)
-3. [statistics estimate parameters](week-03-Data-Visualization#Statistics-Estimate-Parameters)
+1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) like `stats.norm`, `stats.gamma`, and `stats.poisson`
+2. [samples](week-03-Data-Visualization#Sampling) versus populations (distributions)
+3. [statistical inference](week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
 **Out of scope**
 1. Material covered in future weeks
@@ -116,6 +116,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 3. ...such as expectation, moments, integration, heavy tailed distributions...
 4. ...such as kernel functions for kernel density estimation
 5. ...bokeh, shiny, d3, ...
+
 
 ## Week 04 Bootstrapping
 
