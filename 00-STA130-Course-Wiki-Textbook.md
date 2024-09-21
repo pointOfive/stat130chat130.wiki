@@ -157,7 +157,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 2. the sampling distribution under the null
     1. one sample "difference" hypothesis tests with a "no effect" null
 3. [p-values](https://github.com/pointOfive/STA130_ChatGPT/wiki/week-05-Hypothesis-Testing#p-values)
-4. [one- or two-sided hypothesis tests](https://github.com/pointOfive/STA130_ChatGPT/wiki/week-05-Hypothesis-Testing#One-or-Two-Sided Hypothesis-Tests)
+4. [one- or two-sided hypothesis tests](https://github.com/pointOfive/STA130_ChatGPT/wiki/week-05-Hypothesis-Testing#One-or-Two-Sided-Hypothesis-Tests)
     
 **LEC Extensions / New Topics**
 
