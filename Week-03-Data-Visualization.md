@@ -1,24 +1,26 @@
 **TUT/HW Topics**
 
 1. ["types of data"](week-03-Data-Visualization#Types-III)... continuous, discrete, nominal and ordinal categorical, and binary
-2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)    
+2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)
 3. [histograms](week-03-Data-Visualization#Histograms)
 4. [box plots](week-03-Data-Visualization#Box-plots-and-spread), [range](week-03-Data-Visualization#Box-plots-and-spread), [IQR](week-03-Data-Visualization#Box-plots-and-spread) and [outliers](week-03-Data-Visualization#Box-plots-and-spread)
-5. [skew](week-03-Data-Visualization#skew-and-multimodality) and [multimodality](week-03-Data-Visualization#skew-and-multimodality) 
+5. [skew](week-03-Data-Visualization#skew-and-multimodality) and [multimodality](week-03-Data-Visualization#skew-and-multimodality)
     1. [mean versus median](week-03-Data-Visualization#skew-and-multimodality)
     2. [normality and standard deviations](week-03-Data-Visualization#skew-and-multimodality)
     
 **LEC Extensions**
 
-2. plotting... plotly, seaborn, matplotlib, pandas
-3. kernel density estimation "violin plots"
-4. legends, annotations, figure panels
-5. log transformations
+> Topic numbers below correspond to extensions of topic items above.
+
+2\. plotting... plotly, VS seaborn, VS matplotlib, VS pandas vs. ... ?\
+3\. kernel density estimation "violin plots"\
+4\. legends, annotations, figure panels\
+5\. log transformations
 
 **LEC New Topics**
 
 1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) with `stats.norm`, `stats.gamma`, and `stats.poisson`
-2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions) 
+2. [samples](week-03-Data-Visualization#Sampling) from populations (distributions)
 3. [statistics estimate parameters](week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
 **Out of scope**
@@ -239,19 +241,18 @@ In statistics, we often imagine a theoretical population as an idealized group o
 ```python
 # The first we saw was the Multinomial distribution
 from scipy import stats
-possible_observations = [1,2,3]
-observation_frequency = [0.6,0.3,0.1]
-n = 10 # sample size
-Multinomial_distribution_object = stats.multinomial(possible_observations, p=observation_frequency)
+number_to_select = 5  # n = 5
+option_frequency = [0.6,0.3,0.1]  # k = 3 options
+Multinomial_distribution_object = stats.multinomial(n=number_to_select, p=option_frequency)
 
-# Two special cases of the Multinomial distribution are
+# Two special cases of the Multinomial distribution where there are just two options are
 
-# - the Binomial distribution
+# - The Binomial distribution
 p = 0.5 # chance of getting a success ("1" as opposed to "0") <- doesn't need to be 0.5
-Binomial_distribution_object = stats.multinomial([0,1], p=p, n=n) # or `stats.binom(p=p)`
+Binomial_distribution_object = stats.binom(n=number_to_select, p=p)  # stats.multinomial(n=number_to_select, p=[p,1-p]) 
 
 # - The Bernoulli distribution
-Bernoulli_distribution_object = stats.multinomial([0,1], p=p) # or `stats.bernoulli(p=p)`
+Bernoulli_distribution_object = stats.bernoulli(p=p)  # stats.binom(n=1, p=p)
 
 # Some other distributions are the Normal, Poisson, and Gamma distributions 
 
@@ -275,21 +276,21 @@ In statistics, sampling refers to the process of selecting a subset of individua
 
 ```python
 # Samples can be taken from the Multinomial distributions (and special cases) in the code above 
-# using the "random variable samples" `.rvs(size=n)` method of the distribution objects
+# using the "random variable samples" `.rvs(size=number_of_repetitions)` method of the distribution objects
 
-Multinomial_distribution_object.rvs(size=n)
-Binomial_distribution_object.rvs(size=n)
-Bernoulli_distribution_object.rvs(size=n)
+Multinomial_distribution_object.rvs(size=1)  # `number_of_repetitions` is many times "5 things are chosen from 3 options with `option_frequency`"
+Binomial_distribution_object.rvs(size=1)  # `number_of_repetitions` sets how many times "5 things are chosen from 2 options with chance `p`"
+Bernoulli_distribution_object.rvs(size=1)  # choose 0 or 1 with probability p
 
-# Which are correspondingly correspondingly equivalent to the following
-np.random.choice(possible_observations, p=observation_frequency, size=n, replace=True)
-np.random.choice([0,1], p=p, size=n, replace=True) 
-np.random.choice([0,1], p=p, size=1, replace=True) 
+# Which can also be correspondingly created using the following
+np.random.choice([0,1,2], p=option_frequency, size=number_to_select, replace=True)
+np.random.choice([0,1], p=[p,1-p], size=number_to_select, replace=True)  
+np.random.choice([0,1], p=[p,1-p], size=1, replace=True)  # Bernoulli
 
 # And this is analogously done for the Normal, Poisson, and Gamma distributions objects
-Normal_distribution_object.rvs(size=n) 
-Poisson_distribution_object.rvs(size=n) 
-Gamma_distribution_object.rvs(size=n)
+Normal_distribution_object.rvs(size=n)  # `number_of_repetitions` sets how many "draws" we "sample" from this distribution
+Poisson_distribution_object.rvs(size=n)  # ditto
+Gamma_distribution_object.rvs(size=n)  # ditto
 ```
 
 The $n$ samples from any of the above calls would typically be notated as $x_1, x_2, \cdots, x_n$.
