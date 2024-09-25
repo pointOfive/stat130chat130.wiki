@@ -114,7 +114,7 @@ fig.show()
 Here are some questions to answer to make sure you understand what this simulation is doing (compared to the previous simulation):
 
 1. Why is `number_of_simulations` introduced and why is it different than `n`?
-2. What is the effect of appending the `.mean()` method onto `normal_distribution_object.rvs(size=n)` inside the simulation `for` loop?
+2. What is the effect of appending the `.mean()` **method** onto `normal_distribution_object.rvs(size=n)` inside the simulation `for` loop?
 3. Are the histograms from the two simulations equivalent? If not, why are the differences and what is causing them? 
 
 As this current simulation example shows, simulation can explore much more interesting downstream behaviours of sampling processes besides just the behaviour or "sampling a single observation from a Normal distribution" (or some other distribution if you were to sample from something other than a Normal distribution).
@@ -386,6 +386,7 @@ fig.add_trace(go.Scatter(mode='lines', name=legend, x=support,
 fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSIONS    
 ```
 
+
 ### Not Bootstrapping
 
 The code in the previous section can be used to demonstrate that the behavior we see from **bootstrapping** (by *pretending* the **sample** is the **population** and repeatedly **resampling bootstrap samples** from the **original actual sample**) works SO similarly to the (literally pretend "purely academic" and not at all real-world) situation where we act like we could really know the **population** that **sample** was drawn from (like a **normal** or **gamma distribution**), that we really can just *pretend* that we indeed do know the **population** (and its the **sample** we have). And this was exactly the premise promised by **bootstrapping** in the first place. But some open questions remain.
@@ -413,13 +414,16 @@ The steps in bootstrapping are as follows.
 5. Use the **bootstrapped sampling distribution** to make statistical **inferences** about **population parameters**.
 
 
+## LEC New Topics
+
+
 ### Confidence Intervals
 
 A **statistic** from a **sample** will estimate** a corresponding **population parameter**. Do you have a couple examples of **statistics* and the corresponding **population parameter** that they **estimate**? 
 
 The **bootstrapped sampling distribution** of a **statistic** is just another way (based on creating **simulations** using only the **original sample**) to understand the **sampling distribution** of the **statistic**. This means **bootstrapping** is just another way to understand the **variability/uncertainty** of the **statistic** compared to the **population parameter** it **estimates**. 
 
-A **confidence interval** is a proposed range of values for the **population parameter** which we have determined (based on **independent sample**) according to a specific procedure that will have a certain chance (which we can choose called the **confidence level**) of successfully bounding  (or "capturing") the **actual true value of the population parameter**.  The most common choice for the **confidence level** is 95%, meaning that the chance that an **independent sample** will result in the construction of a **confidence interval** which "captures" the **actual true value of the population parameter** is 95%.  **Confidence intervals** either *do* or *do not* "capture" the **actual true value of the population parameter** once they are created, so (somewhat confusingly) we cannot correctly speak of the "probability" or "chance" that an explicit **confidence interval** has or has not "captured" the **actual true value of the population parameter**. Rather, the **confidence level**, such as a 95% **confidence level**, refers to the proportion of hypothetical **independent samples** for which the procure of constructing a **confidence interval** will indeed result in the "capture" of the **actual true value of the population parameter**. 
+A **confidence interval** is a proposed range of values for the **population parameter** which we have determined (based on **independent sample**) according to a specific procedure that will have a certain chance (which we can choose called the **confidence level**) of successfully bounding  (or "capturing") the **actual true value of the population parameter**.  The most common choice for the **confidence level** is 95%, meaning that the chance that an **independent sample** will result in the construction of a **confidence interval** which "captures" the **actual true value of the population parameter** is 95%.  **Confidence intervals** either *do* or *do not* "capture" the **actual true value of the population parameter** once they are created, so (somewhat confusingly) we cannot correctly speak of the "probability" or "chance" that an explicit **confidence interval** has or has not "captured" the **actual true value of the population parameter**. Rather, the **confidence level**, such as a 95% **confidence level**, refers to the proportion of hypothetical **independent samples** for which the procedure of constructing a **confidence interval** will indeed result in the "capture" of the **actual true value of the population parameter**. 
 
 So, the following are things we need to keep straight and clear in our minds. 
 - The **confidence interval** is a proposed range of values for a **population parameter**. 
@@ -437,7 +441,8 @@ So what is this fabled **confidence interval** construction procedure that we're
 Well, for the data we've been examining above, the following construction procedure creates a 95% **bootstrapped confidence interval**.
 
 ```python
-np.quantile(simulated_bootstrap_means, [0.025, 0.975])
+np.quantile(simulated_bootstrap_means, [0.025, 0.975])  # 0.025 actually means the 2.5th percentile, which we write as 2.5%
+                                                        # 0.975 actually means the 97.5th percentile, which we write as 97.5%
 ```
 
 Well, this **confidence interval** construction procedure is now no longer undefined. But it sill does perhaps remain seemingly quite mysterious. Fortunately, it would certainly not be said to complicated. And it's really not that confusing, either, if you know what **percentiles** are. This just provides the 2.5% and 97.5% **percentiles** of the however many `number_of_simulations` there are of the `simulated_bootstrap_means`. So why does this have a 95% **confidence level**. Well, the difference of 97.5% - 2.5% = 95% probably has something to do with it. But there's really not much else to say about this.  Why so? Well, there's really only one way to see if this supposed 95% **bootstrapped confidence interval** construction procedure actually fulfills its promised 95% **confidence level**. 
@@ -475,60 +480,103 @@ for i in range(3):       # Outer loop
 #### Proving Bootstrapping
 
 
+In **Statistics** we DO prove things with mathematics. It was only relatively recently that **Statistics Departments** (like the Department of Statistical Sciences here at UofT) rebelled and broke away from the **Mathematics Departments** saying, "sure, we do math too, but you math folks just aren't interested enough in what' we're working on -- where working on DATA -- and we're blowin' up and we gotta have our own department!". But hopefully you're getting the idea from this week that we often don't need to rely on mathematical proofs to understand what's happening with something.  Instead, we can just figure out by just *watching* how it works using **simulation**. So that's what we're going to do here to here to "prove" that **bootstrapped confidence intervals** such as `np.quantile(simulated_bootstrap_means, [0.025, 0.975])` ARE indeed what they claim to be.  Namely, a **confidence interval** construction procedure that promises their advertised **confidence level** (like 95% in the example of the last sentence). 
 
+Here's the approach we'll take to complete our **simulation** "proof" using the "double" `for` loops introduced in the previous section. 
 
-
-**Steps to Calculate Confidence Intervals**
-
-1. **Collect Sample Data:** Gather data from a sample of the population.
-2. **Calculate the Sample Statistic:** Calculate the mean or other statistic of interest from the sample.
-3. **Determine the Confidence Level:** Common choices are 90%, 95%, or 99%.
-4. **Calculate the Margin of Error:** Use statistical formulas to calculate the margin of error based on the sample data and confidence level.
-5. **Construct the Confidence Interval:** Add and subtract the margin of error from the sample statistic to get the confidence interval.
-
-**Example Code for Calculating a 95% Confidence Interval**
-
-Let's walk through a Python code example to calculate a 95% confidence interval using bootstrapped sample means.
-
-**Step-by-Step Guide**
-
-**1. Import Libraries:** Ensure the necessary libraries for numerical operations and data manipulation are imported.
-
-```python
-import numpy as np
-import pandas as pd
-```
-
-**2. Calculate Quantiles:** Use the np.quantile function to calculate the 2.5th and 97.5th percentiles of the bootstrapped sample means. This gives us the 95% confidence interval.
-
-```python
-data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.975])
-```
-
-**3. Print the Confidence Interval:** Output the calculated confidence interval.
-
-```python
-print(data_quantile)
-```
-
-**Complete Code Example**
-
-Here is the complete code to calculate a 95% confidence interval from the bootstrapped sample means:
+1. The **outer loop** will draw a **sample** from a KNOWN **population** (and it will do this `so_many_bootstrapped_confidence_intervals` times, defining the number of **outer loop iterations**)
+    1. meaning, specifically, that we know the **parameters** of the **population** the **sample** is drawn from
+    2. and before you complain, why yes, this is "purely academic"
+    3. but obviously it is: we're doing a "proof" here "proving" that (and exactly how) the **bootstrapped confidence interval** construction procedure as a data analysis methodology "works" (so you can see EXACTLY what we are trying to say when we report a 95% **confidence interval**
+    4. (and note that "works" above refers to the construction procedure as a data analysis methodology; whereas, previously we used the term "work" or "worked" to instead refer to the question of whether or not a created **confidence interval** did indeed "capture" the **actually true known parameter** of the **population** it is trying to "capture")  
+2. The **inner loop** will create many **bootstrapped samples** for each of which we'll calculate the **sample statistic** of interest which **estimates** a corresponding **actually true known parameter** of the **population** the **sample** was drawn from
+    1. and it will do this `so_many_bootstrap_samples` times, defining the number of **inner loop iterations**
+    2. and it will collect all the computed **bootstrapped sample statistics** in `simulated_bootstrap_statistics_for_one_sample`
+3. After the **inner loop** completes but before we start the next **iteration** of the **outer loop** we'll construct our **confidence interval** for our chosen **confidence level** using the now familiar procedure `np.quantile(simulated_bootstrap_statistics_for_one_sample, [lower_percentile, upper_percentile])` which will create a `upper_percentile-lower_percentile`% **confidence level confidence interval**
+    1. which we will compare to the **actually true known parameter** of the **population** to see if this **confidence interval** indeed "worked" 
+    2. by checking if the **confidence interval** did indeed "capture" the **actually true known parameter** of the **population** it is trying to "capture"
+    3. and we'll keep a record of how many of the `so_many_bootstrapped_confidence_intervals` that we similarly construct (in the **inner loop** for each **iteration** of the **outer loop**) actually indeed "worked"
+    4. which should be a probability very close to the advertised `upper_percentile-lower_percentile`% **confidence level**
+    5. because if it is, then the **confidence interval** construction procedure as a data analysis methodology "works" by indeed delivering on its promise regarding the proportion of hypothetical **independent samples** for which the procedure of constructing a **confidence interval** will indeed result in the "capture" of the **actual true value** of the **population parameter**
+    6. (and again be careful to not confuse "works" in 5 with "worked" in 3 since 5 refers to the data analysis methodology while 3 refers to whether or not a created **confidence interval** "works" which we only know in "purely academic" settings like our **simulation** demonstration here but which we would never know in the real world obviously because the whole point is we don't know the **population parameter** and we're trying to **estimate** it)
 
 ```python
 import numpy as np
-import pandas as pd
+# np.random.seed(42)
 
-# Assume my_theoretical_population_sample_means contains the bootstrapped sample means from previous section
-my_theoretical_population_sample_means = np.zeros(1000)  # Example initialization
+# Parameters defining the population which we will be estimating
+# Everything here is something that could be "experimented" with
+population_mean_μ = 50
+population_std_σ = 10
+known_normal_distribution_just_suppose = stats.norm(loc=population_mean_μ, scale=population_std_σ)
+# so we know population_mean_μ and population_std_σ in this "purely academic" exercise, obviously
 
-# Calculate the 95% confidence interval
-data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.975])
+# Details of the experiment [key specifications related to Step 1 above]
+n = 300  # something that could be "experimented" with
+so_many_bootstrapped_confidence_intervals = 1000  # what would increasing or decreasing this do?
+all_my_samples_to_make_boostrap_confidence_intervals_for = \
+    known_normal_distribution_just_suppose.rvs(size=(n, so_many_bootstrapped_confidence_intervals))  
+    # rows are observations in a sample and the columns are all my samples
+simulated_samples_df = pd.DataFrame(all_my_samples_to_make_boostrap_confidence_intervals_for)
 
-# Print the confidence interval
-print(data_quantile)
+# Details of bootstrapped confidence interval [key specifications related to Step 2 above]
+so_many_bootstrap_samples = 500  # what would increasing or decreasing this do?
+# `so_many_bootstrap_samples` is different than `so_many_bootstrapped_confidence_intervals`
+# obviously, but what exactly is the difference between their simulation/experimental purpose?
+confidence_level = 80  # something that could be "experimented" with
+simulated_bootstrap_statistics_for_one_sample = np.zeros(so_many_bootstrap_samples)  # is this right? why?
+
+# Initialize coverage counter [key specifications related to Step 3 above]
+coverage_count = 0
+
+# Simulation Experiment 
+
+# loop over samples
+for simulation_i in range(so_many_bootstrapped_confidence_intervals):
+
+    sample_i = simulated_samples_df.iloc[:, simulation_i]
+
+    # create bootstrap samples for current sample
+    for bootstrap_sample_j in range(so_many_bootstrap_samples):
+
+        bootstrap_sample = sample_i.sample(n=n, replace=True)
+        simulated_bootstrap_statistics_for_one_sample[bootstrap_sample_j] = bootstrap_sample.mean()
+        # Here this is the sample `.mean()` but could it be something else? Like, e.g., `.std()`? 
+        # What about `np.quantile(bootstrap_sample, [some_percentile])`? What would that be estimating?
+
+    # end of inner loop so now we're back into the outer loop
+    
+    # Calculate the 95% confidence interval for the bootstrap means
+    confidence_interval = np.percentile(simulated_bootstrap_statistics_for_one_sample, 
+                                        [(100-confidence_level)/2, 
+                                         confidence_level + ((100-confidence_level)/2)])
+                                      # Is the above "formula" defining the percentiles correct? Why?
+    # `simulated_bootstrap_statistics_for_one_sample` will just be reused 
+    # it gets overwritten when we do this again for the next sample
+    
+    # Check if the true population statistic falls within the constructed confidence interval
+    # Did the procedure "work" this time?  Is `population_mean_μ` between the lower and upper ends of the range?
+    if (confidence_interval[0] <= population_mean_μ) and (population_mean_μ <= confidence_interval[1]):
+        coverage_count += 1
+
+# Simulation "Proof"
+coverage_rate = (coverage_count / so_many_bootstrapped_confidence_intervals) * 100
+print(f"Coverage rate: {coverage_rate}%")
+print("Is it near the intended ", confidence_level, '% confidence level? If so, it "works."', sep="")
+print("The bootstrapped confidence interval construction produced as a data analysis methodology works as advertised")
 ```
 
+The code as given above uses an 80% **confidence level**, constructs a **confidence interval** for the **sample mean** which **estimates** the **population mean** based on a **sample size** of $n = 300$. It **simulates** `so_many_bootstrapped_confidence_intervals=1000` **samples** from a **population** characterized by an **actual known true mean**, and for each of the it creates `so_many_bootstrap_samples=500` and calculates **bootstrapped sample means** for each of these, collecting them into `simulated_bootstrap_statistics_for_one_sample` and finally determining an 80% **bootstrap confidence interval** (with an 80%  **confidence level**), which is compared against **actual known true mean** `population_mean_μ`. 
 
+```python
+np.percentile(simulated_bootstrap_statistics_for_one_sample, 
+              [(100-confidence_level)/2, confidence_level + ((100-confidence_level)/2)])
+    if (confidence_interval[0] <= population_mean_μ) and (population_mean_μ <= confidence_interval[1]):
+        coverage_count += 1
+```
+
+After all **simulations** have completed, the final proportion of the `so_many_bootstrapped_confidence_intervals=1000` which "work" and "capture" `population_mean_μ` is the empirically observed (so-called) **coverage rate**. If this proportion matches the promised 80%  **confidence level** then we have "proved" that the data analysis methodology of **bootstrapped confidence intervals** "works".
+
+Well, for this experimental **simulation**, anyway. In actual fact, we might see the **coverage rate** for **bootstrapped confidence intervals** start to slip (and not meet their alleged guaranteed **coverage rates**) if the **sample sizes** are smaller and the **confidence level** is higher.  So, to be fair, the claims that we can always just "pretend" the **sample** is the **population** are a little bit "overconfident". This experiment indeed "proves" the **bootstrapped confidence intervals** data analysis methodology "works". But only for the exact specifications of our experimental simulation. That means, for this 80% **confidence level** for this `n=300` **sample size** and for this particular **population** modelled by this exact **normal distribution**. The more we're not in this exact context, the less this "proof" actually "proves" anything. If we're in a very different context, we need a very different **simulation** which accurately reflects the new situation that we're considering using **bootstrapped confidence intervals** for. 
 
 
