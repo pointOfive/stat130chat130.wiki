@@ -50,7 +50,7 @@ A somewhat curious circumstance is the alternative hypothesis $H_A$, which initi
 ## The Null Sampling Distribution
 
 > 2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
->    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error))
+>    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#How-n-Drives-Standard-Error))
 >    2. [one sample "paired difference" hypothesis tests with a "no effect" null](week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
 
 The sampling distribution under the null characterizes the variability/uncertainty of the observed sample statistic in the hypothetical situation that the null hypothesis $H_0$ is true. Of course the observed sample statistic has already been observed, but we could nonetheless imagine using simulation to repeatedly create synthetic samples (and corresponding sample statistics) under the assumption of the null hypothesis $H_0$ to understand the variability/uncertainty sample statistic (in the hypothetical situation that the null hypothesis $H_0$ is true).
