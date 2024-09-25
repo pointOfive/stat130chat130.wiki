@@ -8,8 +8,8 @@
 
 1. [Independent Sampling](week-04-Bootstrapping#Independent-Samples) functions like `df.sample([n=n/frac=1], replace=False)`
     1. [Are Sampling Distributions Skewed?](week-04-Bootstrapping#Are-Sampling-Distributions-Skewed)
-    2. bootstrapping
-    3. not bootstrapping
+    2. [Bootstrapping](week-04-Bootstrapping#bootstrapping)
+    3. [Not Bootstrapping](week-04-Bootstrapping#not-bootstrapping)
 
 **LEC New Topics**
 
@@ -299,17 +299,115 @@ fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSION
 
 The phrase "pulling yourself up by your bootstraps" conjures a funny image. Apparently we are to soar into the atmosphere using nothing but our will and our the sheer application of our upper arm strength to the loops in our boots (in an "upward" fashion). But of course the phrase itself means to "get the job done using just what you have available".  
 
-So, if we have a **sample** of data, but we don't really know the **population** it comes from (which of course would be the most usual state of affairs, assuming we're talking about the real world here), then all we have is the **sample** itself. So **bootstrapping** means "we're gonna get the job done" -- the job of figuring out what the **sampling distribution** of the **sample mean**, that is (or, honestly, any other **statistic** you're interested in -- the **sample mean** is not the only **statistic** there is and ALL **statistics** have **sampling distributions**... as must be obvious, if you think about it), "using just what you have available". Which in this case is JUST the **sample**. But how in the gosh-darned heck are we gonna do that if we ONLY have the **sample** and don't know the **population** it comes from? Because in ALL the examples we've seen so far that **simulate** the **sampling distribution** of the **sample mean**, they do so based on KNOWING what the **population** of the sample is... That was how we did that with the example using the **normal distribution** in the **Week 04 TUT Demo**, and that was again how we just did it again in the code example above but that time we instead just used the (**right-skewed**) **gamma distribution**. 
+So, if we have a **sample** of data, but we don't really know the **population** it comes from (which of course would be the most usual state of affairs, assuming we're talking about the real world here), then all we have is the **sample** itself. So **bootstrapping** means "we're gonna get the job done" -- the job of figuring out what the **sampling distribution** of the **sample mean**, that is (or, honestly, any other **statistic** you're interested in -- the **sample mean** is not the only **statistic** there is and ALL **statistics** have **sampling distributions**, as must be obvious, if you think about it), "using just what you have available". Which in this case is JUST the **sample**. But how in the gosh-darned heck are we gonna do that if we ONLY have the **sample** and don't know the **population** it comes from? Because in ALL the examples we've seen so far that **simulate** the **sampling distribution** of the **sample mean**, they do so based on KNOWING what the **population** of the sample is... That was how we did that with the example using the **normal distribution** in the **Week 04 TUT Demo**, and that was again how we just did it again in the code example above but that time we instead just used the (**right-skewed**) **gamma distribution**. 
 
 Well I'll tell ya. 
 
-Here's the trick. Let's just *pretend* the **sample** IS the **population**. That might sound crazy, but hear me out.  If it's an **independent sample** and the **sample** is also "large enough", then the **sample** is going to be very **representative** of the **population**.  So we can probably just get by with just *pretending* our **sample** is our **population**.  And that's **bootstrapping** folks. Clear as day. "We're gonna get the job done using just what you have available".
+Here's the trick. Let's just *pretend* the **sample** IS the **population**. That might sound crazy, but hear me out.  If it's an **independent sample** and the **sample** is also "large enough", then the **sample** is going to be sufficiently **representative** of the **population** so as for it to be usable as a "stand in" in place of the **population**.  So in that case, we can get by with just *pretending* our **sample** is our **population**.  And that's **bootstrapping** folks. Clear as day. "We're gonna get the job done using just what you have available". And interestingly, it turns out that a "large enough" size of a sample for **bootstrapping** is often in fact not "very large" at all. I'm talking only five to ten samples might be enough, folks!
 
-But that still only really gets us halfway there... 
+But that still only really gets us halfway there. Why does *pretending* the **sample** IS the **population** help us?
+
+Well, if we have the "population", then we can **sample** from it.  But wait a minute. How do you sample from a sample? Well do you remember `df.sample(n=df.dim[0], replace=True)`?
+
+Now the only questions are
+- why `df.dim[0]`
+- and why `replace=True`?
+
+Let's see if you can answer this. Quiz yourself for a moment, and try to figure out why these are the right choices to allow us to "sample from the sample which we're pretending is the population so we're pretending we're sampling from the population when we actually sample from the sample"? The correct explanations of the answers to these questions are clarified in the next section down below, but if you're looking for a hint, consider the following code. And in particular, consider how it compares to the code above which created a **sampling distribution** for the **sample mean** of a **sample** from a **population** modelled by a **gamma distribution**. 
+
+**STEP 1: "Population" (which is actually a Sample, and a first example sample from this "population")**
+
+```python
+country = 'Mexico' 
+
+n_ = (df.origin==country).sum() # This is the correct choice for bootstrapping, but why?
+replace_ = True  # This is the correct choice for bootstrapping, but why?
+
+# We don't have a "poulation" any more... only the (original) "Sample"
+x = df[df.origin==country].sample(n=n_, replace=replace_).points
+# print(x)
+print("The bootstrap sample mean for the current bootstrapped sample is", x.mean()) 
+```
+
+**STEP 2: "Sample" (compared to the "population" which is actually just the original Sample)**
+
+```python
+# what is this doing?
+
+# np.random.seed(130)  # ?
+x = df[df.origin==country].sample(n=n_, replace=replace_).points
+
+dat = pd.DataFrame({'sample values': np.r_[df[df.origin==country].points.values, x],
+                    'sample': np.r_[['Orginal Sample']*(df.origin==country).sum(),
+                                    ['Bootstrap Sample']*n_]})             
+
+fig = px.histogram(dat, x="sample values", color="sample", barmode="overlay")
+fig.add_vline(x=x.mean(), line_dash="dot", annotation_text='Bootstrapped sample mean<br>'+str(x.mean()))
+fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSIONS
+```
+
+**STEP 3: The BOOTSTRAPPED Sampling Distribution of the Sample Mean (Symmetric for "large enough" n)**
+
+```python
+# what is this doing?
+
+number_of_simulations = 1000  # adjust and experiment with this
+simulated_means = np.zeros(number_of_simulations)
+
+# np.random.seed(130) # ?
+n_ = 100 # adjust and experiment with this # but it should be 236  # why?
+# for bootstrapping it should be (df.origin==country).sum()  # why?
+# if it's not, it's not bootstrapping... it's something else...
+# ...not sure what it would then be called... 
+
+replace_ = True # ? ... what would happen if the bootstrap sample size n_ 
+# was the same size as the origina sample size n, and this was `False`?
+
+for i in range(number_of_simulations):
+    simulated_means[i] = df[df.origin==country].sample(n=n_, replace=replace_).points.mean()
+
+# The important stuff is up above: the stuff below is just for plotting things nicely
+title1 = "The BOOTSTRAPPED sampling distribution of the sample mean"
+title2 = str(number_of_simulations)+' means from '+str(number_of_simulations)+' simulated samples of size n = '+str(n_)
+fig = px.histogram(pd.DataFrame({title2: simulated_means}), title=title1, x=title2,
+                   histnorm='probability density')    
+
+PRETEND_population_parameter_mu_μ_is_sample_mean = df[df.origin==country].points.mean()
+PRETEND_population_parameter_sigma_σ_is_sample_std = df[df.origin==country].points.std()
+support = PRETEND_population_parameter_mu_μ_is_sample_mean + \
+          4*np.array([-1,1])*PRETEND_population_parameter_sigma_σ_is_sample_std/np.sqrt(n)
+support = np.linspace(support[0], support[1], 100)
+legend = 'The "sampling distribution<br>of the sample mean" is the<br>theoretical distribution of<br>"averages" of sample values'
+fig.add_trace(go.Scatter(mode='lines', name=legend, x=support, 
+                         y=stats.norm(loc=df[df.origin==country].points.mean(),
+                                      scale=df[df.origin==country].points.std()/np.sqrt(n_)).pdf(support)))
+fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSIONS    
+```
+
+### Not Bootstrapping
+
+The code in the previous section can be used to demonstrate that the behavior we see from **bootstrapping** (by *pretending* the **sample** is the **population** and repeatedly **resampling bootstrap samples** from the **original actual sample**) works SO similarly to the (literally pretend "purely academic" and not at all real-world) situation where we act like we could really know the **population** that **sample** was drawn from (like a **normal** or **gamma distribution**), that we really can just *pretend* that we indeed do know the **population** (and its the **sample** we have). And this was exactly the premise promised by **bootstrapping** in the first place. But some open questions remain.
+
+- Is repeatedly **resampling bootstrap samples** from the **original actual sample** analogous 
+
+# bootstrapping is when `replace=True` and `n` is the original sample size
+# and we do this over and over to see the behavior of sample statistics
+
+##### Bootstrapping: pretending a sample is the population while keep the same sample size
+
+When bootstrapping...
+1. Why `replace=False`?
+2. Why is `n_` the same as the original sample size `n`?
+
+*Hint: why are we interested in understanding the variability of sample means at the sample size of the original sample...*
 
 
 
-    3. not bootstrapping
+#### If "n" is not the original sample size this is NOT BOOTSTRAPPING... <br>in this case it's ONLY pretending the sample is the population...
+- If you don't set "n" to be the original sample size, you can still use this to demonstrate sampling from a population that has the "shape" as the sample
+
+
+
 
 
 
@@ -473,4 +571,3 @@ data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.97
 # Print the confidence interval
 print(data_quantile)
 ```
-
