@@ -164,7 +164,7 @@ fig.show()
 
 ## One- versus Two-Sided Hypothesis Tests
 
-> 4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/_edit#one--versus-two-sided-hypothesis-tests)
+> 4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
 
 Also known as one-tailed hypothesis tests, a variation on the traditional "equality" null hypothesis (such as $H_0: p = 0.5$) which allows us to address comparisons in an ordered manner replaces the two-sided (or two-tailed) alternative hypothesis (such as $H_A: p \neq 0.5$) with one-sided (or one-tailed) alternatives; namely...
 
