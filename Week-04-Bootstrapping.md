@@ -4,6 +4,7 @@
 2. [sampling distribution of the sample mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
 3. [standard deviation versus standard error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
 4. [how n drives standard error](week-04-Bootstrapping#How-n-drives-Standard-Error)
+
 **LEC Extensions**
 
 1. [Independent Sampling](week-04-Bootstrapping#Independent-Samples) functions like `df.sample([n=n/frac=1], replace=False)`
@@ -13,9 +14,10 @@
 
 **LEC New Topics**
 
-1. Confidence Intervals
-2. Bootstrapped Confidence Intervals
-3. "Double" `for` loops
+1. [Confidence Intervals](week-04-Bootstrapping#Confidence-Intervals)
+2. [Bootstrapped Confidence Intervals](week-04-Bootstrapping#Bootstrapped-Confidence-Intervals)
+3. ["Double" _for_ loops](week-04-Bootstrapping#double-for-loops)
+    1. [Proving Bootstrapped Confidence Intervals using Simulation](week-04-Bootstrapping#Proving-Bootstrapping)
 
 **Out of Scope**
 
@@ -352,7 +354,7 @@ fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSION
 # what is this doing?
 
 number_of_simulations = 1000  # adjust and experiment with this
-simulated_means = np.zeros(number_of_simulations)
+simulated_bootstrap_means = np.zeros(number_of_simulations)
 
 # np.random.seed(130) # ?
 n_ = 100 # adjust and experiment with this # but it should be 236  # why?
@@ -364,12 +366,12 @@ replace_ = True # ? ... what would happen if the bootstrap sample size n_
 # was the same size as the origina sample size n, and this was `False`?
 
 for i in range(number_of_simulations):
-    simulated_means[i] = df[df.origin==country].sample(n=n_, replace=replace_).points.mean()
+    simulated_bootstrap_means[i] = df[df.origin==country].sample(n=n_, replace=replace_).points.mean()
 
 # The important stuff is up above: the stuff below is just for plotting things nicely
 title1 = "The BOOTSTRAPPED sampling distribution of the sample mean"
 title2 = str(number_of_simulations)+' means from '+str(number_of_simulations)+' simulated samples of size n = '+str(n_)
-fig = px.histogram(pd.DataFrame({title2: simulated_means}), title=title1, x=title2,
+fig = px.histogram(pd.DataFrame({title2: simulated_bootstrap_means}), title=title1, x=title2,
                    histnorm='probability density')    
 
 PRETEND_population_parameter_mu_μ_is_sample_mean = df[df.origin==country].points.mean()
@@ -410,11 +412,6 @@ The steps in bootstrapping are as follows.
 4. Create the **bootstrapped sampling distribution** of the **statistic** which indeed characterizes the **variability/uncertainty** of the **statistic** at the **sample size** of the **actual original sample**.
 5. Use the **bootstrapped sampling distribution** to make statistical **inferences** about **population parameters**.
 
-### Confidence Intervals
-### Bootstrapped Confidence Intervals
-### "Double" `for` loops
-
-
 
 ### Confidence Intervals
 
@@ -434,10 +431,52 @@ So, the following are things we need to keep straight and clear in our minds.
     - and unfortunately we don't know if it HAS or HAS NOT.
 
 
+### Bootstrapped Confidence Intervals
 
-## Confidence Intervals
+So what is this fabled **confidence interval** construction procedure that we're referring to? It's so mysterious and undefined! 
+Well, for the data we've been examining above, the following construction procedure creates a 95% **bootstrapped confidence interval**.
 
-A confidence interval is a range of values that is likely to contain a population parameter with a certain level of confidence. It provides an estimated range that is likely to include the true value of the parameter we are interested in.
+```python
+np.quantile(simulated_bootstrap_means, [0.025, 0.975])
+```
+
+Well, this **confidence interval** construction procedure is now no longer undefined. But it sill does perhaps remain seemingly quite mysterious. Fortunately, it would certainly not be said to complicated. And it's really not that confusing, either, if you know what **percentiles** are. This just provides the 2.5% and 97.5% **percentiles** of the however many `number_of_simulations` there are of the `simulated_bootstrap_means`. So why does this have a 95% **confidence level**. Well, the difference of 97.5% - 2.5% = 95% probably has something to do with it. But there's really not much else to say about this.  Why so? Well, there's really only one way to see if this supposed 95% **bootstrapped confidence interval** construction procedure actually fulfills its promised 95% **confidence level**. 
+
+And how could we determine this? **Simulation**, my friends. **Simulation**. Obviously. What else would it be in STA130? But to do what we need to do for our **simulation**, we're going to need to understand "double" `for` loops.
+
+### "Double" `for` loops
+
+Double `for` loops, also known as nested loops, involve placing one `for` loop inside another. They are useful when you need to perform repeated actions across multiple dimensions, like iterating over rows and columns in a 2D array or performing combinations of operations between two sets.
+
+Here's an example:
+
+```python
+for i in range(3):       # Outer loop
+    for j in range(2):   # Inner loop
+        print(f"i={i}, j={j}")
+# which will produce
+# i=0, j=0
+# i=0, j=1
+# i=1, j=0
+# i=1, j=1
+# i=2, j=0
+# i=2, j=1
+```
+
+1. **Outer Loop (`for i in range(3)`):** 
+   - This loop runs 3 times (`i` takes values 0, 1, and 2).
+   - For each iteration of `i`, the inner loop will execute fully.
+
+2. **Inner Loop (`for j in range(2)`):** 
+   - This loop runs 2 times (`j` takes values 0 and 1).
+   - It repeats for each value of `i` from the outer loop.
+
+
+#### Proving Bootstrapping
+
+
+
+
 
 **Steps to Calculate Confidence Intervals**
 
@@ -493,91 +532,3 @@ print(data_quantile)
 
 
 
-
-
-**Example Code for Bootstrapping**
-
-Let's walk through a Python code example to perform bootstrapping using a theoretical population.
-
-**Step-by-Step Guide**
-
-1. **Import Libraries:** Import the necessary libraries to handle statistical functions, numerical operations, and data manipulation.
-
-```python
-import numpy as np
-import pandas as pd
-import plotly.express as px
-```
-
-2. **Define Parameters:** Set the number of bootstrap repetitions (reps) and the sample size (sample_size).
-
-```python
-reps = 1000
-sample_size = 333
-```
-
-3. **Initialize Storage:** Create an array to store the means of the bootstrapped samples.
-
-```python
-my_theoretical_population_sample_means = np.zeros(reps)
-```
-
-4. **Set Random Seed:** Set a random seed to ensure reproducibility of results.
-
-```python
-np.random.seed(130)
-```
-
-5. **Bootstrapping Loop:** Perform the bootstrapping by taking repeated samples from the theoretical population, calculating the mean of each sample, and storing it.
-
-```python
-for i in range(reps):
-    my_theoretical_sample = my_theoretical_population.rvs(size=sample_size)
-    my_theoretical_population_sample_means[i] = my_theoretical_sample.mean()
-```
-
-6. **Create DataFrame:** Create a DataFrame to store the bootstrapped sample means.
-
-```python
-df = pd.DataFrame({'sample_averages': my_theoretical_population_sample_means})
-```
-
-7. **Visualize Results:** Use Plotly Express to create a histogram of the bootstrapped sample means.
-
-```python
-px.histogram(df, x='sample_averages')
-```
-
-**Complete Code Example**
-
-Here is the complete code to perform bootstrapping and visualize the results:
-
-```python
-import numpy as np
-import pandas as pd
-import plotly.express as px
-
-# Define the number of repetitions and sample size
-reps = 1000
-sample_size = 333
-
-# Initialize an array to store the means of the bootstrapped samples
-my_theoretical_population_sample_means = np.zeros(reps)
-
-# Set a random seed for reproducibility
-np.random.seed(130)
-
-# Perform bootstrapping
-for i in range(reps):
-    # Take a sample from the theoretical population
-    my_theoretical_sample = my_theoretical_population.rvs(size=sample_size)
-    
-    # Calculate the mean of the sample and store it
-    my_theoretical_population_sample_means[i] = my_theoretical_sample.mean()
-
-# Create a DataFrame to store the bootstrapped sample means
-df = pd.DataFrame({'sample_averages': my_theoretical_population_sample_means})
-
-# Create a histogram to visualize the bootstrapped sample means
-px.histogram(df, x='sample_averages')
-```
