@@ -5,7 +5,7 @@
     1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error))
     2. [one sample "paired difference" hypothesis tests with a "no effect" null](week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
 3. [p-values](week-05-Hypothesis-Testing#p-values)
-4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/STA130_ChatGPT/wiki/hypothesis-stuff/_edit#one--versus-two-sided-hypothesis-tests)
+4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
     
 **LEC Extensions**
 
