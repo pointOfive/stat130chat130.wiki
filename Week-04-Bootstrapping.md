@@ -13,16 +13,16 @@
 
 **LEC New Topics**
 
-1. confidence (and confidence levels)
-    1. "double" `for` loops
-2. bootstrapped confidence intervals
+1. Confidence Intervals
+2. Bootstrapped Confidence Intervals
+3. "Double" `for` loops
 
 **Out of Scope**
 
 1. Material covered in future weeks
 2. Anything not substantively addressed above...
 3. ...such as the **Central Limit Theorem (CLT)**, **Law of Large Numbers (LLN)**, and theoretical "x-bar plus/minus about 2 standard errors" confidence intervals (based on the so-called "pivot" form)
-4. ... the alternative sampling function `np.random.choice(size, p, replace=True)` which will be introduced for different purposes later
+4. ... the alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
 
 
 ## TUT/HW Topics
@@ -346,7 +346,7 @@ fig.add_vline(x=x.mean(), line_dash="dot", annotation_text='Bootstrapped sample 
 fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSIONS
 ```
 
-**STEP 3: The BOOTSTRAPPED Sampling Distribution of the Sample Mean (Symmetric for "large enough" n)**
+**STEP 3: The BOOTSTRAPPED Sampling Distribution of the Sample Mean (is just like the Sampling Distribution of the Sample Mean)**
 
 ```python
 # what is this doing?
@@ -388,41 +388,112 @@ fig.show() # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSION
 
 The code in the previous section can be used to demonstrate that the behavior we see from **bootstrapping** (by *pretending* the **sample** is the **population** and repeatedly **resampling bootstrap samples** from the **original actual sample**) works SO similarly to the (literally pretend "purely academic" and not at all real-world) situation where we act like we could really know the **population** that **sample** was drawn from (like a **normal** or **gamma distribution**), that we really can just *pretend* that we indeed do know the **population** (and its the **sample** we have). And this was exactly the premise promised by **bootstrapping** in the first place. But some open questions remain.
 
-- Is repeatedly **resampling bootstrap samples** from the **original actual sample** analogous 
+- Q: What makes repeatedly **resampling bootstrap samples** from the **original actual sample** analogous to repeatedly from a population, such as one represented by a **normal** or **gamma distribution**?
+    - A: The correct answers to the following questions.
+- Q: Should `n_` in `df['data'].sample(n=n_, replace=True)` be equal to `df.dim[0]` (or equivalently `len(df['data']`)?
+    - A: Yes, `n` must be the length of our **actual observed sample** because we want to create the **bootstrapped sampling distribution** of our **statistic** of interest for the same sized **sample** as our **original actual sample**.  The **variability/uncertainty** of our **statistic** of interest relative to the size of our **original actual sample** is what we want to understand because that's what actually corresponds to the data we actually have. E.g., if we're making **inference** about the **population mean** μ using the **sample mean statistic** $\bar x$ then we want to know the **standard error** of $\bar x$ **for the sample size we have** (which means we want to know the **standard deviation** of the **bootstrapped sampling distribution** of the **sample mean** for the sample size we have). And this we can do because we can **simulate** the **bootstrapped sampling distribution** of the **sample mean** as in the code above so long as we follow the correct usage given by `df['data'].sample(n=n_, replace=True)`.
+- Q: Should `replace=True` in `df['data'].sample(n=n_, replace=True)` really be `True`?
+    - A: Yes, because we want to draw **independent** samples from our "population", which means whatever we've drawn for samples so far is not allowed to affect what we draw for samples next. If drawing a specific data point from a **population** means you can't draw it again in the future, then you don't have **independent samples**. And anyway, what would happen if we set `n=n_` correctly for **bootstrapping** but then used `replace=False` instead of `replace=True`? Do you see what this would produce? It would make every **bootstrap sampled** exactly equal to the **original actual sample**.
 
-# bootstrapping is when `replace=True` and `n` is the original sample size
-# and we do this over and over to see the behavior of sample statistics
+So all of this means if you're not setting `n_` to be the **actual original sample size** (`df.dim[0]` or equivalently `len(df['data']`) and `replace=True` in `df['data'].sample(n=n_, replace=True)` then you ain't **bootstrapping**, friend. **Bootstrapping is when  `n_` is the original sample size and `replace=True` and we repeatedly **resample bootstrap samples** from the **original actual sample** over and over to see the behavior of the **sample statistic** of interest relative to the amount of data we actually have. If `replace=False` then you ain't **bootstrapping**. If `n_` is not same as the **original sample size** then you ain't **bootstrapping**. If this is not yet making sense to you, then you need to consider carefully why we are only interested in understanding the **variability/uncertainty** of **sample statistic** for the **sample size** of the **actual original sample**.
 
-##### Bootstrapping: pretending a sample is the population while keep the same sample size
+> It is true that `n_` could be set to a different value than the **original sample size**, but doing so is once again a "purely academic" exercise. There's no point. It doesn't correspond to anything we care about in the real world. Same thing for using `replace=False`. Using this would only be another "purely academic" exercise. The only reason you'd experiment around with these different choices is if you were trying to get a sense of how things worked in a "purely academic" sense. And again, this would not correspond to anything in the real-world that we care about.  
 
-When bootstrapping...
-1. Why `replace=False`?
-2. Why is `n_` the same as the original sample size `n`?
+**TLDR Summary (wrongly at the end because it's much better if you work to understand the actual details and rationale)**
 
-*Hint: why are we interested in understanding the variability of sample means at the sample size of the original sample...*
+**Bootstrapping** is a statistical approach to understanding **variability/uncertainty** of a **statistic**. It is based on **resampling with replacement** from a **sample** to create many **simulated bootstrap samples** (of the **original sample size**), and understanding the behavior of the **statistic** across these **bootstrapped samples**. **Bootstrapping** in this manner can be used to **simulate** the **sampling distribution** of a **statistic** (like the **sample mean**) which is what allows us to characterize **variability/uncertainty** of our **sample statistic estimators**. 
+
+The steps in bootstrapping are as follows. 
+1. Take an initial sample from the population.
+2. **Resample with replacement** to create many **simulated bootstrapped samples** (of the same size as the **actual original sample**).
+3. Calculate the **statistic** of interest (such as the **sample mean**) for each **bootstrapped sample**.
+4. Create the **bootstrapped sampling distribution** of the **statistic** which indeed characterizes the **variability/uncertainty** of the **statistic** at the **sample size** of the **actual original sample**.
+5. Use the **bootstrapped sampling distribution** to make statistical **inferences** about **population parameters**.
+
+### Confidence Intervals
+### Bootstrapped Confidence Intervals
+### "Double" `for` loops
 
 
 
-#### If "n" is not the original sample size this is NOT BOOTSTRAPPING... <br>in this case it's ONLY pretending the sample is the population...
-- If you don't set "n" to be the original sample size, you can still use this to demonstrate sampling from a population that has the "shape" as the sample
+### Confidence Intervals
+
+A **statistic** from a **sample** will estimate** a corresponding **population parameter**. Do you have a couple examples of **statistics* and the corresponding **population parameter** that they **estimate**? 
+
+The **bootstrapped sampling distribution** of a **statistic** is just another way (based on creating **simulations** using only the **original sample**) to understand the **sampling distribution** of the **statistic**. This means **bootstrapping** is just another way to understand the **variability/uncertainty** of the **statistic** compared to the **population parameter** it **estimates**. 
+
+A **confidence interval** is a proposed range of values for the **population parameter** which we have determined (based on **independent sample**) according to a specific procedure that will have a certain chance (which we can choose called the **confidence level**) of successfully bounding  (or "capturing") the **actual true value of the population parameter**.  The most common choice for the **confidence level** is 95%, meaning that the chance that an **independent sample** will result in the construction of a **confidence interval** which "captures" the **actual true value of the population parameter** is 95%.  **Confidence intervals** either *do* or *do not* "capture" the **actual true value of the population parameter** once they are created, so (somewhat confusingly) we cannot correctly speak of the "probability" or "chance" that an explicit **confidence interval** has or has not "captured" the **actual true value of the population parameter**. Rather, the **confidence level**, such as a 95% **confidence level**, refers to the proportion of hypothetical **independent samples** for which the procure of constructing a **confidence interval** will indeed result in the "capture" of the **actual true value of the population parameter**. 
+
+So, the following are things we need to keep straight and clear in our minds. 
+- The **confidence interval** is a proposed range of values for a **population parameter**. 
+- The **confidence level** is the chance that a **confidence interval** construction procedure will "work" for an new **independent sample** 
+    - where "work" means the construction procedure would indeed "capture" the the **actual true value of the population parameter** IF constructed
+    - which can be thought of as rate that a **confidence interval** construction procedure will "work" in "the long run" over essentially infinitely many different **independent samples**
+- There is not "probability" or "chance" that a **confidence interval** construction procedure has "worked" after it has been constructed
+    - It either HAS or HAS NOT actually "captured" the **actual true value of the population parameter**
+    - and unfortunately we don't know if it HAS or HAS NOT.
+
+
+
+## Confidence Intervals
+
+A confidence interval is a range of values that is likely to contain a population parameter with a certain level of confidence. It provides an estimated range that is likely to include the true value of the parameter we are interested in.
+
+**Steps to Calculate Confidence Intervals**
+
+1. **Collect Sample Data:** Gather data from a sample of the population.
+2. **Calculate the Sample Statistic:** Calculate the mean or other statistic of interest from the sample.
+3. **Determine the Confidence Level:** Common choices are 90%, 95%, or 99%.
+4. **Calculate the Margin of Error:** Use statistical formulas to calculate the margin of error based on the sample data and confidence level.
+5. **Construct the Confidence Interval:** Add and subtract the margin of error from the sample statistic to get the confidence interval.
+
+**Example Code for Calculating a 95% Confidence Interval**
+
+Let's walk through a Python code example to calculate a 95% confidence interval using bootstrapped sample means.
+
+**Step-by-Step Guide**
+
+**1. Import Libraries:** Ensure the necessary libraries for numerical operations and data manipulation are imported.
+
+```python
+import numpy as np
+import pandas as pd
+```
+
+**2. Calculate Quantiles:** Use the np.quantile function to calculate the 2.5th and 97.5th percentiles of the bootstrapped sample means. This gives us the 95% confidence interval.
+
+```python
+data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.975])
+```
+
+**3. Print the Confidence Interval:** Output the calculated confidence interval.
+
+```python
+print(data_quantile)
+```
+
+**Complete Code Example**
+
+Here is the complete code to calculate a 95% confidence interval from the bootstrapped sample means:
+
+```python
+import numpy as np
+import pandas as pd
+
+# Assume my_theoretical_population_sample_means contains the bootstrapped sample means from previous section
+my_theoretical_population_sample_means = np.zeros(1000)  # Example initialization
+
+# Calculate the 95% confidence interval
+data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.975])
+
+# Print the confidence interval
+print(data_quantile)
+```
 
 
 
 
 
-
-## LEC New Topics
-
-### Bootstrapping
-
-Bootstrapping is a statistical method that involves resampling with replacement from a sample to create many simulated samples. It is used to estimate the sampling distribution of a statistic (like the mean) and to assess the uncertainty of estimates.
-
-**Steps in Bootstrapping**
-
-Take an initial sample from the population.
-- Resample with replacement to create many simulated samples (bootstrapped samples).
-- Calculate the statistic of interest (e.g., mean) for each bootstrapped sample.
-- Analyze the distribution of the calculated statistics to make inferences.
 
 **Example Code for Bootstrapping**
 
@@ -509,65 +580,4 @@ df = pd.DataFrame({'sample_averages': my_theoretical_population_sample_means})
 
 # Create a histogram to visualize the bootstrapped sample means
 px.histogram(df, x='sample_averages')
-```
-
-### Confidence
-
-**Interpretation of Confidence Intervals**
-
-If we calculate a 95% confidence interval for a population mean, it means we are 95% confident that the interval contains the true population mean. This does not mean that there is a 95% probability that the interval contains the true mean; rather, it means that if we were to take many samples and build a confidence interval from each of them, we expect about 95% of those intervals to contain the true mean.
-
-## Confidence Intervals
-
-A confidence interval is a range of values that is likely to contain a population parameter with a certain level of confidence. It provides an estimated range that is likely to include the true value of the parameter we are interested in.
-
-**Steps to Calculate Confidence Intervals**
-
-1. **Collect Sample Data:** Gather data from a sample of the population.
-2. **Calculate the Sample Statistic:** Calculate the mean or other statistic of interest from the sample.
-3. **Determine the Confidence Level:** Common choices are 90%, 95%, or 99%.
-4. **Calculate the Margin of Error:** Use statistical formulas to calculate the margin of error based on the sample data and confidence level.
-5. **Construct the Confidence Interval:** Add and subtract the margin of error from the sample statistic to get the confidence interval.
-
-**Example Code for Calculating a 95% Confidence Interval**
-
-Let's walk through a Python code example to calculate a 95% confidence interval using bootstrapped sample means.
-
-**Step-by-Step Guide**
-
-**1. Import Libraries:** Ensure the necessary libraries for numerical operations and data manipulation are imported.
-
-```python
-import numpy as np
-import pandas as pd
-```
-
-**2. Calculate Quantiles:** Use the np.quantile function to calculate the 2.5th and 97.5th percentiles of the bootstrapped sample means. This gives us the 95% confidence interval.
-
-```python
-data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.975])
-```
-
-**3. Print the Confidence Interval:** Output the calculated confidence interval.
-
-```python
-print(data_quantile)
-```
-
-**Complete Code Example**
-
-Here is the complete code to calculate a 95% confidence interval from the bootstrapped sample means:
-
-```python
-import numpy as np
-import pandas as pd
-
-# Assume my_theoretical_population_sample_means contains the bootstrapped sample means from previous section
-my_theoretical_population_sample_means = np.zeros(1000)  # Example initialization
-
-# Calculate the 95% confidence interval
-data_quantile = np.quantile(my_theoretical_population_sample_means, [0.025, 0.975])
-
-# Print the confidence interval
-print(data_quantile)
 ```
