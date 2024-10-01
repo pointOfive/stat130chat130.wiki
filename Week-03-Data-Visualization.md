@@ -9,7 +9,7 @@
 5. [Skew and Multimodality](week-03-Data-Visualization#skew-and-multimodality)
     1. [Mean versus Median](week-03-Data-Visualization#skew-and-multimodality)
     2. [Normality and Standard Deviations](week-03-Data-Visualization#normal-distributions)
-    3. [Characteristics of a Normal Distribution](week-03-Data-Visualization#characteristics-of-a-Normal Distribution)
+    3. [Characteristics of a Normal Distribution](week-03-Data-Visualization#characteristics-of-a-Normal-Distribution)
 
 **Tutorial/Homework: Lecture Extensions**
 
