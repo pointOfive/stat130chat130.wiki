@@ -1,4 +1,4 @@
-# Confidence Intervals, Statistical Inference, using Sampling Distributions
+# Confidence Intervals and Statistical Inference using Sampling Distributions
 
 **Tutorial/Homework: Topic**
 
