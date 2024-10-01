@@ -1,15 +1,20 @@
 **Tutorial/Homework: Topics**
 
-1. [null and alternative hypotheses](week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
-2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
-    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](week-04-Bootstrapping#How-n-Drives-Standard-Error))
-    2. [one sample "paired difference" hypothesis tests with a "no effect" null](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
-3. [p-values](week-05-Hypothesis-Testing#p-values)
-4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
+1. [Null and Alternative Hypotheses](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
+2. [The Sampling Distribution of the Null Hypothesis](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#The-Sampling-Distribution-of-the-Null-Hypothesis)
+    1. [The role Sample Size n](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [How n Drives Standard Error](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#How-n-Drives-Standard-Error))
+    2. ["one sample" paired difference hypothesis tests with a "no effect" null](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
+3. [p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#p-values)
     
+
 **Tutorial/Homework: Lecture Extensions**
 
-3. using p-values
+These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
+
+3\. [Using p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-p-values)\
+___ i.\ [Using confidence intervals](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-confidence-intervals)\
+___ ii.\ [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
+
 
 **Lecture: New Topics**
 
@@ -19,8 +24,6 @@
 ## Tutorial/Homework: Topics
 
 ### Null and Alternative Hypotheses
-
-> 1. [null and alternative hypotheses](week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
 
 Statistical hypothesis testing implements the scientific method of using data to falsify a theory. Specifically, it follows a very technically precise protocol of proposing an assumption about a population, and then giving (or failing to give) evidence against this assumption. The way this evidence (or lack of evidence) is created is by using statistics (of samples) to make inferences about the population. That is, a hypothesis about a parameter of the population is made, a statistic is then used to provide inference about this parameter, and this in turn allows us to consider the plausibility of the hypothesis regarding the parameter of the population (based on 
 the sample). In essence, hypothesis testing allows researchers to make probabilistic statements about [population parameters](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#statistics-estimate-parameters) without knowing the entire population. 
@@ -47,11 +50,8 @@ A somewhat curious circumstance is the alternative hypothesis $H_A$, which initi
 
 > These "appropriate language usage" caveats may well seem like they are splitting hairs in an overly pedantic manner; but, adopting the correct use of terminology and nomenclature will all you to more quickly correctly orient your understanding of hypothesis testing around the use and meaning of $H_0$.
 
-### The Null Sampling Distribution
 
-> 2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
->    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#How-n-Drives-Standard-Error))
->    2. [one sample "paired difference" hypothesis tests with a "no effect" null](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#one-sample-paired-difference-hypothesis-tests-with-a-no-effect-null)
+### The Sampling Distribution of the Null Hypothesis
 
 The sampling distribution under the null characterizes the variability/uncertainty of the observed sample statistic in the hypothetical situation that the null hypothesis $H_0$ is true. Of course the observed sample statistic has already been observed, but we could nonetheless imagine using simulation to repeatedly create synthetic samples (and corresponding sample statistics) under the assumption of the null hypothesis $H_0$ to understand the variability/uncertainty sample statistic (in the hypothetical situation that the null hypothesis $H_0$ is true).
 
@@ -97,7 +97,7 @@ fig.update_traces(name='Simulated Proportions')
 fig.show()
 ```
 
-#### The Role of Sample Size n
+#### The role of Sample Size n
 
 The exercise "creating the sampling distribution of the proportion of heads when a coin is fair" above may at first seem somewhat strange and counter intuitive. Why are we running simulations at all? Why don't we just flip the coin a really large number of times to find out if it's fair or not? In fact, the `stats.binom(n=1, p=0.5, size=(n_samples, n_coinflips_per_sample))` formulation even shows that this is exactly what we're doing, and all that we've really done is to just organize the coin flips into simulations (on the rows) with individual coin flips (in the columns on a row)...
 
@@ -106,7 +106,7 @@ Think of the "fair coin" example as just being an example of the template that w
 > This general concept was previously discussed in terms of the [standard error versus the standard deviation](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#How-n-Drives-Standard-Error) in the context of confidence intervals; and, the standard deviation of the sampling distribution (of a statistic) under the null exactly addresses the same topic; namely, there is a **standard error** of a statistic under the assumption of the null hypothesis which captures the variability/uncertainty of the statistic and therefore subsequently influences the strength of evidence that the data will be able to provide regarding the null hypothesis $H_0$.
 
 
-#### One Sample "paired difference" Hypothesis Tests with a "no effect" Null
+#### "One Sample" Paired Difference Hypothesis Tests with a "no effect" Null
 
 In contexts with two samples where the observations of interest are "paired difference" (such as in a "before versus after" treatment intervention) the following two null hypotheses can be considered.
 
@@ -120,15 +120,14 @@ The former null hypothesis results in what's known as a "paired t-test" but this
 
 > If you cannot complete the exercise of leveraging the "coin flipping code" to do a "paired difference" hypothesis test, you should immediately seek help from a ChatBot, office hours, or study buddies to understand why "coin flipping" and "paired difference" hypothesis test are "equivalent"
 
-### p-values
 
-> 3. [p-values](week-05-Hypothesis-Testing#p-values)
+### p-values
 
 A **p-value** is **the probability that a test statistic is as or more extreme than the observed test statistic if the null hypothesis is true**.
 
-A p-value is a measure of the strength of the evidence against $H_0$. The smaller the p-value the stronger the evidence is against the null hypothesis. But why is this so? A **p-value** is created by comparing the observed sample statistic against the sampling distribution of the statistic under the assumption that the null hypothesis is true.  If the observed statistic does not seem plausible relative to the sampling distribution of the statistic under the assumption that the null hypothesis is true, then the evidence in the sample data does not agree with the sampling distribution of the statistic under the assumption that the null hypothesis is true. Therefore, the sample data provides evidence against the sampling distribution of the statistic under the assumption that the null hypothesis is true. Therefore, the sample data provides evidence against the assumption that the null hypothesis is true.
+A p-value is a measure of the strength of the evidence against $H_0$. The smaller the p-value the stronger the evidence is against the null hypothesis. But why is this so? A p-value is created by comparing the observed sample statistic against the sampling distribution of the statistic under the assumption that the null hypothesis is true.  If the observed statistic does not seem plausible relative to the sampling distribution of the statistic under the assumption that the null hypothesis is true, then the evidence in the sample data does not agree with the sampling distribution of the statistic under the assumption that the null hypothesis is true. Therefore, the sample data provides evidence against the sampling distribution of the statistic under the assumption that the null hypothesis is true. Therefore, the sample data provides evidence against the assumption that the null hypothesis is true.
 
-To give a measure of how much the data does not agree with the sampling distribution of the statistic under the assumption that the null hypothesis is true, we compute the **p-value**. That is, we find out the proportion of the statistics sampled from the sampling distribution of the statistic under the assumption that the null hypothesis is true that look "as or more extreme" than the observed statistic calculated from the sample data. The "as or more extreme" consideration requires us to calculate the relative differences of the observed statistic with the parameter valued specified by the null hypothesis, and compare these with the analogously calculated relative differences of the statistics sampled from the sampling distribution of the statistic under the assumption that the null hypothesis is true (with the parameter valued specified by the null hypothesis).
+To give a measure of how much the data does not agree with the sampling distribution of the statistic under the assumption that the null hypothesis is true, we compute the p-value. That is, we find out the proportion of the statistics sampled from the sampling distribution of the statistic under the assumption that the null hypothesis is true that look "as or more extreme" than the observed statistic calculated from the sample data. The "as or more extreme" consideration requires us to calculate the relative differences of the observed statistic with the parameter valued specified by the null hypothesis, and compare these with the analogously calculated relative differences of the statistics sampled from the sampling distribution of the statistic under the assumption that the null hypothesis is true (with the parameter valued specified by the null hypothesis).
 
 For the "coin flipping" simulation example above, this would be done as follows.
 
@@ -162,9 +161,37 @@ fig.add_trace(go.Scatter(x=x_as_or_more_extreme, y=0*x_as_or_more_extreme,
 fig.show()
 ```
 
-### One- versus Two-Sided Hypothesis Tests
 
-> 4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
+## Tutorial/Homework: Lecture Extensions
+
+
+### Using p-values
+
+To ensure the correct and effective use of a p-value, the *numerical* value actually needs to be converted to a "*qualitative*" result. Practically speaking, decisions need to be made in a straightforward and clear manner. Namely, we will either 
+
+- **fail to reject the null hypothesis based on the evidence at hand**
+- **or reject the null hypothesis based on some strength of the available evidence**
+
+The following table is how we can characterize the "strength of evidence" we have against a null hypothesis.
+
+|p-value|Evidence|
+|-|-|
+|$$p > 0.1$$|No evidence against the null hypothesis|
+|$$0.1 \ge p > 0.05$$|Weak evidence against the null hypothesis|
+|$$0.05 \ge p > 0.01$$|Moderate evidence against the null hypothesis|
+|$$0.01 \ge p > 0.001$$|Strong evidence against the null hypothesis|
+|$$0.001 \ge p$$|Very strong evidence against the null hypothesis|
+
+A common approach to **formal hypothesis testing** is closely related to this table. Namely, a certain **significance level** (commonly $\alpha = 0.05$) threshold is set, and we then **reject the null hypothesis at the $\alpha$-significance level** if the p-value is less than the chosen $\alpha$ threshold.
+
+- **IMPORTANTLY, NOTE that** for this approach to be valid, the $\alpha$-significance level must be chosen *before* the p-value is computed. 
+
+#### Relationship of p-values and confidence intervals
+
+
+
+
+### One- versus Two-Sided Hypothesis Tests
 
 Also known as one-tailed hypothesis tests, a variation on the traditional "equality" null hypothesis (such as $H_0: p = 0.5$) which allows us to address comparisons in an ordered manner replaces the two-sided (or two-tailed) alternative hypothesis (such as $H_A: p \neq 0.5$) with one-sided (or one-tailed) alternatives; namely...
 
@@ -178,10 +205,6 @@ Using a one-sided (one-tailed) hypothesis test allows us to address questions of
 
 In addition, by using a one-sided test that is specifically interested in detecting an difference in one direction only, the p-value will necessarily become smaller since "as or more extreme" is now only considered in a single tail of the sampling sampling distribution of the statistic. 
 
-
-## Tutorial/Homework: Lecture Extensions
-
-### Using p-values
 
 ## Lecture: New Topics
 
@@ -215,14 +238,3 @@ We do not prove $H_0$ is true, we instead do not have evidence to reject $H_0$:
 
 
 
-**Qualitative interpretation of p-value**
-
-A numerical p-value is usually converted to a "qualitative" result. In practical terms, decisions often need to be made in a straightforward, binary manner (e.g., accept or reject the null hypothesis). By setting a significance level (commonly $\alpha = 0.05$), researchers can make a clear decision based on whether the p-value is below or above this threshold.
-
-|p-value|Evidence|
-|-|-|
-|$$p > 0.1$$|No evidence against the null hypothesis|
-|$$0.1 \ge p > 0.05$$|Weak evidence against the null hypothesis|
-|$$0.05 \ge p > 0.01$$|Moderate evidence against the null hypothesis|
-|$$0.01 \ge p > 0.001$$|Strong evidence against the null hypothesis|
-|$$0.001 \ge p$$|Very strong evidence against the null hypothesis|
