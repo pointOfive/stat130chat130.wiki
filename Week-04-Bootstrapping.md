@@ -1,18 +1,20 @@
-**TUT/HW Topics**
+# Confidence Intervals, Statistical Inference, using Sampling Distributions
+
+**Tutorial/Homework: Topic**
 
 1. [simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
 2. [sampling distribution of the sample mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
 3. [standard deviation versus standard error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
 4. [how n drives standard error](week-04-Bootstrapping#How-n-drives-Standard-Error)
 
-**LEC Extensions**
+**Tutorial/Homework: Lecture Extensions**
 
 1. [Independent Sampling](week-04-Bootstrapping#Independent-Samples) functions like `df.sample([n=n/frac=1], replace=False)`
     1. [Are Sampling Distributions Skewed?](week-04-Bootstrapping#Are-Sampling-Distributions-Skewed)
     2. [Bootstrapping](week-04-Bootstrapping#bootstrapping)
     3. [Not Bootstrapping](week-04-Bootstrapping#not-bootstrapping)
 
-**LEC New Topics**
+**Lecture: New Topics**
 
 1. [Confidence Intervals](week-04-Bootstrapping#Confidence-Intervals)
 2. [Bootstrapped Confidence Intervals](week-04-Bootstrapping#Bootstrapped-Confidence-Intervals)
@@ -27,7 +29,7 @@
 4. ... the alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
 
 
-## TUT/HW Topics
+## Tutorial/Homework: Topic
 
 ### Simulation
 
@@ -167,7 +169,7 @@ The above simple definition that the **standard error of the mean** shows that $
 > The correct way to understand what "precision" indicates here is to consider that a **sample mean** $\bar x$ is a "sample" from the **sampling distribution of the mean** which is centered on the corresponding **population mean** μ that $\bar x$ **estimates**, assuming the usual assumptions -- like **independence** -- underlying a statistical analysis are true! So as the **standard error** gets smaller, then the **variability/uncertainty** of the **sample mean** around the **population mean** μ it **estimates** is being reduced (hence making it a better **estimate** of μ). 
 
 
-## LEC Extensions
+## Tutorial/Homework: Lecture Extensions
 
 
 ### Independent Samples
@@ -414,7 +416,7 @@ The steps in bootstrapping are as follows.
 5. Use the **bootstrapped sampling distribution** to make statistical **inferences** about **population parameters**.
 
 
-## LEC New Topics
+## Lecture: New Topics
 
 
 ### Confidence Intervals
