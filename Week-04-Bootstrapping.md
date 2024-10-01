@@ -2,10 +2,10 @@
 
 **Tutorial/Homework: Topic**
 
-1. [simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
-2. [sampling distribution of the sample mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
-3. [standard deviation versus standard error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
-4. [how n drives standard error](week-04-Bootstrapping#How-n-drives-Standard-Error)
+1. [Simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
+2. [Sampling Distribution of the Sample Mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
+3. [Standard Deviation versus Standard Error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
+4. [How n Drives Standard Error](week-04-Bootstrapping#How-n-drives-Standard-Error)
 
 **Tutorial/Homework: Lecture Extensions**
 
@@ -156,7 +156,7 @@ and (as you can see with some inspection and consideration) it measures how spre
 >
 > There are key differences between the **sample standard deviation** and the **standard error of the mean** that should be readily differentiating. First, the **standard deviation** applies to the entire **sample** or **population** (depending if we're talking about the **statistic** or the **parameter**), reflecting the variability (or dispersion) among individual data points; whereas, the **standard error of the mean** only applies to the **sample mean** and reflects the **variability/uncertainty** of the **sample mean** $\bar x$ as an **estimate** of the **population mean** μ (owing to the variability propagated into $\bar x$ due the inherent variability present in the "random sampling" process. Second, the **standard deviation** does not depend on the **sample size** since is not a determining factor in how variability there is between individual data points (since it is the nature of the population which determines this); whereas, **the standard error of the mean** *decreases as the sample size increases*, indicating more "precise" estimates with larger samples.
 
-### How n drives Standard Error
+### How n Drives Standard Error
 
 In contrast to the **standard deviation** (of a **sample** or a **population**), the **standard error of the mean** is (due to the **Law of Large Numbers (LLN)**) defined as 
 
