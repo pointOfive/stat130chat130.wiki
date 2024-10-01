@@ -1,4 +1,4 @@
-**TUT/HW Topics**
+**Tutorial/Homework: Topics**
 
 1. python object types... [_tuple_](week-02-Coding#Types), [_list_](week-02-Coding#types), [_dict_](week-02-Coding#Types)
 2. another key data type... [_np.array_](week-02-Coding#np-array) (and `np.random.choice`)
@@ -10,7 +10,7 @@
 4. logical flow control... [_if_](week-02-Coding#Logical-Flow-Control), [_elif_](week-02-Coding#Logical-Flow-Control), [_else_](week-02-Coding#Logical-Flow-Control)
     1. ~[_try-except_ blocks](week-02-Coding#Logical-Flow-Control)~
 
-**LEC Extensions**
+**Tutorial/Homework: Lecture Extensions**
 
 1. more object types... [_type()_](week-02-Coding#more-types) 
     1. [more indexing for "lists"](week-02-Coding#more-indexing)
@@ -21,13 +21,13 @@
 2. [What are _pandas DataFrame objects_?](week-02-Coding#what-are-pddataframe-objects)
 3. [_for word_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding/week-02-Coding#More-for-Loops) _in_ [_sentence.split():_](week-02-Coding#more-list-behavior-with-str-and-split)
 
-**LEC New Topics**
+**Lecture: New Topics**
 
 1. [_from scipy import stats_, _stats.multinomial_, and probability](week-02-Coding#scipystats) (and `np.random.choice`)
     1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](week-02-Coding#conditional-probability-and-independence)
 
 
-## TUT/HW Topics
+## Tutorial/Homework: Topics
 
 ### Types
 
@@ -205,7 +205,7 @@ except Exception as e:
 ```
 
 
-## LEC Extensions / New Topics
+## Tutorial/Homework: Lecture Extensions
 
 ### More types
 
@@ -385,6 +385,10 @@ df['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 # just like how the data would be added to the original dictionary object
 data['city'] = ['New York', 'Los Angeles', 'Chicago', 'Houston']
 ```
+
+
+## Lecture: New Topics
+
 
 ### _scipy.stats_
 
