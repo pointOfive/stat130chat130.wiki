@@ -130,10 +130,10 @@ This section introduces new concepts that are not covered in the tutorial/homewo
 
 **Tutorial/Homework: Topic**
 
-1. [simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
-2. [sampling distribution of the sample mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
-3. [standard deviation versus standard error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
-4. [how n drives standard error](week-04-Bootstrapping#How-n-drives-Standard-Error)
+1. [Simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
+2. [Sampling Distribution of the Sample Mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
+3. [Standard Deviation versus Standard Error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
+4. [How n Drives Standard Error](week-04-Bootstrapping#How-n-drives-Standard-Error)
 
 **Tutorial/Homework: Lecture Extensions**
 
