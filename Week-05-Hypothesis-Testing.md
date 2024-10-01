@@ -1,4 +1,4 @@
-**TUT/HW Topics**
+**Tutorial/Homework: Topics**
 
 1. [null and alternative hypotheses](week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
 2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
@@ -7,18 +7,18 @@
 3. [p-values](week-05-Hypothesis-Testing#p-values)
 4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
     
-**LEC Extensions**
+**Tutorial/Homework: Lecture Extensions**
 
 3. using p-values
 
-**LEC New Topics**
+**Lecture: New Topics**
 
 1. Type I and Type II errors
 
 
-# TUT/HW Topics
+## Tutorial/Homework: Topics
 
-## Null and Alternative Hypotheses
+### Null and Alternative Hypotheses
 
 > 1. [null and alternative hypotheses](week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses)
 
@@ -47,7 +47,7 @@ A somewhat curious circumstance is the alternative hypothesis $H_A$, which initi
 
 > These "appropriate language usage" caveats may well seem like they are splitting hairs in an overly pedantic manner; but, adopting the correct use of terminology and nomenclature will all you to more quickly correctly orient your understanding of hypothesis testing around the use and meaning of $H_0$.
 
-## The Null Sampling Distribution
+### The Null Sampling Distribution
 
 > 2. [sampling distribution under the null](week-05-Hypothesis-Testing#The-Null-Sampling-Distribution)
 >    1. [role of sample size n](week-05-Hypothesis-Testing#The-Role-of-Sample-Size-n) (re: [how standard error is driven by n](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#How-n-Drives-Standard-Error))
@@ -97,7 +97,7 @@ fig.update_traces(name='Simulated Proportions')
 fig.show()
 ```
 
-### The Role of Sample Size n
+#### The Role of Sample Size n
 
 The exercise "creating the sampling distribution of the proportion of heads when a coin is fair" above may at first seem somewhat strange and counter intuitive. Why are we running simulations at all? Why don't we just flip the coin a really large number of times to find out if it's fair or not? In fact, the `stats.binom(n=1, p=0.5, size=(n_samples, n_coinflips_per_sample))` formulation even shows that this is exactly what we're doing, and all that we've really done is to just organize the coin flips into simulations (on the rows) with individual coin flips (in the columns on a row)...
 
@@ -106,7 +106,7 @@ Think of the "fair coin" example as just being an example of the template that w
 > This general concept was previously discussed in terms of the [standard error versus the standard deviation](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#How-n-Drives-Standard-Error) in the context of confidence intervals; and, the standard deviation of the sampling distribution (of a statistic) under the null exactly addresses the same topic; namely, there is a **standard error** of a statistic under the assumption of the null hypothesis which captures the variability/uncertainty of the statistic and therefore subsequently influences the strength of evidence that the data will be able to provide regarding the null hypothesis $H_0$.
 
 
-### One Sample "paired difference" Hypothesis Tests with a "no effect" Null
+#### One Sample "paired difference" Hypothesis Tests with a "no effect" Null
 
 In contexts with two samples where the observations of interest are "paired difference" (such as in a "before versus after" treatment intervention) the following two null hypotheses can be considered.
 
@@ -120,7 +120,7 @@ The former null hypothesis results in what's known as a "paired t-test" but this
 
 > If you cannot complete the exercise of leveraging the "coin flipping code" to do a "paired difference" hypothesis test, you should immediately seek help from a ChatBot, office hours, or study buddies to understand why "coin flipping" and "paired difference" hypothesis test are "equivalent"
 
-## p-values
+### p-values
 
 > 3. [p-values](week-05-Hypothesis-Testing#p-values)
 
@@ -162,7 +162,7 @@ fig.add_trace(go.Scatter(x=x_as_or_more_extreme, y=0*x_as_or_more_extreme,
 fig.show()
 ```
 
-## One- versus Two-Sided Hypothesis Tests
+### One- versus Two-Sided Hypothesis Tests
 
 > 4. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
 
@@ -179,13 +179,13 @@ Using a one-sided (one-tailed) hypothesis test allows us to address questions of
 In addition, by using a one-sided test that is specifically interested in detecting an difference in one direction only, the p-value will necessarily become smaller since "as or more extreme" is now only considered in a single tail of the sampling sampling distribution of the statistic. 
 
 
-# LEC Extensions
+## Tutorial/Homework: Lecture Extensions
 
-## Using p-values
+### Using p-values
 
-# LEC New Topics
+## Lecture: New Topics
 
-## Type I and Type II errors
+### Type I and Type II errors
 
 
 
