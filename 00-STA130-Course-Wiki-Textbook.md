@@ -85,37 +85,45 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 
 ## Week 03 Data Visualization
 
-**Tutorial/Homework: Topic**
+**Tutorial/Homework: Topics**
 
-1. [more precise data types (as opposed to object types)](week-03-Data-Visualization#continuous-discrete-nominal-and-ordinal-categorical-and-binary)... continuous, discrete, nominal and ordinal categorical, and binary
-2. [bar plots](week-03-Data-Visualization#Bar-plots-and-modes) and the [mode](week-03-Data-Visualization#Bar-plots-and-modes)
-3. [histograms](week-03-Data-Visualization#Histograms)
-4. [box plots](week-03-Data-Visualization#Box-plots-and-spread), [range](week-03-Data-Visualization#Box-plots-and-spread), [IQR](week-03-Data-Visualization#Box-plots-and-spread) and [outliers](week-03-Data-Visualization#Box-plots-and-spread)
-5. [skew and multimodality](week-03-Data-Visualization#skew-and-multimodality)
-    1. [mean versus median](week-03-Data-Visualization#skew-and-multimodality)
-    2. [normality and standard deviations](week-03-Data-Visualization#normal-distributions)
-    
+1. [More Precise Data Types (As Opposed to Object Types)](week-03-Data-Visualization#continuous-discrete-nominal-and-ordinal-categorical-and-binary): continuous, discrete, nominal and ordinal categorical, and binary
+2. [Bar Plots and Modes](week-03-Data-Visualization#Bar-plots-and-modes)
+3. [Histograms](week-03-Data-Visualization#Histograms)
+4. [Box Plots, Range, IQR, and Outliers](week-03-Data-Visualization#Box-plots-and-spread)
+5. [Skew and Multimodality](week-03-Data-Visualization#skew-and-multimodality)
+    1. [Mean versus Median](week-03-Data-Visualization#skew-and-multimodality)
+    2. [Normality and Standard Deviations](week-03-Data-Visualization#normal-distributions)
+    3. [Characteristics of a Normal Distribution](week-03-Data-Visualization#characteristics-of-a-Normal-Distribution)
+
 **Tutorial/Homework: Lecture Extensions**
+
+These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
 > Topic numbers below correspond to extensions of topic items above.
 
-2\. [plotting... plotly, VS seaborn, VS matplotlib, VS pandas vs. ... ?](week-03-Data-Visualization#modern-plotting)\
-___ i\. legends, annotations, figure panels, etc.\
-3\. [kernel density estimation "violin plots"](week-03-Data-Visualization#smoothed-histograms)\
-5\. [log transformations](week-03-Data-Visualization#log-transformations)
+2\. [Plotting: Plotly, Seaborn, Matplotlib, Pandas, and other visualization tools.](week-03-Data-Visualization#modern-plotting)\
+___ i. [Legends, annotations, figure panels, etc.](week-03-Data-Visualization#legends-annotations-figure-panels-etc)\
+3\. [Kernel Density Estimation using Violin Plots](week-03-Data-Visualization#smoothed-histograms)\
+5\. [Log Transformations](week-03-Data-Visualization#log-transformations)
 
 **Lecture: New Topics**
 
-1. populations [_from scipy import stats_](week-03-Data-Visualization#Populations) (re: `stats.multinomial` and `np.random.choice()`) like `stats.norm`, `stats.gamma`, and `stats.poisson`
-2. [samples](week-03-Data-Visualization#Sampling) versus populations (distributions)
-3. [statistical inference](week-03-Data-Visualization#Statistics-Estimate-Parameters)
+This section introduces new concepts that are not covered in the tutorial/homework topics.
 
-**Out of scope**
+1. [Populations](week-03-Data-Visualization#Populations) _from scipy import stats_ 
+	1. `stats.multinomial` and `np.random.choice()` 
+	2. `stats.norm`, `stats.gamma`, and `stats.poisson`
+2. [Samples](week-03-Data-Visualization#Sampling) versus populations (distributions)
+3. [Statistical Inference](week-03-Data-Visualization#Statistics-Estimate-Parameters)
+
+**Out of Scope**
+
 1. Material covered in future weeks
-2. Anything not substantively addressed above...
-3. ...such as expectation, moments, integration, heavy tailed distributions...
-4. ...such as kernel functions for kernel density estimation
-5. ...bokeh, shiny, d3, ...
+2. Anything not substantively addressed above
+	1. Expectation, moments, integration, heavy tailed distributions
+	2. Kernel functions for kernel density estimation
+3. bokeh, shiny, d3, etc...
 
 
 ## Week 04 Bootstrapping
