@@ -49,7 +49,7 @@ Here are some acceptable forms that a null hypothesis could take.
     - $H_0: p = 0.5$ [for example could refer to the statement that "the chance a coin is heads is 50/50"]
     - $H_0:$ The coin is "fair"
 
-A somewhat curious circumstance is the alternative hypothesis $H_A$, which initially appears to be the same "kind" of thing as the null $H_0$.  But the alternative $H_A$ is only the very simple statement "$H_A: H_0 \text {is false}$", which emphasizes that the only thing hypothesis testing really addresses in the null hypothesis $H_0$.
+A somewhat curious circumstance is the alternative hypothesis $H_A$, which initially appears to be the same "kind" of thing as the null $H_0$.  But the alternative $H_A$ is only the very simple statement "$H_A: H_0 \textrm{is false}$", which emphasizes that the only thing hypothesis testing really addresses in the null hypothesis $H_0$.
 
 - If we have "strong evidence against $H_0$" then we will likely "choose to reject $H_0$".
 - Curiously again, it is not recommended to therefore correspondingly say "we accept $H_A$"... this is because rather than "proving" anything, hypothesis testing is only concerned with "giving evidence against $H_0$"... so saying "we accept $H_A$" is just not in the spirit of hypothesis testing, whereas saying "we choose to reject $H_0$" is more appropriate language.
@@ -247,11 +247,11 @@ So, anyway, please, please, please, please, please, I'm begging you, please do n
 
 Also known as one-tailed hypothesis tests (and not to be confused with the distinction between "one sample" or "two sample" situations), a variation on the traditional "equality" null hypothesis (such as $H_0: p = 0.5$) which allows us to address comparisons in an ordered manner replaces the two-sided (or two-tailed) alternative hypothesis (such as $H_A: p \neq 0.5$) with one-sided (or one-tailed) alternatives; namely...
 
-$$\Large H_A: p > 0.5 \quad\text{ or }\quad H_A: p < 0.5 \quad\text{ which then correspond to }\quad H_0: p \leq 0.5 \quad\text{ or }\quad H_0: p \geq 0.5$$
+$$\Large H_A: p > 0.5 \quad\textrm{ or }\quad H_A: p < 0.5 \quad\textrm{ which then correspond to }\quad H_0: p \leq 0.5 \quad\textrm{ or }\quad H_0: p \geq 0.5$$
 
 Naturally, the (now familiar) $H_0$-centric form remains preferred, so these correspond to 
 
-$$\Large H_0: p \leq 0.5 \text{ and } H_A: H_0 \text{ is false} \quad\text{ or }\quad H_0: p \geq 0.5 \text{ and } H_A: H_0 \text{ is false}$$
+$$\Large H_0: p \leq 0.5 \textrm{ and } H_A: H_0 \textrm{ is false} \quad\textrm{ or }\quad H_0: p \geq 0.5 \textrm{ and } H_A: H_0 \textrm{ is false}$$
 
 Using a one-sided (one-tailed) hypothesis test allows us to address questions of directional difference as opposed to simply "no difference". For example, this allows us to address the question of whether an unfair coin is bias in favor "heads" or against heads, depending on our choice of null and alternative hypothesis pair.  Depending on the research question, we may indeed be interested in giving evidence against a null hypothesis in a manner that takes into affect a single comparative direction, as opposed to "a difference in either direction". 
 
