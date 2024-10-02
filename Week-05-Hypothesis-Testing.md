@@ -12,18 +12,25 @@
 These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
 3\. [Using p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-p-values)\
-___ i.\ [Using confidence intervals](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-confidence-intervals)\
-___ ii.\ [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
+___ i\. [Using confidence intervals](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#The-relationship-between-p-values-and-confidence-intervals)\
+___ ii\. [Misusing p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#misusing-p-values)\
+___ iii\. [one- versus two-sided hypothesis tests](https://github.com/pointOfive/stat130chat130/wiki/Week-05-Hypothesis-Testing#one--versus-two-sided-hypothesis-tests)
 
 
 **Lecture: New Topics**
 
-1. Type I and Type II errors
+1. [Type I and Type II Errors](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#Type-I-and-Type-II-errors)
+2. [The Reproducibility Crisis](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#The-Reproducibility-Crisis)
 
 
 ## Tutorial/Homework: Topics
 
+
 ### Null and Alternative Hypotheses
+
+|![](https://i.etsystatic.com/11565693/r/il/616685/5675811010/il_570xN.5675811010_se1e.jpg)|![](https://blog.coniferresearch.com/hs-fs/hubfs/20210715-con-frameworks-for-change-kuhn-cycle.png?width=468&name=20210715-con-frameworks-for-change-kuhn-cycle.png)|
+|-|-|
+| | |
 
 Statistical hypothesis testing implements the scientific method of using data to falsify a theory. Specifically, it follows a very technically precise protocol of proposing an assumption about a population, and then giving (or failing to give) evidence against this assumption. The way this evidence (or lack of evidence) is created is by using statistics (of samples) to make inferences about the population. That is, a hypothesis about a parameter of the population is made, a statistic is then used to provide inference about this parameter, and this in turn allows us to consider the plausibility of the hypothesis regarding the parameter of the population (based on 
 the sample). In essence, hypothesis testing allows researchers to make probabilistic statements about [population parameters](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#statistics-estimate-parameters) without knowing the entire population. 
@@ -167,7 +174,7 @@ fig.show()
 
 ### Using p-values
 
-To ensure the correct and effective use of a p-value, the *numerical* value actually needs to be converted to a "*qualitative*" result. Practically speaking, decisions need to be made in a straightforward and clear manner. Namely, we will either 
+To ensure the correct and effective use of p-values, a *numerical* p-value actually needs to be converted to a "*qualitative*" result. Practically speaking, decisions need to be made in a straightforward and clear manner. Namely, we will either 
 
 - **fail to reject the null hypothesis based on the evidence at hand**
 - **or reject the null hypothesis based on some strength of the available evidence**
@@ -186,14 +193,59 @@ A common approach to **formal hypothesis testing** is closely related to this ta
 
 - **IMPORTANTLY, NOTE that** for this approach to be valid, the $\alpha$-significance level must be chosen *before* the p-value is computed. 
 
-#### Relationship of p-values and confidence intervals
+The benefit of this table is that you don't need to bother with setting an $\alpha$-significance level threshold to compare the p-value against. This table instead just sets a *collection* of $\alpha$-significance level thresholds that we'll eventually (always plan to) compare the p-value to. And since we've all agreed to this now, there's no "funny business" of potentially changing the $\alpha$-significance level AFTER we've observed the data and calculated a p-value. 
 
 
+#### The relationship between p-values and confidence intervals
+
+If you noticed that the numeric aspect of the $\alpha=0.05$-significance level is "one minus" the numeric aspect of a 95% confidence level of a 95% confidence interval, good job. This is not a coincidence.  Recall the (correct) interpretation of a 95% confidence interval, and consider this against the interpretation (correctly given below) of an $\alpha=0.05$-significance level.
+
+- 95% confidence claims that 95% of independently and identically distributed (i.i.d.) samples (at the sample size or our actually observed sample) would result in a constructed confidence interval that would in fact "capture" the actual true population parameter value it estimates; and, relevantly, 5% of these i.i.d. samples would result in a constructed confidence interval that would in fact "not capture"  it.
+    - Also remember that once the confidence interval is constructed, it not longer has any associated probability as it either simply DOES or DOES NOT "capture" the actually true population parameter.
+- Rejecting a hypothesis at the $\alpha=0.05$-significance means that 5% of independently and identically distributed (i.i.d.) samples (at the sample size or our actually observed sample) would incorrectly reject the null hypothesis when in fact it was true.
+    - This means that the formal hypothesis testing process of reject a null hypothesis using a $\alpha=0.05$-significance level threshold will wrongly reject a true null hypothesis in 5% of i.i.d. samples (for which the null hypothesis is in fact true); which, you'll now be able to appreciate, is equivalent to how 5% of i.i.d. samples for which a 95% confidence interval construction procedure is applied with result in a "failing" interval which "does not capture" the actual true population parameter value.
+
+This is why we can use confidence intervals to perform hypothesis testing without using a p-value. Both procedures offer equivalent levels of "*reliability*" in the conclusions which they draw about a null hypothesized parameter.  With $\alpha=0.05$-significance level testing, 5% of the i.i.d. samples we draw will wrongly reject the null hypothesis at the $\alpha=0.05$ threshold. While with a 95% confidence interval, 5% of the i.i.d. samples we draw will result in a constructed confidence interval at the 95% confidence level which "fail to capture" the actual true population parameter value.  
+
+- But let's make this easy. Just use the "strength of evidence" table above when interpreting p-values if you're making a decision about a null hypothesis specifying a hypothesized parameter value; or, just construct a (95%?) confidence interval, and see if the hypothesized parameter value is "contained" in the constructed interval and make a decision based on that (knowing the intended **coverage rate** guarantees of the interval construction procedure). 
+- And note that the benefit of using the confidence interval approach is that it provides more than just a **point estimate** of the actual true population parameter value, or a degree of evidence against a hypothesized value of the population parameter; rather, it gives us **inference** about the plausible range of values for the actual true population parameter value for which there is evidence of in our data.
+- So yeah... let's just use confidence intervals, okay? They provide both **inference** about what the actual true population parameter value might be based on the data at hand AND this can be immediately used for **decision making** just like formal hypothesis testing.
 
 
-### One- versus Two-Sided Hypothesis Tests
+#### Misusing p-values
 
-Also known as one-tailed hypothesis tests, a variation on the traditional "equality" null hypothesis (such as $H_0: p = 0.5$) which allows us to address comparisons in an ordered manner replaces the two-sided (or two-tailed) alternative hypothesis (such as $H_A: p \neq 0.5$) with one-sided (or one-tailed) alternatives; namely...
+Recalling that a 95% confidence level indicates the reliability of our procedure AND DOES NOT refer to any specific confidence interval upon construction (which only either DOES or DOES NOT "capture" the actual true population parameter value), you will remember that we must take care with how we speak about confidence intervals. Therefore, the following statements are technically correct and hence allowed. 
+
+- This is a 95% confidence interval.
+- I have 95% confidence this constructed interval captures the actual true population parameter value.
+- I have used a confidence interval procedure which will "work" for 95% of hypothetical i.i.d. samples.
+- There's a 95% chance this confidence interval "worked" and does "capture" the actual true population parameter value.
+
+The following therefore TECHNICALLY INCORRECT and ARE NOT allowed.
+
+- There's a 95% chance the parameter is in this confidence interval. <-- NOPE, sounds too much like we're saying parameters have "chance", but parameters don't have "a chance" of being "this or that".
+- There's a 95% probability the parameter is in this confidence interval. <-- NOPE, sounds too much like we're saying parameters have "probability", but parameters don't behave "probabilistically".
+
+Sorry to be full grammar nazi on this point. But we've gotta. Otherwise other statisticians will talk badly about you behind your back. And we can't have that, now can we?
+
+But what does this have to do with misusing p-values? This is just about confidence interval terminology and meaning, isn't it? Well, sure, but we've already seen the direct connection between hypothesis testing using $\alpha$-significance level thresholds, so it should not come as a surprise to you that, just as with confidence intervals, p-values can be misinterpreted. Now, the way to avoid misusing and incorrectly misinterpreting p-values is to simply use p-values in one of the three appropriate manners.
+
+1. Remember that **a p-value** is the probability that a test statistic is as or more extreme than the observed test statistic if the null hypothesis is true**, and that's it. A p-value can NEVER EVER mean anything other than this. 
+2. Forget the definition of p-values and just interpret them in terms of the "strength of evidence" they provide against the null hypothesis based on the ranges given by the table above in the section about [using p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-p-values). This interpretation does not contradict the definition of a p-value given above; rather, it correctly interprets the meaning of the definition of a p-value in terms of the "strength of evidence" it indicates the data provides against the null hypothesis.
+3. Simply compare the p-value to the pre-determined $\alpha$-significance level threshold and either fail to reject the null hypothesis at this pre-determined $\alpha$-significance level if the p-value is larger than this threshold, or indeed, if the p-value is smaller than this threshold, reject the null hypothesis at the $\alpha$-significance level. Remember to NEVER EVER change the $\alpha$-significance level threshold under consideration. This must be pre-determined and chosen before the sample is observed and the p-value is computed.  Otherwise you're engaging in "funny business" which will lead to an incorrect assessment of the actual information contained in the numeric p-value with respect to the null hypothesis. That's why the "strength of evidence" table provided in the [using p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-p-values) section above is so useful. It's always pre-defined and you can always just refer to it and use it once the sample has been observed and a p-value calculated.
+
+So, with these correct ways to use a p-value stated, it seems like by just following these guidelines for using p-values, we should never have a problem using p-values correctly. This is true. However, here are mistakes that ARE STILL MADE even despite all these clear warnings and instructions... PLEASE, for the love of GOD and all that is holy and pure, DO NOT MAKE THESE ABSOLUTE ABOMINATION TRAVESTY BLUNDERS OF THE FOLLOWING FUBAR INTERPRETATIONS OF p-values.
+
+1. A p-value is the probability the null hypothesis is true. <-- OMG. NO. THIS IS NOT TRUE.
+2. A p-value is the chance we wrongly reject the null hypothesis. <-- What? NO. That's the $\alpha$-significance level. Why are you confusing this with a p-value??
+3. A p-value is the probability that the hypothesized parameter value is correct. <-- Omg Jesus Christ kill me. We JUST finished talking about WHY we're so careful about the way we talk about confidence intervals; because, parameters don't have "chances" or "probabilities"...
+
+So, anyway, please, please, please, please, please, I'm begging you, please do not make any of these absolute abomination travesty blunders of these UTTERLY FUBAR interpretations of p-values. Please. Why mess up like this? It's so clearly stated here why you do not need to mess this up. 
+
+
+#### One- versus Two-Sided Hypothesis Tests
+
+Also known as one-tailed hypothesis tests (and not to be confused with the distinction between "one sample" or "two sample" situations), a variation on the traditional "equality" null hypothesis (such as $H_0: p = 0.5$) which allows us to address comparisons in an ordered manner replaces the two-sided (or two-tailed) alternative hypothesis (such as $H_A: p \neq 0.5$) with one-sided (or one-tailed) alternatives; namely...
 
 $$\Large H_A: p > 0.5 \quad\text{ or }\quad H_A: p < 0.5 \quad\text{ which then correspond to }\quad H_0: p \leq 0.5 \quad\text{ or }\quad H_0: p \geq 0.5$$
 
@@ -208,33 +260,88 @@ In addition, by using a one-sided test that is specifically interested in detect
 
 ## Lecture: New Topics
 
+
 ### Type I and Type II errors
 
 
+**Type I** and **Type II errors** are key concepts in **formal (statistical) hypothesis testing**. But they have immediate generalizations to **machine learning** and **classification**-oriented **predicted modelling**, as we shall see later in the course. 
 
-We would then flip the coin many times, collect the data, and use a statistical test to determine whether to accept or reject the null hypothesis.
+A **Type I Error** (or **False Positive**) occurs when we *reject* a null hypothesis that is actually *true*.
 
-* Collect Data and Perform the Test: Use statistical methods to test the null hypothesis.
-* Make a Decision: Based on the statistical analysis, decide whether to accept or reject the null hypothesis.
+- In other words, a Type I error is when we conclude that there is an effect or a difference when, in reality, none exists.
+- For example, if a medical test incorrectly shows that a patient has a disease when they actually don’t, this is a Type I error relative to the (most naturally obvious) null hypothesis that a patient does not have a disease. 
+- The probability of making a Type I error is denoted by "alpha" $\alpha$ corresponding to the $\alpha$-significance level threshold of the hypothesis test.
+    - It is customary to use an $\alpha=0.05$-significance level threshold so that there's only a 5% (1 in 20) chance that we've made a Type I error when we reject a null hypothesis (meaning that we've wrongly rejected a null hypothesis that is in fact true). 
 
-That said, whether there is enough evidence in a sample of data to infer that a certain condition holds true for the entire population. 
+A **Type II Error** (or **False Negative**) occurs when we *fail to reject* a null hypothesis that is actually *false*.
 
-**Steps in Hypothesis Testing**
+- In other words, a Type II error is when we conclude that there is no effect or difference present when there actually is one.
+- For example, if a medical test incorrectly shows that a patient does not have a disease when they actually do, this is a Type II error relative to the (most naturally obvious) null hypothesis that a patient does not have a disease. 
+- The probability of making a Type II error is denoted by "beta" $\beta$ (to associated it with "alpha" $\alpha$) and determining $\beta$  is the objective of so-called "sample size power analyses" (but these themselves are beyond the scope of STA130)
+    - Even if "sample size power analyses" are beyond the scope of STA130, we should still be able to sensibly talk about and understand the notion of a "beta" $\beta$ the probability of making a Type II error 
 
-1. **Formulate the Null Hypothesis (H₀):** This hypothesis states that there is no effect or no difference.
-2. **Formulate the Alternative Hypothesis (H₁):** This hypothesis states that there is an effect or a difference.
-3. **Collect Data and Perform the Test:** Use statistical methods to test the null hypothesis.
-4. **Make a Decision:** Based on the statistical analysis, decide whether to accept or reject the null hypothesis.
+| Decision       | Null Hypothesis is True   | Null Hypothesis is False |
+|----------------|---------------------------|--------------------------|
+| Reject Null    | **Type I Error (with chance α)**       | Correct Decision         |
+| Fail to Reject | Correct Decision           | **Type II Error (with chance β)**     |
+
+With this in mind, and recalling the previous initial conversation regarding [Null and Alternative Hypotheses](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#Null-and-Alternative-Hypotheses), please abide by the following factual realities of the formal hypothesis testing framework based on null hypotheses.
+
+- We only provide some degree of "strength of evidence" against the null hypothesis based on the data at hand. 
+- On the basis of the available "strength of evidence" indicated by the data, we may choose to reject a null hypothesis, and we may do so wrongly if in fact (despite the "strength of evidence" against it) the null hypothesis is in fact true.
+    - When this situation occurs we commit a Type I error by our incorrect choice to reject the null hypothesis.
+- On the basis of a "lack of strength of evidence" against a null indicated by the available data, we may choose to refrain from rejecting a null hypothesis, and we may do so wrongly if in fact (despite the "lack of strength of evidence" against it) the null hypothesis is in fact false.
+    - When this situation occurs we commit a Type II error by our incorrect choice to refrain from rejecting the null hypothesis.
+- We never prove the null hypothesis, and we never prove the alternative hypothesis. We only give evidence or fail to give evidence against the null hypothesis. 
+- We therefore additionally never say that "we accept" a null hypothesis or an alternative hypothesis.  We only may choose to reject a null hypothesis with a certain "strength of evidence" and therefore prefer the alternative hypothesis, or fail to do so on the basis of the evidence of the available data at hand. 
 
 
+So in the context of statistical hypothesis testing, we do not "prove $H_0$ is false"; rather, we instead give evidence against the $H_0$. We can therefore say something like, "We reject the null hypothesis with a p-value of abc, meaning we have xyz evidence against the null hypothesis". And analogously, we do not prove $H_0$ is true, we instead do not have evidence to reject $H_0$; rather, we would instead say something like, "We fail to reject the null hypothesis with a p-value of abc".
 
-- In statistical hypothesis testing, we do not "prove $H_0$ is false"; rather, we instead give evidence against the $H_0$. 
+> Later on in the course, in the aforementioned context of **machine learning** and **classification**-oriented **predicted modelling**, we shall begin to examine the tradeoffs that we can crucial consider to in order to appropriately balance the risk of Type I and Type II errors (which we shall in that context begin calling *false positives* and *false negatives*). Indeed, it is generally the case that reducing the likelihood of one of these mistakes typically increases the likelihood of making the other of these mistakes. So the consequences of each type of mistake needs to be considered carefully to identify an optimal tradeoffs between the two that's appropriate for the context at hand. 
 
-We would say something like, 
-> "We reject the null hypothesis with a p-value of abc, meaning we have xyz evidence against the null hypothesis"
+For now however, then, we would follow the following **Steps in Hypothesis Testing**.
 
-We do not prove $H_0$ is true, we instead do not have evidence to reject $H_0$:
-> "We fail to reject the null hypothesis with a p-value of abc"
+1. **Formulate the Null Hypothesis (H₀):** This hypothesis often simply states that there is no effect or no difference.
+2. **Collect Data and Perform a Test:** Use confidence intervals or p-values to make a decision regarding the null hypothesis.
+3. **Make a Decision:** Communicate the nature of your decision based on a characterization of statistical evidence of your analysis.
+4. **Alternative Hypotheses (H₁) are simple:** They're just "Not H₀" which is pretty boring and why confidence intervals are interesting.
 
 
+### The Reproducibility Crisis 
 
+It turns out using p-values and hypothesis testing appropriately is indeed apparently very challenging as judged by what's going on in scientific research these days. What's happening is many Type I (and Type II) errors seem to be getting made at a shockingly alarming rate in the era of modern research, leading to a lack of reproducibility of scientific "findings". Here's a figure from a 2016 study on this topic from the journal, Nature. And next to that is an image showing how the "strength of evidence" that's being reported looks suspiciously similar to "random noise" from a normal distribution. 
+
+|![](https://bjoern.brembs.net/wp/wp-content/uploads/2017/03/reproducibility-graphic-online11.jpeg)|![](https://github.com/pointOfive/STA130_Week6_Slides/blob/main/images/repro2.png)|
+|-|-|
+| | |
+
+So indeed there is quite the Contra-Versy (or is it Con-TROV-ersy?) around p-values. 
+
+|![](https://505sanchez.com/wp-content/uploads/2018/08/Winning650pw-1.jpg)|![](https://i.imgflip.com/1mt8h2.jpg)|
+|-|-|
+| | |
+
+On a general level it seems quite clear that p-values and hypothesis testing methodologies MUST play some ongoing contributing role in the so-called "replication crisis" rampantly afflicting mordern science; namely, "significant findings" made in scientific studies are not able to be reproduced by future studies at an alarming rate; and, this whole paradigm of "significant findings" is based on p-values and hypothesis testing... so, something's going on with this methodology in some way...
+    
+More specifically however, p-values are themselves quite problematic. To see this, just briefly consider the following article titles...
+
+- [Why are p-values controversial?](https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1277161) 
+- [What a nerdy debate about p-values shows about science and how to fix it](https://www.vox.com/science-and-health/2017/7/31/16021654/p-values-statistical-significance-redefine-0005)
+- [The reign of the p-value is over: what alternative analyses could we employ to fill the power vacuum?](https://royalsocietypublishing.org/doi/10.1098/rsbl.2019.0174)
+- [Scientists rise up against statistical significance](https://www.nature.com/articles/d41586-019-00857-9)
+- [Statistics experts urge scientists to rethink the p-value](https://www.spectrumnews.org/news/statistics-experts-urge-scientists-rethink-p-value)
+
+While the issues here are relatively advanced and subtle (as introduced [here](https://www2.stat.duke.edu/~berger/p-values.html), presented [here](https://www.jarad.me/courses/stat587Eng/slides/Inference/I06-Pvalues/why_pvalues_dont_mean_what_you_think_they_mean.pdf), and demonstrated using simulation [here](https://jaradniemi.shinyapps.io/pvalue/)), the problem essentially comes down to the fact that most scientists (or just people) don't know how to really interpret the numeric value of a p-value. There are therefore two current proposed solutions to address this challenge.
+    
+1\. Just interpret p-values as describe in the previous "[misusing p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#misusing-p-values)" section of this weeks wiki-textbook. Basically, just interpret p-values using the following table (which really isn't that hard, so it's surprising that this solution isn't more broadly adopted).
+    
+|p-value|Evidence|
+|-|-|
+|$$p > 0.1$$|No evidence against the null hypothesis|
+|$$0.1 \ge p > 0.05$$|Weak evidence against the null hypothesis|
+|$$0.05 \ge p > 0.01$$|Moderate evidence against the null hypothesis|
+|$$0.01 \ge p > 0.001$$|Strong evidence against the null hypothesis|
+|$$0.001 \ge p$$|Very strong evidence against the null hypothesis|
+    
+2\. Only do **hypothesis testing** on the basis of confidence intervals, not **p-values** (which might be the best solution wherever doing so is a realistic, convenient possibility).
