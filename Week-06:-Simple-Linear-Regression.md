@@ -7,15 +7,15 @@
 
 **TUT/HW Topics**
 
-1. [`import statsmodels.formula.api as smf`](week-06-Simple-Linear-Regression#statsmodel`)
-2. [`smf.ols`](week-06-Simple-Linear-Regression#smf-ols])
+1. [_import statsmodels.formula.api as smf_](week-06-Simple-Linear-Regression#statsmodel`)
+2. [_smf.ols_](week-06-Simple-Linear-Regression#smf-ols])
     1. ["R-style" formulas I](week-06-Simple-Linear-Regression#r-style-formulas-i])
     2. ["quoting" non-standard columns](week-06-Simple-Linear-Regression#quoting])
-3. [`smf.ols("y~x", data=df).fit()` and `.params` $\hat \beta_k$ versus $\beta_k$](week-06-Simple-Linear-Regression#fitting-models)
-    1. [`.fittedvalues`](week-06-Simple-Linear-Regression#fittedvalues)
-    2. [`.rsquared` "variation proportion explained"](week-06-Simple-Linear-Regression#rsquared-variation-proportion-explained)
-    3. [`.resid` residuals and assumption diagnostics](week-06-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
-4. [smf.ols("y~x", data=df).fit().summary()` and `.tables[1]`](week-06-Simple-Linear-Regression#testing-on-average-linear-association)
+3. [_smf.ols("y~x", data=df).fit()_ and _.params_ $\hat \beta_k$ versus $\beta_k$](week-06-Simple-Linear-Regression#fitting-models)
+    1. [_.fittedvalues_](week-06-Simple-Linear-Regression#fittedvalues)
+    2. [_.rsquared_ "variation proportion explained"](week-06-Simple-Linear-Regression#rsquared-variation-proportion-explained)
+    3. [_.resid_ residuals and assumption diagnostics](week-06-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
+4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_](week-06-Simple-Linear-Regression#testing-on-average-linear-association)
     3. hypothesis testing no linear association "on average"
 
 **LEC 2 New Topics / Extensions**
@@ -31,7 +31,7 @@
 # TUT/HW Topics
 
 
-## `statsmodels`
+## _statsmodels_
 
 The `Python` modules providing analogous functionality to "base" `R` statistical programming language are the `scipy.stats` and `statsmodels` modules. The `scipy.stats` module provides functionality related to statistical **distributions** (which we've previously started exploring), but it also provides some **hypothesis testing** capabilities (which we've not examined since we've instead been exploring this topic through **simulation**). The `statsmodels` module, on the other hand, combines the **distributional** and **hypothesis testing** concepts of the `scipy.stats` module to allow us to "fit" **linear regression** models and examine various aspects of the **fitted models**, including analyzing them using **hypothesis testing**.  
 
@@ -42,7 +42,7 @@ import statsmodels.formula.api as smf
 ```
 
 
-## `smf.ols` 
+## _smf.ols_ 
 
 The "ols" in `smf.ols()` stands for "ordinary least squares". The **ordinary least squares** methodology will be explored further in HW06, but suffice it to say for now that it is "how linear regression models are fit to data" in STA130. To specify a **simple linear regression** model in the context of a `pandas DataFrame object` dataset `df` where the ("**independent**" **predictor**) column `x` variable is used to predict the ("**dependent**" **outcome**) column `y` variable, use the "formula" `"y ~ x"` which corresponds to 
 
@@ -125,7 +125,7 @@ px.scatter(francis_galton_df, x='parent_height', y='child_height',
 ```
 
 
-### `.fittedvalues` 
+### _.fittedvalues_ 
 
 The **fitted model coefficients** from the `.params` **attribute** specifying the $\hat y_i = \hat \beta_0 + \hat \beta_1 x_i$ formula define the **fitted values** (and other **predictions**) of the **fitted model**, but the **fitted values** are also immediately available from the `.fittedvalues` **attribute**.  
 
@@ -139,7 +139,7 @@ The $\hat y_i$ are the **fitted model predictions** of the "expected average val
 > The notion that **fitted values** uses $(y_i, x_i)$ to make their own "predictions" $(\hat y_i, x_i)$ raises the topic of **in sample** versus **out of sample prediction**.  We will return to this topic and the use of the `.predict()` **method** (as opposed to the `.fittedvalues` **attribute** in the context of **multiple linear regression** in Week 07.
 
 
-### `.rsquared` "variation proportion explained"
+### _.rsquared_ "variation proportion explained"
 
 The **squared correlation** between the "predicted" **fitted values** $\hat y_i$ and observed "**dependent**" **outcomes** $y_i$ is referred to as **R-squared**, and can be accessed through the `.rsquared` **attribute** of a **fitted model**. While the mathematical details are beyond the scope of STA130, the **R-squared** measures "the proportion of variation explained by the model". So, e.g., an R-squared value of 0.7 means that 70% of the "variation" in the "**dependent**" **outcome**  variables $y_i$ is "explained" by the model. 
 
@@ -152,7 +152,7 @@ data_fitted_model.rsquared  # model **R-squared**, which for the current example
 ```
 
 
-### `.resid` residuals and assumption diagnostics
+### _.resid_ residuals and assumption diagnostics
 
 Analogously to **fitted values**, the **residuals** of the **fitted model** $\textrm{e}_i = \hat \epsilon_i = y_i - \hat y_i$ can be accessed through the `.resid` **attribute**.
 
