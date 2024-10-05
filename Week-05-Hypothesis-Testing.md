@@ -122,7 +122,7 @@ In contexts with two samples where the observations of interest are "paired diff
 
 The former null hypothesis results in what's known as a "paired t-test" but this hypothesis test is beyond the scope of STA130 so we will not consider this null hypothesis further. The latter null hypothesis can be seen to have the same template format as the "coin flipping" hypothesis testing discussed above.
 
-- The sample pairs are compared and the proportion "greater than" is the observed test statistic
+- The sample pairs are compared and the proportion "greater than" is the observed statistic
 - The sampling distribution under the null is then simulated with a "fair" coin flipping exercise
 
 > If you cannot complete the exercise of leveraging the "coin flipping code" to do a "paired difference" hypothesis test, you should immediately seek help from a ChatBot, office hours, or study buddies to understand why "coin flipping" and "paired difference" hypothesis test are "equivalent"
@@ -130,7 +130,7 @@ The former null hypothesis results in what's known as a "paired t-test" but this
 
 ### p-values
 
-A **p-value** is **the probability that a test statistic is as or more extreme than the observed test statistic if the null hypothesis is true**.
+A **p-value** is **the probability that a statistic is as or more extreme than the observed statistic if the null hypothesis is true**.
 
 A p-value is a measure of the strength of the evidence against $H_0$. The smaller the p-value the stronger the evidence is against the null hypothesis. But why is this so? A p-value is created by comparing the observed sample statistic against the sampling distribution of the statistic under the assumption that the null hypothesis is true.  If the observed statistic does not seem plausible relative to the sampling distribution of the statistic under the assumption that the null hypothesis is true, then the evidence in the sample data does not agree with the sampling distribution of the statistic under the assumption that the null hypothesis is true. Therefore, the sample data provides evidence against the sampling distribution of the statistic under the assumption that the null hypothesis is true. Therefore, the sample data provides evidence against the assumption that the null hypothesis is true.
 
@@ -230,7 +230,7 @@ Sorry to be full grammar nazi on this point. But we've gotta. Otherwise other st
 
 But what does this have to do with misusing p-values? This is just about confidence interval terminology and meaning, isn't it? Well, sure, but we've already seen the direct connection between hypothesis testing using $\alpha$-significance level thresholds, so it should not come as a surprise to you that, just as with confidence intervals, p-values can be misinterpreted. Now, the way to avoid misusing and incorrectly misinterpreting p-values is to simply use p-values in one of the three appropriate manners.
 
-1. Remember that **a p-value** is the probability that a test statistic is as or more extreme than the observed test statistic if the null hypothesis is true**, and that's it. A p-value can NEVER EVER mean anything other than this. 
+1. Remember that **a p-value** is the probability that a statistic is as or more extreme than the observed statistic if the null hypothesis is true**, and that's it. A p-value can NEVER EVER mean anything other than this. 
 2. Forget the definition of p-values and just interpret them in terms of the "strength of evidence" they provide against the null hypothesis based on the ranges given by the table above in the section about [using p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-p-values). This interpretation does not contradict the definition of a p-value given above; rather, it correctly interprets the meaning of the definition of a p-value in terms of the "strength of evidence" it indicates the data provides against the null hypothesis.
 3. Simply compare the p-value to the pre-determined $\alpha$-significance level threshold and either fail to reject the null hypothesis at this pre-determined $\alpha$-significance level if the p-value is larger than this threshold, or indeed, if the p-value is smaller than this threshold, reject the null hypothesis at the $\alpha$-significance level. Remember to NEVER EVER change the $\alpha$-significance level threshold under consideration. This must be pre-determined and chosen before the sample is observed and the p-value is computed.  Otherwise you're engaging in "funny business" which will lead to an incorrect assessment of the actual information contained in the numeric p-value with respect to the null hypothesis. That's why the "strength of evidence" table provided in the [using p-values](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#using-p-values) section above is so useful. It's always pre-defined and you can always just refer to it and use it once the sample has been observed and a p-value calculated.
 
