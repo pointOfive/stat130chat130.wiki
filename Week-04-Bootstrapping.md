@@ -128,7 +128,7 @@ As this current simulation example shows, simulation can explore much more inter
 
 The previously code simulated the so-called **sampling distribution of the mean**, which captures the **variability/uncertainty** of the sample mean. So, just as data points are sampled from some **distribution**, a **statistic** (which is just some mathematical function) of samples can as well be viewed on a higher level as themselves (that is, the **statistic** itself) as being "a sample" from the "distribution of the statistic". 
 
-The concept that a **statistic** (such as the sample mean $\bar x$) would itself be drawn from its own distribution is very intuitive when viewed from the perspective of **simulation** (as demonstrated in the final example given in the previous section). 
+The concept that a **statistic** (such as the sample mean $\bar{x}$) would itself be drawn from its own distribution is very intuitive when viewed from the perspective of **simulation** (as demonstrated in the final example given in the previous section). 
 
 > The theory related to the **sampling distribution of the mean** is known as **the Central Limit Theory (CLT)** and relates as well to the so called **Law of Large Numbers (LLN)**; but, these topics are beyond the scope of STA130 -- and not the focus of STA130 -- *so for STA130 it's very important that you* _**approach understanding sampling distributions through a simulation-based perspective**_.
 >
