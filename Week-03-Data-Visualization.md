@@ -1,4 +1,4 @@
-# Data Visualization and Populations and Sampling
+# Populations and Sampling and making figures with chat
 
 **Tutorial/Homework: Topics**
 
