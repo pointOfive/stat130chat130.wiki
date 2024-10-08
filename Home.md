@@ -7,6 +7,8 @@ To get an **STA130 Custom NBLM ChatBot** (which allows you to interact to intera
     - But now you can ALSO make a custom bots out of any combination of course materials that you wish
     - **and NotebookLM** [**will make it into a podcast for you** that you can listen to](https://notebooklm.google.com/notebook/0eef32df-912d-45b1-a710-3f493df33fbf/audio)
 
+![](https://github.com/pointOfive/chat130/blob/0e9b7433a84303aa4428b41e58fd1b462922ef45/make_pod.png)
+
 > Because NotebookLM is an *experimental* google project there's unfortunately not currently an immediately obvious way for us to automate directly sharing a link to the **STA130 Custom NBLM ChatBot** this at the scale of the STA130 course size.
 >
 > *Given this state of affairs, we encourage you to make arrangements to create and share custom notebooks with your fiends and classmates to kindly help us lower the barrier of entry to this potential STA130 resource.*
