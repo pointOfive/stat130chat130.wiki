@@ -5,7 +5,7 @@ To get an **STA130 Custom NBLM ChatBot** (which allows you to interact to intera
 - The most recent update of the files  https://github.com/pointOfive/chat130 occurred on 6:30 AM ET on Tuesday, October 8th 2024.
     - You can make the "full version" **STA130 Custom NBLM ChatBot** in **ONE MINUTE** [like this](https://www.youtube.com/watch?v=P8OgTEmJTeU)
     - But now you can ALSO make a custom bots out of any combination of course materials that you wish
-    - **and NotebookLM** [**will make it into a podcast for you** that you can listen to](https://notebooklm.google.com/notebook/0eef32df-912d-45b1-a710-3f493df33fbf/audio)
+    - **and NBLM** [**will make it into a podcast for you** that you can listen to](https://notebooklm.google.com/notebook/0eef32df-912d-45b1-a710-3f493df33fbf/audio)
 
 ![](https://github.com/pointOfive/chat130/blob/0e9b7433a84303aa4428b41e58fd1b462922ef45/make_pod.png)
 
