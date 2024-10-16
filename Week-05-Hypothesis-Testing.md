@@ -1,4 +1,4 @@
-# p-values and how to use AND NOT USE them
+# P-values And How To Use And Not Use Them
 
 **Tutorial/Homework: Topics**
 
