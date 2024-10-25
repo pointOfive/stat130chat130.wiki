@@ -74,7 +74,7 @@ ___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statis
 1. [_from scipy import stats_, _stats.multinomial_, and probability](week-02-Coding#scipystats) (and `np.random.choice`)
     1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](week-02-Coding#conditional-probability-and-independence)
 
-**Out of scope**
+**Out of Scope**
 
 1. Material covered in future weeks
 2. Anything not substantively addressed above...
