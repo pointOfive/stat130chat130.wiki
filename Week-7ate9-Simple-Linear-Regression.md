@@ -14,11 +14,11 @@
 2. [_smf.ols_](week-7ate9-Simple-Linear-Regression#smf-ols])
     1. ["R-style" formulas I](week-7ate9-Simple-Linear-Regression#r-style-formulas-i])
     2. ["quoting" non-standard columns](week-7ate9-Simple-Linear-Regression#quoting])
-3. [_smf.ols("y~x", data=df).fit()_ and _.params_ $\hat \beta_k$ versus $\beta_k$](week-7ate9-Simple-Linear-Regression#fitting-models)
+3. [_smf.ols("y~x", data=df).fit()_ and _.params_](week-7ate9-Simple-Linear-Regression#fitting-models) $\hat \beta_k$ versus $\beta_k$
     1. [_.fittedvalues_](week-7ate9-Simple-Linear-Regression#fittedvalues)
     2. [_.rsquared_ "variation proportion explained"](week-7ate9-Simple-Linear-Regression#rsquared-variation-proportion-explained)
     3. [_.resid_ residuals and assumption diagnostics](week-7ate9-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
-4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_](week-7ate9-Simple-Linear-Regression#testing-on-average-linear-association)
+4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_ for Testing "On Average" Linear Association](week-7ate9-Simple-Linear-Regression#testing-on-average-linear-association)
 
 **LEC 2 New Topics / Extensions**
 
