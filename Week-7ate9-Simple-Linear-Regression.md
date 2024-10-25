@@ -19,7 +19,6 @@
     2. [_.rsquared_ "variation proportion explained"](week-7ate9-Simple-Linear-Regression#rsquared-variation-proportion-explained)
     3. [_.resid_ residuals and assumption diagnostics](week-7ate9-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
 4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_](week-7ate9-Simple-Linear-Regression#testing-on-average-linear-association)
-    3. hypothesis testing no linear association "on average"
 
 **LEC 2 New Topics / Extensions**
 
