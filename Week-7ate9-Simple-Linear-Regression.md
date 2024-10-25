@@ -3,9 +3,9 @@
 **LEC 1 New Topics**
 
 1. [Correlation Association (IS NOT Causation)](week-7ate9-Simple-Linear-Regression#Correlation-Association-IS-NOT-Causation)
-   1. [DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association](week-7ate9-Simple-Linear-Regression#DO-NOT-USE-Correlation-to-Measure-ANYTHING-EXCEPT-Straight-Line-Linear-Association)
-2. [The connection between Y = mx + b and correlation](week-7ate9-Simple-Linear-Regression#The-connection-between-y--mx--b-and-correlation)
-3. [Simple Linear Regression is Just a Normal Distribution](week-7ate9-Simple-Linear-Regression#Simple-Linear-Regression-is-Just-a-Normal-Distribution)
+    1. [DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association](week-7ate9-Simple-Linear-Regression#DO-NOT-USE-Correlation-to-Measure-ANYTHING-EXCEPT-Straight-Line-Linear-Association)
+    2. [Correlation is just for Y = mx + b](week-7ate9-Simple-Linear-Regression#Correlation-is-just-for-y--mx--b)
+2. [Simple Linear Regression is Just a Normal Distribution](week-7ate9-Simple-Linear-Regression#Simple-Linear-Regression-is-Just-a-Normal-Distribution)
     1. [Terminology: predictor, outcome, intercept and slope coefficients, and error terms](week-7ate9-Simple-Linear-Regression#Terminology-predictor-outcome-intercept-and-slope-coefficients-and-error-terms)
 
 **TUT/HW Topics**
@@ -201,7 +201,7 @@ fig.update_layout(height=400, width=800)
 fig.show()
 ```
 
-### The connection between Y = mx + b and correlation
+### Correlation is just for Y = mx + b
 
 Hopefully the equation of a line $Y = mx + b$ doesn't cause too much discomfort for anyone here. Students should know $m$ in the classic "rise over run" manner, whereby the "run" change in $x$ results in a "rise" in $Y$ of $mx$  $(m \times x)$. And the offset $b$ just controls the global shift of the line. There's really just not too much to say here. This is about as easy as it gets.
 
@@ -276,6 +276,8 @@ beta1 = 2
 Y = beta0 + beta1*x + stats.norm(loc=0, scale=3).rvs(size=n)
 ```
 
+Did you figure out how you can control **correlation** with the **simple linear model**? Does it depend on the line $Y=mx+b$? Or what about $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$ and $\sigma$ is that matters for **correlation**? 
+
 #### Terminology: predictor, outcome, intercept and slope coefficients, and error terms
 
 Here's some terminology that you need to know to talk about **Simple Linear Regression**.
@@ -286,42 +288,45 @@ Here's some terminology that you need to know to talk about **Simple Linear Regr
 - $\beta_1$ is the **slope coefficient**
 - $\epsilon_i$ is called the **error term**
 
-That's it. But here's a little more commentary on these. 
+That's it. 
 
-- **Outcome** $Y_i$ is a **continuous numeric variable**
-
-  **Outcome** $Y_i$ can also be called a **response**, **dependent**, or **endogenous variable** in some domains and contexts
-
-- **Predictor variable** $x_i$ is a **numeric variable**
-
-  Fow now we'll consider $x_i$ to be a **continuous** numeric variable, but this is not necessary, and we will consider versions of $x_i$ later
-
-- **Predictor variable** $x_i$ can also be called an **explanatory**, **independent**, or **exogenous variable**, or a **covariate** or **feature** (which are the preferred terms in the statistics and machine learning domains, respectively)
-
-- **Intercept** $\beta_0$ and **slope** $\beta_1$ **coefficients** are the two primary **parameters** of a **Simple Linear Regression** model
-
-  **Intercept** and **slope** describe a **linear** ("straigh line") relationship between **outcome** $Y_i$ and **predictor variable** $x_i$
-
-- **Error** $\epsilon_i$ (also sometimes called the **noise**) makes **Simple Linear Regression** a **statistical model** by introducing a **random variable** with a **distribution**
-
-- The $\sigma$ **parameter** is a part of the **noise distribution** and controls how much vertical variability/spread there is in the $Y_i$ data off of the line: $\sigma$ is an "auxiliary" **parameter** in the sense that there is usually more interest in $\beta_0$ and $\beta_1$ than $\sigma$
-
-- **Errors** $\epsilon_i$ (in conjuction with the **linear form**) define the **assumptions** of the **Simple Linear regression** Model specification
-- <u>but these **assumptions** are not the focus of further detailed reviewed here</u>
-
-> Further details regarding the assumptions are as follows, but they are not the focus are not the focus of further detailed reviewed now.
+> But here's a little more commentary on these. 
 >
-> The first four assumptions associated with the **Simple Linear regression** model are that
+> - **Outcome** $Y_i$ is a **continuous numeric variable**
 > 
-> 1. the $\epsilon_i$ **errors** (sometimes referred to as the **noise**) are **normally distributed**
-> 2. the $\epsilon_i$ **errors** are **homoscedastic** (so their distributional variance $\sigma$ does not change as a function of $x_i$)
-> 3. the linear form is [at least reasonably approximately] "true" (in the sense that the above two remain [at least reasonably approximately] "true") so that then behavior of the $Y_i$ **outcomes** are represented/determined on average by the **linear equation**)
-> 4. and the $\epsilon_i$ **errors** are **statistically independent** (so their values do not depend on each other)
+>   **Outcome** $Y_i$ can also be called a **response**, **dependent**, or **endogenous variable** in some domains and contexts
+> 
+> - **Predictor variable** $x_i$ is a **numeric variable**
+> 
+>   Fow now we'll consider $x_i$ to be a **continuous** numeric variable, but this is not necessary, and we will consider versions of $x_i$ later
+> 
+> - **Predictor variable** $x_i$ can also be called an **explanatory**, **independent**, or **exogenous variable**, or a **covariate** or **feature** (which are the preferred terms in the statistics and machine learning domains, respectively)
+> 
+> - **Intercept** $\beta_0$ and **slope** $\beta_1$ **coefficients** are the two primary **parameters** of a **Simple Linear Regression** model
+> 
+>   **Intercept** and **slope** describe a **linear** ("straigh line") relationship between **outcome** $Y_i$ and **predictor variable** $x_i$
+> 
+> - **Error** $\epsilon_i$ (also sometimes called the **noise**) makes **Simple Linear Regression** a **statistical model** by introducing a **random variable** with a **distribution**
+> 
+> - The $\sigma$ **parameter** is a part of the **noise distribution** and controls how much vertical variability/spread there is in the $Y_i$ data off of the line: $\sigma$ is an "auxiliary" **parameter** in the sense that there is usually more interest in $\beta_0$ and $\beta_1$ than $\sigma$
+> 
+> - **Errors** $\epsilon_i$ (in conjuction with the **linear form**) define the **assumptions** of the **Simple Linear regression** Model specification
 >
-> and there are additional assumptions; but, a deeper reflection on these is "beyond the scope" of STA130; nonetheless, they are that
->
-> 5. the $x_i$ **predictor variable** is **measured without error**
-> 6. and the $\epsilon_i$ **errors** are **unbiased** relative to the **expected value** of **outcome** $E[Y_i|x_i]=\beta_0 + \beta_1x_i$ (which is equivalently stated by saying that the mean of the **error distribution** is $0$, or again equivalently, that the **expected value** of the **errors** $E[\epsilon_i] = 0$)
+>   <u>but these **assumptions** are not the focus of further detailed reviewed here</u>
+> 
+> > Further details regarding the assumptions are as follows, but they are not the focus are not the focus of further detailed reviewed now.
+> >
+> > The first four assumptions associated with the **Simple Linear regression** model are that
+> > 
+> > 1. the $\epsilon_i$ **errors** (sometimes referred to as the **noise**) are **normally distributed**
+> > 2. the $\epsilon_i$ **errors** are **homoscedastic** (so their distributional variance $\sigma$ does not change as a function of $x_i$)
+> > 3. the linear form is [at least reasonably approximately] "true" (in the sense that the above two remain [at least reasonably approximately] "true") so that then behavior of the $Y_i$ **outcomes** are represented/determined on average by the **linear equation**)
+> > 4. and the $\epsilon_i$ **errors** are **statistically independent** (so their values do not depend on each other)
+> >
+> > and there are additional assumptions; but, a deeper reflection on these is "beyond the scope" of STA130; nonetheless, they are that
+> >
+> > 5. the $x_i$ **predictor variable** is **measured without error**
+> > 6. and the $\epsilon_i$ **errors** are **unbiased** relative to the **expected value** of **outcome** $E[Y_i|x_i]=\beta_0 + \beta_1x_i$ (which is equivalently stated by saying that the mean of the **error distribution** is $0$, or again equivalently, that the **expected value** of the **errors** $E[\epsilon_i] = 0$)
 
 
 ## TUT/HW Topics
