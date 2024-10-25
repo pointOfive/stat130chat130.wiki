@@ -222,6 +222,23 @@ fig.add_trace(go.Scatter(x=trendline_x, y=trendline_Y, mode='lines',
 
 ### Simple Linear Regression is Just a Normal Distribution
 
+This is just a normal distribution. It so happens to have it's mean location parameter controlled by a $Y = mx + b$ "straight line" **linear equation** which we'll now pretentiously write as $\beta_0 + \beta_1 x_i$. But we can th
+
+$$ 
+\Large
+\begin{align}
+Y_i \sim {}& \mathcal N\left( \beta_0 + \beta_1 x_i, \sigma^2\right)\\
+Y_i = {}& \beta_0 + \beta_1 x_i + \epsilon_i \quad \text{ where } \quad \epsilon_i \sim \mathcal N\left(0, \sigma^2\right)
+\end{align}
+$$
+
+
+- Outcome $Y_i$
+- Predictor $x_i$
+- Intercept $\beta_0$ coefficient
+- Slope $\beta_1$ coefficient
+- Error term $\epsilon_i$
+
 #### Terminology: predictor, outcome, intercept and slope coefficients, and error terms
 
 
