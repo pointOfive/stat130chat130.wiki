@@ -1,24 +1,24 @@
-# Normal Distributions Gettin' Jiggy Wit It
+# Normal Distributions gettin' jiggy wit it
 
 **LEC 1 New Topics**
 
-1. Correlation Association (IS NOT Causation)
-   1. DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association
-2. The connection between Y = mx + b and correlation
-3. Simple Linear Regression is Just a Normal Distribution
-    1. Terminology: predictor, outcome, intercept and slope coefficients, and error terms
+1. [Correlation Association (IS NOT Causation)](week-7ate9-Simple-Linear-Regression#Correlation-Association-IS-NOT-Causation)
+   1. [DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association](week-7ate9-Simple-Linear-Regression#DO-NOT-USE-Correlation-to-Measure-ANYTHING-EXCEPT-Straight-Line-Linear-Association)
+2. [The connection between Y = mx + b and correlation](week-7ate9-Simple-Linear-Regression#The-connection-between-Y-mx-b-and-correlation)
+3. [Simple Linear Regression is Just a Normal Distribution](week-7ate9-Simple-Linear-Regression#Simple-Linear-Regression-is-Just-a-Normal-Distribution)
+    1. [Terminology: predictor, outcome, intercept and slope coefficients, and error terms](week-7ate9-Simple-Linear-Regression#Terminology-predictor-outcome-intercept-and-slope-coefficients-and-error-terms)
 
 **TUT/HW Topics**
 
-1. [_import statsmodels.formula.api as smf_](week-06-Simple-Linear-Regression#statsmodel`)
-2. [_smf.ols_](week-06-Simple-Linear-Regression#smf-ols])
-    1. ["R-style" formulas I](week-06-Simple-Linear-Regression#r-style-formulas-i])
-    2. ["quoting" non-standard columns](week-06-Simple-Linear-Regression#quoting])
-3. [_smf.ols("y~x", data=df).fit()_ and _.params_ $\hat \beta_k$ versus $\beta_k$](week-06-Simple-Linear-Regression#fitting-models)
-    1. [_.fittedvalues_](week-06-Simple-Linear-Regression#fittedvalues)
-    2. [_.rsquared_ "variation proportion explained"](week-06-Simple-Linear-Regression#rsquared-variation-proportion-explained)
-    3. [_.resid_ residuals and assumption diagnostics](week-06-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
-4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_](week-06-Simple-Linear-Regression#testing-on-average-linear-association)
+1. [_import statsmodels.formula.api as smf_](week-7ate9-Simple-Linear-Regression#statsmodel)
+2. [_smf.ols_](week-7ate9-Simple-Linear-Regression#smf-ols])
+    1. ["R-style" formulas I](week-7ate9-Simple-Linear-Regression#r-style-formulas-i])
+    2. ["quoting" non-standard columns](week-7ate9-Simple-Linear-Regression#quoting])
+3. [_smf.ols("y~x", data=df).fit()_ and _.params_ $\hat \beta_k$ versus $\beta_k$](week-7ate9-Simple-Linear-Regression#fitting-models)
+    1. [_.fittedvalues_](week-7ate9-Simple-Linear-Regression#fittedvalues)
+    2. [_.rsquared_ "variation proportion explained"](week-7ate9-Simple-Linear-Regression#rsquared-variation-proportion-explained)
+    3. [_.resid_ residuals and assumption diagnostics](week-7ate9-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
+4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_](week-7ate9-Simple-Linear-Regression#testing-on-average-linear-association)
     3. hypothesis testing no linear association "on average"
 
 **LEC 2 New Topics / Extensions**
@@ -37,7 +37,7 @@
 2. Anything not substantively addressed above...
 3. ...such as all the stuff around multi/bivariate normal distribution and their covariance matrices, ellipses and their math and visual weirdness outside of a 1:1 aspect ratio, and eigenvectors and eigenvalues and major axis lines, etc...
 4. ...such as the mathematical formulas correlation, but just noting that they sort of just look like formulas for variance...
-5. ...and while the assumptions of simple linear regression should for the most part be comprehendible, they're sort of not the main focus right now so they're kinda "out of scope" at least for the time being
+5. ...and while the assumptions of simple linear regression should for the most part be comprehendible, they're sort of not the main focus right now so they're kinda "out of scope" at least for the time being...
 
 ## LEC 1 New Topics
 
@@ -340,7 +340,7 @@ import statsmodels.formula.api as smf
 
 ### _smf.ols_ 
 
-The "ols" in `smf.ols()` stands for "ordinary least squares". The **ordinary least squares** methodology will be explored further in HW06, but suffice it to say for now that it is "how linear regression models are fit to data" in STA130. To specify a **simple linear regression** model in the context of a `pandas DataFrame object` dataset `df` where the ("**independent**" **predictor**) column `x` variable is used to predict the ("**dependent**" **outcome**) column `y` variable, use the "formula" `"y ~ x"` which corresponds to 
+The "ols" in `smf.ols()` stands for "ordinary least squares". The **ordinary least squares** methodology will be explored further in HW7ate9, but suffice it to say for now that it is "how linear regression models are fit to data" in STA130. To specify a **simple linear regression** model in the context of a `pandas DataFrame object` dataset `df` where the ("**independent**" **predictor**) column `x` variable is used to predict the ("**dependent**" **outcome**) column `y` variable, use the "formula" `"y ~ x"` which corresponds to 
 
 $$Y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i , \sigma) \quad \text{ or } \quad  Y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \quad \text{ where } \quad \epsilon_i \sim \mathcal{N}(0, \sigma)$$
 
