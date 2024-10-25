@@ -1,9 +1,12 @@
+# Normal Distributions Gettin' Jiggy Wit It
+
 **LEC 1 New Topics**
 
-1. correlation association (is not causation)
-2. y = ax + b
-3. predictor, outcome, intercept and slope coefficients, and error terms
-4. simple linear regression is a normal distribution
+1. Correlation Association (IS NOT Causation)
+   1. DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association
+2. The connection between Y = mx + b and correlation
+3. Simple Linear Regression is Just a Normal Distribution
+    1. Terminology: predictor, outcome, intercept and slope coefficients, and error terms
 
 **TUT/HW Topics**
 
@@ -28,10 +31,204 @@
 5. two sample bootstrapping
 
 
-# TUT/HW Topics
+**Out of scope:**
+
+1. Material covered in future weeks
+2. Anything not substantively addressed above...
+3. ...such as all the stuff around multi/bivariate normal distribution and their covariance matrices, ellipses and their math and visual weirdness outside of a 1:1 aspect ratio, and eigenvectors and eigenvalues and major axis lines, etc...
+4. ...such as the mathematical formulas correlation, but just noting that they sort of just look like formulas for variance...
+
+## LEC 1 New Topics
+
+### Correlation Association (is Not Causation)
+
+Two random variables, like $X$ ice cream sales in a month and $Y$ shark attacks in a month, may "correlate".  But this does not mean there is a "causation" relationship between them. Or what about pirates versus climate change? There's a lot less pirates and now and at the same time there's also observable changes in the climate. So has the loss of pirating on the high seas has caused climate change? No. 
+
+A better explanation for these are that "summer" is the reason for increased ice cream sales $X$ and shark attacks $Y$, and "modernization" which has reduced pirate activity while increasing human pollution. 
+
+There are two other considerations to keep in mind as well regarding the "causation is not correlation" adage.
+
+1. Are the variables being measured the *real causes*? Or are they *just proxies* for what's really happening? For example, do parents heights *cause* their children's heights? Well, no, it's actually their *genes* and those subsequent effects that are what actually contribute to a child's height. Parent heights is just a proxy for their genes. 
+2. Real causation is *complicated* so there are *ALWAYS* MANY COMPLEX THIGNS contributing to causal pathways. If we say $X$ causes $Y$ we have already started to lose the more holistic perspective of the situation which is actually the more correct view. We should avoid oversimplifications that lead us towards an incomplete view of what's actually happening. Just say $X$ and $Y$ correlate. 
+
+#### DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association
+
+**Correlation** measures the strength of "straight line" **linear association** between two **random variables** $X$ and $Y$ in a **scatter plot** of **observational pairs** of data points $(x_i, y_i)$. When there is a lot of data relative to the spread of the data, the scatter plot actually tends to have an ellipse "American football shape". And the numeric correlation value can tell you exactly the "wideness" that the "football shape" takes on. You would be able to easily find examples of how to interpret the numeric correlation value online. In class I thought a fun way to familiarize yourself with this was to [play a game](https://www.guessthecorrelation.com/).
+
+The following is **Anscombe's Quartet** which is the classic demonstration showing that correlation as a measure the strength of "straight line" **linear association** only "works" if there is *indeed* **linear association** in the data. Below this figure the "American football shape" that can be seen in Galton's famous "regression to the mean" data. 
+
+```python
+import seaborn as sns
+import plotly.graph_objects as go
+import numpy as np
+from plotly.subplots import make_subplots
+
+# Load Anscombe's quartet from Seaborn
+df = sns.load_dataset("anscombe")
+
+# Function to calculate stats (correlation, mean, and std)
+def calculate_stats(subset):
+    correlation = np.corrcoef(subset['x'], subset['y'])[0, 1]
+    mean_x = subset['x'].mean()
+    mean_y = subset['y'].mean()
+    std_x = subset['x'].std()
+    std_y = subset['y'].std()
+    return correlation, mean_x, mean_y, std_x, std_y
+
+# Create a 2x2 subplot layout with Plotly
+fig = make_subplots(rows=2, cols=2, vertical_spacing=0.1, 
+                    subplot_titles=[f"Dataset {d}" for d in df['dataset'].unique()])
+
+# Plot scatter and regression line for each dataset
+for i, dataset in enumerate(df['dataset'].unique()):
+    subset = df[df['dataset'] == dataset]
+    correlation, mean_x, mean_y, std_x, std_y = calculate_stats(subset)
+    row,col = (i // 2) + 1, (i % 2) + 1
+    
+    # Add scatter plot
+    fig.add_trace(go.Scatter(x=subset['x'], y=subset['y'],
+                  mode='markers', marker=dict(size=10), 
+                  name=f"Dataset {dataset}"), row=row, col=col)
+    
+    # Add regression line
+    slope, intercept = np.polyfit(subset['x'], subset['y'], 1)
+    fig.add_trace(go.Scatter(x=subset['x'], y=slope * subset['x'] + intercept,
+                  mode='lines', name=f"Fit {dataset}",
+                  line=dict(color='red')), row=row, col=col)
+
+    # Add a separate trace for the annotation in the bottom right corner
+    stats_annotation = (f"Corr: {correlation:.2f}<br>"f"Mean(x): {mean_x:.2f}<br>"
+                        f"Mean(y): {mean_y:.2f}<br>"f"Std(x): {std_x:.2f}<br>"f"Std(y): {std_y:.2f}")
+    
+    fig.add_trace(go.Scatter(x=[max(subset['x']) - 1.2],  
+                             y=[min(subset['y']) + 1],  
+                             mode='text', text=[stats_annotation],
+                             showlegend=False), row=row, col=col)
+
+fig.update_layout(height=600, width=800, title_text="Anscombe's Quartet with Correlation, Mean, and Std Dev", 
+                  margin=dict(l=50, r=50, t=50, b=50))
+fig.show()
+```
+
+```python
+import statsmodels.api as sm
+import plotly.express as px
+import plotly.graph_objects as go
+import numpy as np
+
+# Load Galton's parent-child height dataset
+galton_data = sm.datasets.get_rdataset("GaltonFamilies", "HistData").data
+
+# Select midparentHeight and childHeight for classic Galton analysis
+Y = galton_data['midparentHeight']
+x = galton_data['childHeight']
+# Usually x "predicts" Y but it's here backwards for aspect ratio purposes:
+# an ellipse shape is actually way more fkn weird to look at (for a human) than you would first think
+#x = galton_data['midparentHeight']
+#Y = galton_data['childHeight']
+
+# Create a scatter plot with alpha transparency
+fig = px.scatter(galton_data, x='childHeight', y='midparentHeight', 
+                 title='Midparent vs Child Height')
+fig.update_traces(marker=dict(size=8, opacity=0.5))
+
+# THE DETAILS OF THE FOLLOWING ARE OUT OF SCOPE
+# - multi/bivariate normal distribution and their covariance matrices
+# - ellipses and their math and visual weirdness outside of a 1:1 aspect ratio
+# - eigenvectors and eigenvalues and major axis lines, etc. etc.
+# ALL OF THESE ARE way BEYOND THE SCOPE OF STA130:
+# They're just here so that I can have some pictures for illustration
+
+# Function to calculate the ellipse points (for the bivariate normal ellipse)
+def get_ellipse(mean, cov, n_std=1.0, num_points=100):
+    """Generate coordinates for a 2D ellipse based on covariance matrix."""
+    theta = np.linspace(0, 2 * np.pi, num_points)
+    circle = np.array([np.cos(theta), np.sin(theta)])  # unit circle
+
+    # Ellipse transformation: scale by sqrt(eigenvalues) and rotate by eigenvectors
+    eigvals, eigvecs = np.linalg.eigh(cov)
+    ellipse_coords = np.dot(eigvecs, np.sqrt(eigvals)[:, np.newaxis] * circle * n_std)
+
+    # Shift ellipse to the mean
+    ellipse_coords[0] += mean[0]
+    ellipse_coords[1] += mean[1]
+
+    return ellipse_coords, eigvecs
+
+# Calculate covariance matrix and mean
+cov_matrix = np.cov(x, Y)
+mean_vals = [np.mean(x), np.mean(Y)]
+
+# Get ellipse coordinates and eigenvectors
+ellipse_coords, eigvecs = get_ellipse(mean_vals, cov_matrix, n_std=2)
+ellipse_x, ellipse_Y = ellipse_coords
+
+# Get the first eigenvector (for the primary direction)
+primary_direction = eigvecs[:, 1]  # First eigenvector (primary direction)
+
+# Plot the ellipse
+ellipse_trace = go.Scatter(x=ellipse_x, y=ellipse_Y, mode='lines',
+                           line=dict(color='green', width=2, dash='dash'),
+                           name='American Football Shape')
+fig.add_trace(ellipse_trace)
+
+# THE DETAILS OF THE FOLLOWING ARE OUT OF SCOPE
+# - multi/bivariate normal distribution and their covariance matrices
+# - ellipses and their math and visual weirdness outside of a 1:1 aspect ratio
+# - eigenvectors and eigenvalues and major axis lines, etc. etc.
+# ALL OF THESE ARE way BEYOND THE SCOPE OF STA130:
+# They're just here so that I can have some pictures for illustration
+
+# Add correlation annotation
+correlation = np.corrcoef(x, Y)[0, 1]
+annotations = [dict(x=min(x), y=max(Y), xanchor='left', yanchor='top',
+                    showarrow=False, text=f'Correlation: {correlation:.2f}', 
+                    font=dict(color='black'), bgcolor='white')]
+
+# Update layout with corrected annotations
+fig.update_layout(title="Galton's Midparent vs Child Height:<br>Regression to the mean IS NOT the Primary Direction",
+                  xaxis_title="Child Height", yaxis_title="Midparent Height", annotations=annotations)
+
+# Set square aspect ratio for the axes
+fig.update_xaxes(scaleanchor="y")  # X-axis is anchored to Y-axis
+fig.update_yaxes(constrain="domain")  # Constrain the Y-axis to the domain of the plot
+#fig.update_xaxes(range=[55, 80])  # Fixed x limits
+fig.update_layout(height=400, width=800)
+fig.show()
+```
+
+### The connection between Y = mx + b and correlation
+
+Hopefully the equation of a line $Y = mx + b$ doesn't cause too much discomfort for anyone here. Students should know $m$ in the classic "rise over run" manner, whereby the "run" change in $x$ results in a "rise" in $Y$ of $mx (m \times x)$. And the offset $b$ just controls the global shift of the line. There's really just not too much to say here. This is about as easy as it gets.
+
+What can be pointed out here is that when `trendline='ols'` is added to Galton's parent-child heights data cloud, there is certainly going to be a "straight line" **linear association** in the data that's given by $Y = mx + b$. And remember, such a $Y = mx + b$ situation *is required* in order for the numeric correlation value to have a reliably meaningful interpretation. So, the takeaway here is that $Y = mx + b$ and correlation must go hand in hand.  
+
+```python
+# You can see this if you replace `fig = px.scatter(...` above with this
+fig = px.scatter(galton_data, x='childHeight', y='midparentHeight', 
+                 trendline='ols',  # Add a linear trendline
+                 title='Midparent vs Child Height with Trendline')
+
+# And the line in this case happens to be the following
+# which you can confirm by including or not include the code below
+m = 0.1616177526315975  # Slope
+b = 58.4194455765732    # Intercept
+trendline_x = np.array([55,79])
+trendline_Y = b + m*np.array([55,79])
+fig.add_trace(go.Scatter(x=trendline_x, y=trendline_Y, mode='lines',
+                         line=dict(color='purple', width=2),
+                         name='yhat = 0.16 + 58.41x'))
+```
+
+### Simple Linear Regression is Just a Normal Distribution
+
+#### Terminology: predictor, outcome, intercept and slope coefficients, and error terms
 
 
-## _statsmodels_
+## TUT/HW Topics
+
+
+### _statsmodels_
 
 The `Python` modules providing analogous functionality to "base" `R` statistical programming language are the `scipy.stats` and `statsmodels` modules. The `scipy.stats` module provides functionality related to statistical **distributions** (which we've previously started exploring), but it also provides some **hypothesis testing** capabilities (which we've not examined since we've instead been exploring this topic through **simulation**). The `statsmodels` module, on the other hand, combines the **distributional** and **hypothesis testing** concepts of the `scipy.stats` module to allow us to "fit" **linear regression** models and examine various aspects of the **fitted models**, including analyzing them using **hypothesis testing**.  
 
@@ -42,7 +239,7 @@ import statsmodels.formula.api as smf
 ```
 
 
-## _smf.ols_ 
+### _smf.ols_ 
 
 The "ols" in `smf.ols()` stands for "ordinary least squares". The **ordinary least squares** methodology will be explored further in HW06, but suffice it to say for now that it is "how linear regression models are fit to data" in STA130. To specify a **simple linear regression** model in the context of a `pandas DataFrame object` dataset `df` where the ("**independent**" **predictor**) column `x` variable is used to predict the ("**dependent**" **outcome**) column `y` variable, use the "formula" `"y ~ x"` which corresponds to 
 
@@ -74,11 +271,11 @@ linear_specification = "child_height ~ parent_height"  # not `linear_specificati
 model_data_specification = smf.ols(linear_specification, data=francis_galton_df)
 ```
 
-### R-Style formulas I
+#### R-Style formulas I
 
 The `linear_specification` is a so-called "R-style formula" which provides a simple way to specify the **linear form** of a **regression** model. A "formula" of the form `"y ~ x"` automatically assumes the "Intercept" $\beta_0$ will be included in the model specification, with **outcome** "y" on the left and **predictors** "x" on the right, as described in the previous section. The "outcome on the left and predictors on the right" formulation becomes increasingly intuitive in the context of **multiple** (as opposed to **simple**) **linear regression**. The `"child_height ~ parent_height"` is a **simple linear regression** specification because there is a single **predictor** variable; whereas, `"child_height ~ parent_height + nationality"` is a **multiple linear regression** specification because there is more than one **predictor** variable. We will return to **multiple linear regression** in Week 07, so consideration of this topic can be safely postponed for now.
 
-### Quoting
+#### Quoting
 
 If the columns referenced by the **linear form** defined in `linear_specification` have "spaces" or "special characters" (like an apostrophe) then a special "quote" `Q("...")` or `` syntax is required to reference them.  It might be easier and better for readability to just use `df.rename(...)` instead to change the name in these situations...
 
@@ -88,7 +285,7 @@ linear_specification = "`child\'s height` ~ `parents average height`"
 ```
 
 
-## Fitting Models 
+### Fitting Models 
 
 After specifying the **linear form** and the dataset of a **regression model** with `smf.ols(...)` the model is then **estimated** or "fit" using the `smf.ols(...).fit()` **method** which provides the **fitted model** (**estimate** of the **theoretical model**) from the dataset 
 
@@ -125,7 +322,7 @@ px.scatter(francis_galton_df, x='parent_height', y='child_height',
 ```
 
 
-### _.fittedvalues_ 
+#### _.fittedvalues_ 
 
 The **fitted model coefficients** from the `.params` **attribute** specifying the $\hat y_i = \hat \beta_0 + \hat \beta_1 x_i$ formula define the **fitted values** (and other **predictions**) of the **fitted model**, but the **fitted values** are also immediately available from the `.fittedvalues` **attribute**.  
 
@@ -139,7 +336,7 @@ The $\hat y_i$ are the **fitted model predictions** of the "expected average val
 > The notion that **fitted values** uses $(y_i, x_i)$ to make their own "predictions" $(\hat y_i, x_i)$ raises the topic of **in sample** versus **out of sample prediction**.  We will return to this topic and the use of the `.predict()` **method** (as opposed to the `.fittedvalues` **attribute** in the context of **multiple linear regression** in Week 07.
 
 
-### _.rsquared_ "variation proportion explained"
+#### _.rsquared_ "variation proportion explained"
 
 The **squared correlation** between the "predicted" **fitted values** $\hat y_i$ and observed "**dependent**" **outcomes** $y_i$ is referred to as **R-squared**, and can be accessed through the `.rsquared` **attribute** of a **fitted model**. While the mathematical details are beyond the scope of STA130, the **R-squared** measures "the proportion of variation explained by the model". So, e.g., an R-squared value of 0.7 means that 70% of the "variation" in the "**dependent**" **outcome**  variables $y_i$ is "explained" by the model. 
 
@@ -152,7 +349,7 @@ data_fitted_model.rsquared  # model **R-squared**, which for the current example
 ```
 
 
-### _.resid_ residuals and assumption diagnostics
+#### _.resid_ residuals and assumption diagnostics
 
 Analogously to **fitted values**, the **residuals** of the **fitted model** $\textrm{e}_i = \hat \epsilon_i = y_i - \hat y_i$ can be accessed through the `.resid` **attribute**.
 
@@ -191,7 +388,7 @@ residual_linearity.show()
 ```
 
 
-## Testing "On Average" Linear Association
+### Testing "On Average" Linear Association
 
 The information needed for statistical **hypothesis testing** analysis of the **fitted model** is accessed using the `.summary()` **method**.
 
