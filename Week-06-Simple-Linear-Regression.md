@@ -42,7 +42,10 @@
 
 ### Correlation Association (is Not Causation)
 
-Two random variables, like $X$ ice cream sales in a month and $Y$ shark attacks in a month, may "correlate".  But this does not mean there is a "causation" relationship between them. Or what about pirates versus climate change? There's a lot less pirates and now and at the same time there's also observable changes in the climate. So has the loss of pirating on the high seas has caused climate change? No. 
+For two random variables, $X$ and $Y$, **correlation** is notated as $r_{X,Y} = Cor(X,Y)$. Correlation may between $1$ and $-1$, with either indicating "perfect straight line correlation" and $0$ indicating "no linear association". 
+
+If two random variables
+like $X$ ice cream sales in a month and $Y$ shark attacks in a month "positively correlate", then $r_{X,Y}>0$.  But this does not mean there is a "causation" relationship between them. Or what about pirates versus climate change? These are "negatively correlated" since there's a lot less pirates and now while at the same time there's also observably more changes in the atmosphere. So has the loss of pirating on the high seas has caused climate change? No. 
 
 A better explanation for these are that "summer" is the reason for increased ice cream sales $X$ and shark attacks $Y$, and "modernization" which has reduced pirate activity while increasing human pollution. 
 
@@ -199,7 +202,7 @@ fig.show()
 
 ### The connection between Y = mx + b and correlation
 
-Hopefully the equation of a line $Y = mx + b$ doesn't cause too much discomfort for anyone here. Students should know $m$ in the classic "rise over run" manner, whereby the "run" change in $x$ results in a "rise" in $Y$ of $mx (m \times x)$. And the offset $b$ just controls the global shift of the line. There's really just not too much to say here. This is about as easy as it gets.
+Hopefully the equation of a line $Y = mx + b$ doesn't cause too much discomfort for anyone here. Students should know $m$ in the classic "rise over run" manner, whereby the "run" change in $x$ results in a "rise" in $Y$ of $mx$  $(m \times x)$. And the offset $b$ just controls the global shift of the line. There's really just not too much to say here. This is about as easy as it gets.
 
 What can be pointed out here is that when `trendline='ols'` is added to Galton's parent-child heights data cloud, there is certainly going to be a "straight line" **linear association** in the data that's given by $Y = mx + b$. And remember, such a $Y = mx + b$ situation *is required* in order for the numeric correlation value to have a reliably meaningful interpretation. So, the takeaway here is that $Y = mx + b$ and correlation must go hand in hand.  
 
@@ -222,24 +225,102 @@ fig.add_trace(go.Scatter(x=trendline_x, y=trendline_Y, mode='lines',
 
 ### Simple Linear Regression is Just a Normal Distribution
 
-This is just a normal distribution. It so happens to have it's mean location parameter controlled by a $Y = mx + b$ "straight line" **linear equation** which we'll now pretentiously write as $\beta_0 + \beta_1 x_i$. But we can th
+**Simple Linear Regression** is just a normal distribution. It so happens to have a mean location parameter controlled by a $Y = mx + b$ "straight line" **linear equation** which we'll now pretentiously write as $\beta_0 + \beta_1 x_i$. But we can therefore just write out what entire **simple linear regression** model actually is, $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, which is frankly just really much more complicated than the $Y = mx + b$ equation for a line. The only extension is that $\epsilon_i$ is now a **random variable** drawn from the **normal distribution** $N\left(0, \sigma\right)$ which we write as $\epsilon_i \sim \mathcal N\left(0, \sigma\right)$. Otherwise, again, these's just basically nothing to this. It's super simple. Maybe that's why it's called **Simple Linear Regression**?
 
 $$ 
 \Large
 \begin{align}
-Y_i \sim {}& \mathcal N\left( \beta_0 + \beta_1 x_i, \sigma^2\right)\\
-Y_i = {}& \beta_0 + \beta_1 x_i + \epsilon_i \quad \text{ where } \quad \epsilon_i \sim \mathcal N\left(0, \sigma^2\right)
+Y_i \sim{}& \mathcal{N}\left( \beta_0 + \beta_1 x_i, \sigma\right) && \longleftarrow\text{here we think of $Y_i$ as the random variable}\\
+Y_i ={}& \beta_0 + \beta_1 x_i + \epsilon_i \quad \text{ where } \quad \epsilon_i \sim \mathcal N\left(0, \sigma\right) && \longleftarrow\text{here we think of $\epsilon_i$ as the random variable which implies $Y_i$}
 \end{align}
 $$
 
+To **simulate** data from the **Simple Linear Regression**, and see what **correlation** it induces, you can use the following code. 
 
-- Outcome $Y_i$
-- Predictor $x_i$
-- Intercept $\beta_0$ coefficient
-- Slope $\beta_1$ coefficient
-- Error term $\epsilon_i$
+```python
+df = pd.DataFrame({'x': x, 'Y': Y})
+
+# Calculate the correlation
+correlation = np.corrcoef(df['x'], df['Y'])[0,1]
+
+fig = px.scatter(df, x='x', y='Y', 
+                 trendline='ols',  # Add a linear trendline
+                 trendline_color_override='red',
+                 title='Y vs x')
+fig.update_traces(marker=dict(size=8, opacity=0.5))
+
+fig.add_annotation(text=f'Correlation: {correlation:.2f}', 
+                   xref='paper', yref='paper', 
+                   x=0.05, y=0.95, showarrow=False,
+                   font=dict(size=12, color='black'), bgcolor='white')
+fig.show()
+```
+
+Here are a couple example specifications that could be used for the **simulation**. Feel free to play around with the different choices of the parameters a bit to get a sense of how this model can be used to **simulate** different **relationships** and **correlations** between $x$ and $Y$.
+
+```python
+# Version 1
+n = 25
+# Arbitrarily define x and then genrate Y
+x = stats.uniform(10, 10).rvs(n_points)
+Y = 0 + x + stats.norm(loc=0, scale=10).rvs(size=n)
+
+# Version 2
+n = 934
+# Arbitrarily define x and then genrate Y
+x = galton_data['Parent Mid Height']
+# x = stats.norm(loc=x.mean(), scale=x.std()).rvs(size=n)
+beta0 = -100 # galton_data['Child Height'].mean()
+beta1 = 2
+Y = beta0 + beta1*x + stats.norm(loc=0, scale=3).rvs(size=n)
+```
 
 #### Terminology: predictor, outcome, intercept and slope coefficients, and error terms
+
+Here's some terminology that you need to know to talk about **Simple Linear Regression**.
+
+- $Y_i$ is the so-called **outcome**
+- $x_i$ is then the **predictor**
+- $\beta_0$ is the **intercept coefficient**
+- $\beta_1$ is the **slope coefficient**
+- $\epsilon_i$ is called the **error term**
+
+That's it. But here's a little more commentary on these. 
+
+- **Outcome** $Y_i$ is a **continuous numeric variable**
+
+  **Outcome** $Y_i$ can also be called a **response**, **dependent**, or **endogenous variable** in some domains and contexts
+
+- **Predictor variable** $x_i$ is a **numeric variable**
+
+  Fow now we'll consider $x_i$ to be a **continuous** numeric variable, but this is not necessary, and we will consider versions of $x_i$ later
+
+- **Predictor variable** $x_i$ can also be called an **explanatory**, **independent**, or **exogenous variable**, or a **covariate** or **feature** (which are the preferred terms in the statistics and machine learning domains, respectively)
+
+- **Intercept** $\beta_0$ and **slope** $\beta_1$ **coefficients** are the two primary **parameters** of a **Simple Linear Regression** model
+
+  **Intercept** and **slope** describe a **linear** ("straigh line") relationship between **outcome** $Y_i$ and **predictor variable** $x_i$
+
+- **Error** $\epsilon_i$ (also sometimes called the **noise**) makes **Simple Linear Regression** a **statistical model** by introducing a **random variable** with a **distribution**
+
+- The $\sigma$ **parameter** is a part of the **noise distribution** and controls how much vertical variability/spread there is in the $Y_i$ data off of the line: $\sigma$ is an "auxiliary" **parameter** in the sense that there is usually more interest in $\beta_0$ and $\beta_1$ than $\sigma$
+
+- **Errors** $\epsilon_i$ (in conjuction with the **linear form**) define the **assumptions** of the **Simple Linear regression** Model specification
+- <u>but these **assumptions** are not the focus of further detailed reviewed here</u>
+
+> Further details regarding the assumptions are as follows, but they are not the focus are not the focus of further detailed reviewed now.
+>
+> The first four assumptions associated with the **Simple Linear regression** model are that
+> 
+> 1. the $\epsilon_i$ **errors** (sometimes referred to as the **noise**) are **normally distributed**
+> 2. the $\epsilon_i$ **errors** are **homoscedastic** (so their distributional variance $\sigma$ does not change as a function of $x_i$)
+> 3. the linear form is [at least reasonably approximately] "true" (in the sense that the above two remain [at least reasonably approximately] "true") so that then behavior of the $Y_i$ **outcomes** are represented/determined on average by the **linear equation**)
+> 4. and the $\epsilon_i$ **errors** are **statistically independent** (so their values do not depend on each other)
+>
+> and there are additional assumptions; but, a deeper reflection on these is "beyond the scope" of STA130; nonetheless, they are that
+>
+> 5. the $x_i$ **predictor variable** is **measured without error**
+> 6. and the $\epsilon_i$ **errors** are **unbiased** relative to the **expected value** of **outcome** $E[Y_i|x_i]=\beta_0 + \beta_1x_i$ (which is equivalently stated by saying that the mean of the **error distribution** is $0$, or again equivalently, that the **expected value** of the **errors** $E[\epsilon_i] = 0$)
 
 
 ## TUT/HW Topics
@@ -260,7 +341,7 @@ import statsmodels.formula.api as smf
 
 The "ols" in `smf.ols()` stands for "ordinary least squares". The **ordinary least squares** methodology will be explored further in HW06, but suffice it to say for now that it is "how linear regression models are fit to data" in STA130. To specify a **simple linear regression** model in the context of a `pandas DataFrame object` dataset `df` where the ("**independent**" **predictor**) column `x` variable is used to predict the ("**dependent**" **outcome**) column `y` variable, use the "formula" `"y ~ x"` which corresponds to 
 
-$$Y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i , \sigma^2) \quad \text{ or } \quad  Y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \quad \text{ where } \quad \epsilon_i \sim \mathcal{N}(0, \sigma^2)$$
+$$Y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i , \sigma) \quad \text{ or } \quad  Y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \quad \text{ where } \quad \epsilon_i \sim \mathcal{N}(0, \sigma)$$
 
 ```python
 linear_specification = "y ~ x"  # automatically assumes the "Intercept" beta0 will be included
@@ -325,7 +406,7 @@ For `linear_specification = "child_height ~ parent_height"`
 
     > The **fitted** [(simple) linear regression] model $\hat y_i = \hat \beta_0 + \hat \beta_1 x_i$ **estimates** the **theoretical** [(simple) linear regression] model
     >
-    > $$Y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i , \sigma^2) \quad \text{ or } \quad Y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \quad \text{ where } \quad \epsilon_i \sim \mathcal{N}(0, \sigma^2)$$
+    > $$Y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i , \sigma) \quad \text{ or } \quad Y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \quad \text{ where } \quad \epsilon_i \sim \mathcal{N}(0, \sigma)$$
     >
     > If the **theoretical model**  was "true" with $\beta_1 = 2$, then an estimated coefficient of $\hat \beta = 1.86$ would be the result of sample to sample variability. A different sample might produce an estimated coefficient of $\hat \beta = 2.18$. In practice, $\hat \beta_1$ is used to make inferences about $\beta_1$.
 
