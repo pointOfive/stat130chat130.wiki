@@ -4,7 +4,7 @@
 
 1. [Correlation Association (IS NOT Causation)](week-7ate9-Simple-Linear-Regression#Correlation-Association-IS-NOT-Causation)
    1. [DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association](week-7ate9-Simple-Linear-Regression#DO-NOT-USE-Correlation-to-Measure-ANYTHING-EXCEPT-Straight-Line-Linear-Association)
-2. [The connection between Y = mx + b and correlation](week-7ate9-Simple-Linear-Regression#The-connection-between-Y-mx-b-and-correlation)
+2. [The connection between Y = mx + b and correlation](week-7ate9-Simple-Linear-Regression#The-connection-between-y--mx--b-and-correlation)
 3. [Simple Linear Regression is Just a Normal Distribution](week-7ate9-Simple-Linear-Regression#Simple-Linear-Regression-is-Just-a-Normal-Distribution)
     1. [Terminology: predictor, outcome, intercept and slope coefficients, and error terms](week-7ate9-Simple-Linear-Regression#Terminology-predictor-outcome-intercept-and-slope-coefficients-and-error-terms)
 
