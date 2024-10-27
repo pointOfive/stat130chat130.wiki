@@ -275,7 +275,7 @@ beta1 = 2
 Y = beta0 + beta1*x + stats.norm(loc=0, scale=3).rvs(size=n)
 ```
 
-Did you figure out how you can control **correlation** with the **simple linear model**? Does it depend on the line $Y=mx+b$? Or what about $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$ and $\sigma$ is that matters for **correlation**? 
+Did you figure out how you can control **correlation** with the **simple linear model**? Does it depend on the line $Y=mx+b$? Or what about $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$ and $\sigma$? Is that what matters for **correlation**? 
 
 #### Terminology: predictor, outcome, intercept and slope coefficients, and error terms
 
