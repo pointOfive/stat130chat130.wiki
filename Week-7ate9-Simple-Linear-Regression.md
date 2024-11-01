@@ -22,13 +22,10 @@
 
 **LEC 2 New Topics / Extensions**
 
-1. indicator variables
-2. two sample group comparisons
-3. normality assumption diagnostic
-4. one, paired, and two sample tests
-4. two sample permutation tests
-5. two sample bootstrapping
-
+1. Two(2) unpaired samples group comparisons
+2. Two(2) unpaired sample permutation tests
+3. Two(2) unpaired sample bootstrapping
+4. Indicator variables and contrasts linear regression
 
 **Out of scope:**
 
@@ -512,3 +509,140 @@ The `coef` column of `data_fitted_model.summary().tables[1]` corresponds to `dat
 A small **p-value** for the **slope coefficient** $\hat \beta_1$ therefore suggests the implausibility of the **null hypothesis** and hence suggests that there actually likely is "a **linear association** 'on average' between the outcome and predictor variables" with $\hat \beta_1$ capturing the "on average" change of this **linear association**. 
 
 > The `std err` and `t` columns relate to the **sampling distribution** "under the null", and the `[0.025 0.975]` columns provide **inference** for **estimated coefficients** in the form of **confidence intervals**, but all of this is beyond the scope of STA130 so we'll just concern ourselves with appropriately using the **p-values** from the `P>|t|` column. 
+
+## LEC Two(2) New Topics
+
+### Two(2) unpaired samples group comparisons
+
+4. one, paired, and two sample tests
+
+So far in the course we've seen **paired samples** turned into **paired sample differences**, and we've seen the **one sample** "coin flipping" null hypothesis. Both of these are really just treated as **single sample analyses**. The following table breaks this down in order to demonstrate the natural generalization of this situation where we ACTUALLY *really have* **two independent samples**.
+
+|                 | Paired Samples  | Unpaired Samples | 
+|-----------------|-----------------|------------------|
+| One Sample      | Paired Difference (continuous)<br>Paired Comparisons (binary)|Coin Flipping or $\underset{\textrm{another chosen distribution}}{H_0: f{\theta=\theta_0}(X=x)}$ |  
+| Two Sample      | Treated as One Sample | NEW CATEGORY TO CONSIDER!!! | 
+
+By **two independent samples** we mean we have **two unpaired samples** representing **two different groups**.
+In this context it is natural for interest to focus on potential differences between the two **populations** from which the two **samples** are drawn from. Interestingly, this is not so different from the internet in **paired sample** context. The difference is that there the two groups may be the same individuals before and after some intervention, or some other natural pairing such as twins, husbands and wives, a parent and a child, etc. But again interest in these contexts lies in examining differences or changes between two "populations" in some abstract sense. The real difference then between paired and unpaired samples is that continuous paired difference or binary paired comparisons allow a paired sample context to be treated as in the manner of a single sample analysis.
+
+But this then shows that the real difference in consideration is the difference between **one sample** and **two sample** analysis contexts. But interestingly, there is again a similarity across these two different modes of analysis that is worth emphasizing. Namely, characterizing evidence using **hypothesis testing** and performing statistical inference using **bootstrapped confidence intervals** are (perhaps as should be expected) available for both **one sample** *and* **two sample** data analysis contexts. The next two sections will discuss these new methods, which are respectively (obviously) referred to as **Permutation Testing** (based on label shuffling) and what we'll call just **"Double" Bootstrapping** for the purposes of our course (even though that's not an "official" name). 
+
+|                                       | One Sample                                   | Two Sample                          |
+|---------------------------------------|----------------------------------------------|-------------------------------------|
+| Hypothesis Testing<br>using p-values  | $H_0$ Coin Flipping<br>Sampling Distribution | Permutation Test<br>label shuffling |
+| Confidence Intervals<br>for Inference | Bootstrapping | "Double" Bootstrapping |
+
+
+### Two(2) unpaired sample permutation tests
+
+The idea of a **permutation test** starts with the **null hypothesis**.
+
+$$H_0: \textrm{There is not difference between these two populations}$$
+
+If this **null hypothesis** *is true*, then "label shuffling" would not actually have any meaning. 
+So with respect to $H_0$ each of the follow **permutations** of the actual group label are equally reasonable (since group label *does not matter* if the there's no difference between the two populations). 
+
+| Observation value | Actual group label | Shuffled group label 1 | ... 2 | ... 3 |
+|-------------------|--------------------|------------------------|-------|-------|
+| 7 | A | A | B | B |
+| 4 | A | A | A | B |
+| 7 | B | A | A | A |
+| 9 | B | B | A | B |
+| 1 | A | B | B | A |
+| 1 | B | B | B | A |
+
+However, this **label shuffling** then provides a mechanism to **simulate** samples under the assumption that the null hypothesis is true. And of course these can be used to **simulate** the **sampling distributions** of our statistic of interest *under the assumption that the null hypothesis is true*. And then from there estimate the **p-value** of the **actually observed statistic** *relative to this sampling distribution*.
+
+To illustrate this, suppose we're VERY interested in understanding the Pokémon universe, and in particular we REALLY care to learn if "Water" and "Fire" Pokémon represent an apartheid-esque patriarchal tyranny. As we all no doubt are.
+
+```python
+import pandas as pd
+import plotly.express as px
+
+url = "https://raw.githubusercontent.com/KeithGalli/pandas/master/pokemon_data.csv"
+# fail https://github.com/KeithGalli/pandas/blob/master/pokemon_data.csv
+pokeaman = pd.read_csv(url)
+
+fire = pokeaman['Type 1'] == 'Fire'
+water = pokeaman['Type 1'] == 'Water'
+pokeaman[ fire | water ]
+```
+
+In this case then, what we're interested in asking is whether or not the difference observed in the box plot below could be just be due to the random chance of the sample of Pokémon that from the Pokémon universe that we happen to know about here on earth thanks to "[t]he Pokémon Company (株式会社ポケモン, [Kabushiki Gaisha](https://en.wikipedia.org/wiki/Kabushiki_Gaisha) Pokemon, TPC)"
+
+> which according to [https://en.wikipedia.org/wiki/The_Pokémon_Company](https://en.wikipedia.org/wiki/The_Pokémon_Company) is 
+"a Japanese company responsible for" letting humans here on earth learn about the Pokémon universe thanks to their efforts regarding "[brand management](https://en.wikipedia.org/wiki/Brand_management), production, [publishing](https://en.wikipedia.org/wiki/Publishing), [marketing](https://en.wikipedia.org/wiki/Marketing), and [licensing](https://en.wikipedia.org/wiki/License) of the [Pokémon](https://en.wikipedia.org/wiki/Pok%C3%A9mon) [franchise](https://en.wikipedia.org/wiki/Media_franchise), which consists of [video games](https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)), a [trading card game](https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game), [anime television series](https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)), [films](https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_films), [manga](https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_manga), [home entertainment](https://en.wikipedia.org/wiki/Home_video) products, merchandise, and other ventures."
+
+```python
+display(pd.DataFrame(pokeaman[ fire | water ].groupby('Type 1')['Sp. Atk'].mean()))
+display(pd.DataFrame(pokeaman[ fire | water ].groupby('Type 1')['Sp. Atk'].mean().diff()))
+print(pokeaman[ fire | water ].groupby('Type 1')['Sp. Atk'].mean().diff().values[1])
+
+fig = px.box(pokeaman[ fire | water ], x="Type 1", y="Sp. Atk", 
+    title="Distribution of 'Sp. Atk' between Water and Fire Type Pokémon: Are These Different??")
+fig.show()  # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSIONS
+
+# #https://stackoverflow.com/questions/52771328/plotly-chart-not-showing-in-jupyter-notebook
+# import plotly.offline as pyo
+# # Set notebook mode to work in offline
+# pyo.init_notebook_mode()
+```
+
+So, indeed, how *DO* we determine if the averages difference observed in the above box plots is likely to reflect ACTUAL 
+Pokémon racism? Or if it might just reflect the random of chance of the adventures of Ash Ketchum, Pikachu, Serena, Misty, Togepi, and Brock? 
+
+> That group DOES *drink a lot* (it is known) and don't really seem to actually ever walk very straight towards any sensible objective of tryin' to get somewhere (or anywhere for that matter) in the show, just sayin'. And I mean, getting "random battles" in the game is, indeed, as one would say, *pretty random*.
+
+Well, we do a bunch of **label shuffling** to **simulate** samples under the assumption that the null hypothesis is true. Ah, like-a-so,
+where from here we're **simulate** the sampling distribution of our sample statistic of interest under the assumption that the null hypothesis (that there is not difference between groups so labels don't actually matter) is true. 
+
+```python
+import numpy as np 
+
+groups4racism = pokeaman[ fire | water ].copy()
+
+# Set parameters for bootstrap
+n_bootstraps = 1000  # Number of bootstrap samples
+sample_size = len(groups4racism)  # Sample size matches the original dataset
+label_permutation_mean_differences = np.zeros(n_bootstraps)
+
+for i in range(n_bootstraps):
+    groups4racism['Shuffled Pokeaman Race'] = groups4racism['Type 1'].sample(n=sample_size, replace=True).values
+    label_permutation_mean_differences[i] = \
+        groups4racism.groupby('Shuffled Pokeaman Race')['Sp. Atk'].mean().diff().values[1] 
+```
+
+So the above code assumes there's *no racism* the Pokémon universe, and based on this and the label shuffling we can therefore do under this assumption, we can then compute the **p-value** of our **observed sample statistic** (relative to the assumption of this null hypothesis under consideration). 
+
+```python
+fig = px.histogram(pd.DataFrame({"label_permutation_mean_differences": label_permutation_mean_differences}), nbins=30,
+                                title="Mean Difference Sampling under SHUFFLED Pokeaman Race")
+
+mean_differene_statistic = groups4racism.groupby('Type 1')['Sp. Atk'].mean().diff().values[1]
+
+fig.add_vline(x=mean_differene_statistic, line_dash="dash", line_color="red",
+              annotation_text=f".<br><br>Shuffled Statistic >= Observed Statistic: {mean_differene_statistic:.2f}",
+              annotation_position="top right")
+fig.add_vline(x=-mean_differene_statistic, line_dash="dash", line_color="red",
+              annotation_text=f"Shuffled Statistic <= Observed Statistic: {-mean_differene_statistic:.2f}<br><br>.",
+              annotation_position="top left")
+fig.show()  # USE `fig.show(renderer="png")` FOR ALL GitHub and MarkUs SUBMISSIONS
+
+print("p-value",
+      (abs(label_permutation_mean_differences) >= abs(mean_differene_statistic)).sum()/n_bootstraps)
+```
+
+Hmm... **p-value** is **very strong** evidence against the null hypothesis according to the table below. 
+I'd therefore REJECT the null hypothesis assumption that the (Fire or Water) type of Pokémon doesn't matter when it comes to the "Sp. Atk" power that you're gonna have.  Pokémon def probably racist, y'all. Sorry to burst your bubble.
+
+|![](https://media1.tenor.com/m/IYTiSjV9028AAAAd/squirtle-pokemon-squirtle.gif)|![](https://i.kym-cdn.com/entries/icons/original/000/029/740/detpikachu.jpg)|
+|:-:|:-:|
+|![](https://static0.gamerantimages.com/wordpress/wp-content/uploads/2020/10/Charmander-meme-pokemon.jpg?q=150&fit=crop&w=300&dpr=1.0) |![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuVq8sz6FeiHpsgtbuE7XTuLmREbEPhkt2B9QCT1wXKuVqGCl32ACsW0sETLuhs2VmZKE&usqp=CAU)![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF4Nfz0ZE-1P6c7BQg4aoDOmSpPoSfsfkdUzFoIVaeQAv5d6BPdKlSX0VCH7KvsZWtQxE)![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwVlYHUe6hgL2fml88yWzNk39N84G2nGFr6A)![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv0hd0FGzE3rpCD--YBg9nRJv8W932asQHIZJcaRJHRUSxRvwOixg4jnsMvtqxQOg6W7U&usqp=CAU) |
+
+
+### Two(2) unpaired sample bootstrapping
+
+### Indicator variables and contrasts linear regression
+
+3. normality assumption diagnostic
