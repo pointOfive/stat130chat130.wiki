@@ -214,9 +214,7 @@ ___ i\. Type I and Type II errors
 
 **LEC 2 New Topics / Extensions**
 
-1. indicator variables
-2. two sample group comparisons
-3. normality assumption diagnostic
-4. one, paired, and two sample tests
-5. two sample permutation tests
-6. two sample bootstrapping
+1. [Two(2) unpaired samples group comparisons](week-7ate9-Simple-Linear-Regression#two2-unpaired-samples-group-comparisons)
+2. [Two(2) unpaired sample permutation tests](week-7ate9-Simple-Linear-Regression#two2-unpaired-sample-permutation-tests)
+3. [Two(2) unpaired sample bootstrapping](week-7ate9-Simple-Linear-Regression#two2-unpaired-sample-bootstrapping)
+4. [Indicator variables and contrasts linear regression](week-7ate9-Simple-Linear-Regression#indicator-variables-and-contrasts-linear-regression)
