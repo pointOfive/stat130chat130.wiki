@@ -219,3 +219,35 @@ ___ i\. Type I and Type II errors
 3. ...such as all the stuff around multi/bivariate normal distribution and their covariance matrices, ellipses and their math and visual weirdness outside of a 1:1 aspect ratio, and eigenvectors and eigenvalues and major axis lines, etc...
 4. ...such as the mathematical formulas correlation, but just noting that they sort of just look like formulas for variance...
 
+
+## Week 10 Multiple Linear Regression
+
+**Tutorial/Homework: Topics**
+
+1. [Multiple Linear Regression](Weekz-10-Multiple-Linear-Regression#Multiple-Linear-Regression)
+    1. [Interactions](Weekz-10-Multiple-Linear-Regression#Interactions)
+    2. [Categoricals](Weekz-10-Multiple-Linear-Regression#Categoricals)
+2. [Model Fitting](Weekz-10-Multiple-Linear-Regression#Interactions)
+    1. [Evidence-based Model Building](Weekz-10-Multiple-Linear-Regression#evidence-based-model-building)
+    2. [Performance-based Model Building](Weekz-10-Multiple-Linear-Regression#performance-based-model-building)
+    3. [Complexity, Multicollinearity, and Generalizability](Weekz-10-Multiple-Linear-Regression#complexity-multicollinearity-and-generalizability)
+
+**Tutorial/Homework/Lecture Extensions**
+
+These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
+
+1. [Logistic Regression](Weekz-10-Multiple-Linear-Regression#logistic-regression)
+    1. [Categorical to Binary Cat2Bin Variables](Weekz-10-Multiple-Linear-Regression#Categorical-to-Binary-Cat2Bin-Variables)
+1. [And Beyond](Weekz-10-Multiple-Linear-Regression#and-beyond)
+
+**Lecture: New Topics**
+
+1. I'm planning to just show you how I work on this kind of data with a pretty interesting example...
+
+**Out of scope:**
+
+1. Material covered in future weeks
+2. Anything not substantively addressed above...
+3. ...the deep mathematical details condition numbers, variance inflation factors, K-Folds Cross-Validation...
+4. ...the actual deep details of log odds, link functions, generalized linear models...
+
