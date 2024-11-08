@@ -1,32 +1,26 @@
-# ~~Normal Distributions~~ Regression gettin' jiggy wit it
+# ~~Normal Distributions~~ Regression now gettin' jiggy wit it
 
 **Tutorial/Homework: Topics**
 
 1. [Multiple Linear Regression](Weekz-10-Multiple-Linear-Regression#Multiple-Linear-Regression)
     1. [Interactions](Weekz-10-Multiple-Linear-Regression#Interactions)
     2. [Categoricals](Weekz-10-Multiple-Linear-Regression#Categoricals)
+2. [Model Fitting](Weekz-10-Multiple-Linear-Regression#Interactions)
+    1. [Evidence-based Model Building](Weekz-10-Multiple-Linear-Regression#evidence-based-model-building)
+    2. [Performance-based Model Building](Weekz-10-Multiple-Linear-Regression#performance-based-model-building)
+    3. [Complexity, Multicollinearity, and Generalizability](Weekz-10-Multiple-Linear-Regression#complexity-multicollinearity-and-generalizability)
 
-2. [The Sampling Distribution of the Null Hypothesis]
-    1. [The role Sample Size n]
-    2. ["One sample" paired difference hypothesis tests with a "no effect" null]
-3. [p-values]
-
-
-**Tutorial/Homework: Lecture Extensions**
+**Tutorial/Homework/Lecture Extensions**
 
 These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
-3. [Using p-values]
-	1. [Using confidence intervals]
-	2. [Misusing p-values]
-	3. [One- versus two-sided hypothesis tests]
-
+1. [Logistic Regression](Weekz-10-Multiple-Linear-Regression#logistic-regression)
+    1. [Categorical to Binary Cat2Bin Variables](Weekz-10-Multiple-Linear-Regression#Categorical-to-Binary-Cat2Bin-Variables)
+1. [And Beyond](Weekz-10-Multiple-Linear-Regression#and-beyond)
 
 **Lecture: New Topics**
 
-1. [Type I and Type II Errors]
-2. [The Reproducibility Crisis]
-
+1. I'm planning to just show you how I work on this kind of data with a pretty interesting example...
 
 
 
@@ -48,398 +42,120 @@ $$Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \cdots + \beta_1 1_{[\textrm
 
 #### Interactions
 
+In the most classic **interaction** the **slope** "rise over run" relationship between the **outcome** $Y_i$ and **continuous predictor** $x_i$ change across **different groups** specified by an **indicator variable**.
+
+$$Y_i = \beta_0 + \beta_1 x_{i} + \beta_2 1_{[\textrm{some{ }group{ }1}]}(k_i}) + \beta_3 x_{i} \times \beta_3 1_{[\textrm{some{ }group{ }1}]}(k_{i}) + \epsilon_i$$
+
+It is also possible to have **interactions** between two different **continuous predictor variables** 
+
+$$Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \beta_3 x_{2i}\times\beta_3 x_{2i} + \epsilon_i$$
+
+or even for the *same*  **continuous predictor variable** with *itself*!
+
+$$Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{1i}^2 + \epsilon_i$$
+
+This latter "quadratic" specification allows the model to fit (quadratic) parabolas rather than straight lines, and the interpretation of the former is also relatively straight forward in terms of the nature of the so-called "hyper-planes" defined by the **multiple linear regression** model. 
+
 #### Categoricals
 
+When a **predictor variable** is **categorical** it can be represented by $K-1$ **binary indicator variables**.
 
+$$Y_i = \beta_0 + \beta_2 1_{[\textrm{some{ }group{ }2}]}(k_i}) + \beta_2 1_{[\textrm{some{ }group{ }3}]}(k_i}) + \cdots + \beta_K 1_{[\textrm{some{ }group{ }K}]}(k_i})  + \epsilon_i$$
 
+The reason for only needing $K-1$ **binary indicator variables** is that the **coefficients** of **binary indicator variables** (as you will recall) define so-called **contrast** (differences) between two groups. And in the case of a **categorical predictor variable**, this **contrast** will be relative to the so-called **baseline** group.  In the specification above this has been chosen to be "some group 1", but obviously the group index names here mean arbitrary group could be the **baseline** group and then all other group **coefficients** will provide "offets" relative to that. 
 
+With some reflection, this shows that while **binary indicator variables** provide a means for **group comparison** (with associated **p-values** for  "no difference" **hypothesis testing** as well as **confidence interval** construction for **inference**), in the case of **categorical variables** the **group comparisons** that are actually performed are only those of the groups defined by the **non-baseline** category levels relative to the **baseline group**. 
 
+2. [Model Fitting](Weekz-10-Multiple-Linear-Regression#Interactions)
+    1. [Evidence-based Model Building](Weekz-10-Multiple-Linear-Regression#Evidence-based)
+    2. [Performance-based Model Building]
 
+### Model Fitting
 
+See the [_statsmodels_ "formula" documentation](https://www.statsmodels.org/dev/example_formulas.html) for the "classic R-style" formula process of model 
+1. specification `model = smf.ols(linear_form, data)`
+2. fitting `model.fit()` and  
+3. analysis `model.fit().summary()`
 
+The extension here in the context **multiple linear regression** relative to **simple linear regression** is perfectly straight-forward. All **hypothesis testing** and **inference** tasks can be considered on one **coefficient parameter** at a time. **Hypothesis testing** in the **multiple linear regression** now simply addresses 
 
-# TUT/HW Topics
+$$H_0: \beta_k = 0 \textrm{ within the context of the full model}$$
 
-## Introduction to Multiple Linear Regression
+#### Evidence-based Model Building
 
-> 2. [Introduction to Multiple Linear Regression](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Introduction-to-Multiple-Linear-Regression)
+The **p-values** and **confidence intervals**, for **hypothesis testing** and **inference** respectively, in **multiple linear regression** relay on the **assumptions** of the model specification. We will not restate these here now since they are *exactly* the same as those made for the **simple linear regression** model, with only caveat now being that "the assumption that the linear form specification is *true*" simply involves a *more complex* linear form. 
 
->    1. [OLS From SLR to MLR](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#OLS-From-SLR-to-MLR)
+Based on the belief that the assumptions are at least "reasonably approximately correct" the **multiple linear regression** model can now either be
 
-Multiple Linear Regression (MLR) is a natural extension of Simple Linear Regression (SLR). While SLR allows us to model the relationship between a single predictor and an outcome, MLR expands this capability to handle multiple predictors. In the real world, outcomes are rarely determined by just one factor—MLR lets us account for these complexities by considering multiple variables at once.
+1. "built up" by adding (**continuous**, **indicator**, and **interaction**) **predictor variables** to the **linear form specification** based on a series of **coefficient hypothesis tests** which justify the inclusion of the **predictor variables** in the model based on the  evidence present in the data against the assumption that the **variables** *have no association* with the **outcome variable** in the context of the model (as judged by the consideration that their corresponding **slope coefficient** has a value of $0$ within the context of the model). 
+2. "pruned down" by removing **predictor variables** from the **linear form specification** based on a **coefficient hypothesis tests** which fail provide sufficient evidence against the **null hypothesis** that $H_0: \beta_k = 0 \textrm{ within the context of the full model}$. 
 
-##### How Does MLR Build on SLR?
+These *evidence-based* approaches to analyzing the data in order to determine what the appropriate form of **linear specification** of the model should be represent the *classical* statistical approach to the "model building problem" ad are respectively referred to as **forward selection** and **backward selection**. 
 
-In SLR, you worked with models like this:
 
-$$y = \beta_0 + \beta_1x + \epsilon $$
+#### Performance-based Model Building
 
-This equation allowed you to predict a dependent variable (like salary) based on a single independent variable (like years of experience). However, we often need to consider additional factors. For instance, predicting salary could require not just years of experience, but also education level, industry, location, and hours worked per week.
+The "more modern **machine learning**" way to determine what the most appropriate model specification might be is to use a so-called **train-test** framework.  The idea behind this approach is very simple; namely, if your model specification is good, then it will perform well when it **predicts** the value of **outcome variables** on new data that *it has never seen before*.  That is, a good model should be able to make predictions on new data that were not used to fit the model in the first place just as well (or at least not too much worse) than it is able to make predictions about the "old data" that was used to fit the model in the first place. The differences we are describing here in this **train-test** framework is that of **out of sample performance** versus **in-sample performance**. We should *expect* a model to be able to perform well predictively on the same data that was used to fit it in the first place; but, we should also expect that a good model would *additionally* be able to predict similarly well on future data. The notion that a model can predict well on future data is called **model generalization**.  If a model can only perform well on the data it was fit based on but cannot **generalize** well **out of sample** when considered from the perspective of a **train-test** framework then we say the model is **overfit**.  A model could also be **underfit** which means its predictive performance is subpar relative to what might be optimally possible from a prediction model.  But this clarifies that we want a model to be *just right*.  We don't want a model to be **overfit** so it's future predictions are no longer as accurate as its predictions of the data which we already have (which we don't actually in fact need any predictions for of course since we already have it). But we similarly don't want a model that is **overfit** and not particularly predictively performative relative to what might be readily achievable through an alternative model form specification. 
 
-That’s where MLR extended to be:
+It will no doubt take the careful and attentive reader several passes to parse, review, and being to make sense of the previous discussion. But in the final analysis the **train-test** framework is extremely simple to execute.  The `train_test_split` functionality of THE **machine learning** library `sklearn` (or `scikit-learn`) allows us to create a so-called **training dataset** and retain a separate **testing dataset** subset.  The analyst is then free to try as many different model specifications as they wish, eventually inevitably determining that the specification with the best balance of **out of sample performance** and **interpretability of the model specification** for ease of communication and explanation, and **model simplicity** to promote better **out of sample generalization**. 
 
-$$Y_i = \beta_0 + \beta_1 x_{1i} + \beta_1 x_{2i} + \beta_1 x_{3i} + \cdots + \epsilon_i \quad\quad \text{ with an } \epsilon_i \sim N(0, \sigma) \text{ assumption}$$
-to allow us to do statistical analysis stuffs on models that can have forms like...
+The latter point that **model simplicity** promote better **out of sample generalization** is a result of the fact that the **more complex** a model is, the more flexibility it has to find **idiosyncratic spurious (false random chance) associations** in the data that may accidentally (in a **Type 1 error** manner) end up cause the model to be **overfit** to relationships that are actually only the result of the random sampling variability nature of the data.
 
-| ![](https://cdn.corporatefinanceinstitute.com/assets/multiple-linear-regression.png)                                                                     | ![](https://quantifyinghealth.com/wp-content/uploads/2022/10/linear-vs-quadratic-model.png)                                                      | <img src="https://i.stack.imgur.com/XvNJK.png" alt="Drawing" style="width: 800px;"/>                                      |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Different Predicitons for Different Groups<br>using "Indicator Variable Interactions"                                                                    | Curvilinear Relations with Predictor<br>Variables using "Higher Order Terms"                                                                     | This is the linear surface of $E[Y_i] = \beta_0 + \beta_1 x_1 + \beta_{2} x_2$                                            |
-| $\begin{align*}E[Y_i] = & {} \beta_0 + \beta_1 x_1 + \cdots \\ & \beta_2 1_{\text{group}}(x_2) + \beta_{12} x_1\times 1_{\text{group}}(x_2)\end{align*}$ | $\begin{align*}E[Y_i] = & {} \beta_0 + \beta_1 x_1 + \beta_{11} x_1\times x_1  \\ & + \beta_{111} x_1\times x_1\times x_1 + \cdots \end{align*}$ | "Indicator Variable Interactions"  give multiple surfaces<br>and "Higher Order Terms" woud make them curvilinear          |
-|                                                                                                                                                          |                                                                                                                                                  | *Using additional different variables would make a higher<br>dimensional surface that can't be visualized in 3D space...* |
+#### Complexity, Multicollinearity, and Generalizability
 
-Here’s what’s new:
+As introduced in the previous section, **model complexity** and **model generalizability** are on the whole *inversely related*.  This does not mean that by making a model *more complex* that it will necessarily be **less generalizable**. Of course increasing the complexity of the model in a way that improves the predictive power of the model is how we avoid **model underfitting**.  But what this means is that if a model is **too complex** relative to the amount of information that is actually available in the data, then the model will be **overfit** to the **training dataset**. That is, the model fit will include **spurious (not actually real) associations** that are just randomly idiosyncratically present in the data but that will not **generalize** to the **training dataset** or other future **out of sample** predictions. Again, this is because just a result of the randomness of sampling variation it's always possible to observe a relationship that's present in the **training dataset** but which is not actually real and only seen accidentally "randomly by chance". But what this means is that the model is actually in fact *not very good* since it can only make good predictions for data that we already have (and don't really need to make predictions for actually, since we already have it).
 
-- **Multiple Predictors**: Instead of just one $x$ variable, you now have $x_1$, $x_2$, and more—each contributing to the prediction of $y$.
-- **Complex Relationships**: MLR allows you to capture the combined influence of different variables. For example, while years of experience might have a positive effect on salary, education level might strengthen that effect, leading to a more nuanced understanding of the relationship.
-- **Indicator Variable Interactions**: By incorporating indicator (dummy) variables, MLR can account for group differences. Interacting these indicators with continuous predictors allows different groups to have distinct prediction lines or surfaces. For instance, the slope of a predictor variable like $x_1$ can change depending on whether an individual belongs to a certain group (e.g., gender, region).
-- **Higher-Order Terms**: MLR can introduce curvature into predictions by including polynomial terms (like $x_1^2$, $x_1^3$). These higher-order terms enable the model to fit nonlinear relationships, allowing for more accurate predictions when a straight line is insufficient. For example, in cases where the effect of a predictor increases or decreases at varying rates, quadratic or cubic terms can better capture this trend.
-- **Multidimensional Surfaces**: With two predictors, the model extends beyond a simple line to a 3D plane, visualizing how $y$ changes with $x_1$ and $x_2$. When more predictors are included, the model operates in higher dimensions (beyond 3D), which can’t be directly visualized but offer greater flexibility in modeling complex relationships.
+In the context of **multiple linear regression** this really indeed does exactly all come down to finding a model that is appropriately perfectly correctly suited to the amount of information that is actually available in the data (relative to estimating the model in question). There are two ways to easily understand what it would mean for a **multiple linear regression** specification to be **too complex** relative to the amount of information that is actually available in the data (relative to that specification).
 
-##### Breaking Down the MLR Equation
+1. Every **coefficient** in the model is a **parameter** that must be **estimated** using the data at hand: the more data you have the more **parameters** you would expect you'd therefore be able to estimate; whereas, the less data you have, the fewer the number of **parameters** you might expect you'd be able to estimate. 
+2. When trying to estimate the relationship of **multiple predictor variables** to the **outcome variable** of the model, if the **predictor variables** all have *similar* relationships with the **outcome** then it will be harder to determine which **predictor** the "relationship" should be assigned to: this is called **multicollinearity** and it causes *increased uncertainty* in the estimation of the **coefficient parameters** and it therefore *weakens* the *statistical power* of the data to provide *evidence* and *inference* about such affected **coefficient parameters**.
 
-Let’s revisit the components of the MLR equation in detail:
-- **Intercept ($\beta_0$)**: This is the starting point of your regression line when all predictors are zero. It’s like the base salary you’d get regardless of any other factors.
-- **Coefficients ($\beta_1$, $\beta_2$, $\dots$, $\beta_n$)**: These tell you the weight or importance of each predictor. If $\beta_2$ is 5, for example, that means for each unit increase in $x_2$, the dependent variable $y$ increases by 5 units (assuming all other predictors are held constant).
-- **Predictors ($x_1$, $x_2$, $\dots$, $x_n$)**: These are the variables that explain the dependent variable. In our salary example, predictors could be education level, years of experience, industry, etc.
-- **Error Term ($\epsilon$)**: This captures the randomness and noise in the data—things the model can’t account for.
+**Multicollinearity** and related **model complexity** topics (such as **condition number** and **variance inflation factors**) are addressed and discussed in this weeks homework (Questions "6" and "7" and "9" and related questions therein), so see the homework for further details; but, something very interesting to note and consider to arrive at a very *clear* understanding of **multicollinearity** is that **multicollinearity** is much more of a problem for statistical **evidence** and **inference** than it is for **predictive generalizability**. This is because if multiple **predictor** variables all perform the same "predictive role" relative to the **outcomes variable** then it doesn't really matter which I use or how I use them (i.e., the specific balance of **fitted coefficient parameters** that are used for the **predictor variables** in question) for making **predictions** of my outcome variability. Therefore, for the purposes of **generalizable prediction**, the presence of **multicollinearity** need not necessarily be prohibitive. But if understanding of the **coefficient parameters** is desired, say for the purposes of **model interpretability** or providing **evidence** of association or **inference** regarding "effects", then the presence of **multicollinearity** can rabidly become excessively problematic. 
 
-##### From Simple to Multiple: What’s Really Changing?
+One final exercise for your attention within the context of **model complexity** considerations is to notice how a model's (**in sample**) $R^2$ "proportion of variation explained" cannot ever be reduced by adding additional **predictor variables** to a **model specification**.  This demonstrates why (and how) **model complexity** and **model generalizability** are indeed *inversely related*. Intuitively, for data at hand, by adding a new **predictor** we have only "gained" information, and we have not "lost" any of the information we had. It would therefore not really be possible to "all of a sudden do worse than we were" just because we added more information. So the model's (**in sample**) $R^2$ will minimally not change but can only otherwise increase. If you have a slightly uneasy feeling about this, such as perhaps wondering something like, "what if I could put a bad, predictor variable in an intentionally adversarial manner to sabotage this?", then good job. Indeed, *you could*. But this would not affect the **in sample** $R^2$ of a model; rather, it would deteriorate an *out of sample** $R^2$ calculated on the **predictions** of the model relative to new data not yet observed by the model.  In the context of a fitted model, ALL the data is available and is used to predict itself. So "bad variables" are "not bad" for the **in sample** $R^2$. They're just used in **spurious** ways to idiosyncratically make the **in sample** predictions for the **training dataset** currently at hand. This is why they then don't **generalize** and will instead result in worse future **out of sample predictions**. The issue here is an interesting one though, because while this IS NOT **multicollinearity**, it's just **model overcomplexity** it will nonetheless also most likely result in the presence of **multicollinearity**. Essentially, the more **predictor variables** there are the more **multicollinearity** there will probably be.  This actually helps make diagnosing the problem of **model complexity** quite easy. Just look at the number of **predictor variables** being used and the degree of **multicollinearity** (as judged but the **condition number** of a **multiple linear regression model** as discussed in the Homework for this week) present in the data. And be weary if either of these seem to be "large". 
 
-When transitioning from SLR to MLR, here’s what you should keep in mind:
 
-1. **More Predictors, More Complexity**: SLR is like shining a spotlight on a single relationship—MLR brings in multiple spotlights, illuminating the combined effects of several variables. This added complexity also introduces the potential for interactions between predictors and non-linear relationships.
-2. **Interpreting Coefficients**: In SLR, interpreting coefficients was relatively straightforward. With MLR, you not only need to consider how each predictor’s impact is interpreted while holding other predictors constant, but you also need to account for potential interactions between predictors and higher-order terms that can introduce curvature into your predictions.
-3. **Assumptions Still Apply, But Now Across Multiple Dimensions**: MLR builds on the assumptions you learned in SLR (linearity, normality, etc.), but now these assumptions must hold across multiple predictors and dimensions. You’ll also need to ensure that interactions and non-linearities are properly accounted for when diagnosing your model’s performance.
+## Tutorial/Homework/Lecture Extensions
 
-MLR is particularly powerful because it lets you model real-world scenarios where outcomes are influenced by a variety of factors, often in combination.
+### Logistic Regression
 
-### OLS From SLR to MLR
-
-- Ordingary Least Squares fit/estimator **for simple linaer regression** $\big(\hat \beta_1 = r_{xy}\frac{s_y}{s_x}$ and $\hat \beta_0 = \bar y - \beta_1 \bar x\big)$
-
-| <img src="https://learningstatisticswithr.com/book/lsr_files/figure-html/regression3a-1.png" alt="" style="width: 600px;"/> | OLS just means choosing coefficients <br> $\beta_0$ and $\beta_1$ <br> which will minimize<br>the sum of the squared residuals <br><br> through the optimization problem: <br> $$\begin{align} & {}\min_{\hat \beta_0, \hat \beta_1} \sum_{i=1}^n \epsilon_i^2 = \min_{\hat \beta_0, \hat \beta_1} \sum_{i=1}^n (y_i-\hat y_i)^2 \\ = & {} \min_{\hat \beta_0, \hat  \beta_1} \sum_{i=1}^n (y_i-\hat \beta_0 - \hat\beta_1 x_i)^2\end{align}$$ |
-| :-------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-
-Measure of model fit **coefficient of determination**: $R^2 = r_{y\hat y}^2 = 1- \frac{\sum_{i=1}^n \epsilon_i^2}{\sum_{i=1}^n (y_i-\bar y)^2} = 1- \frac{\sum_{i=1}^n (y_i-\hat y_i)^2}{\sum_{i=1}^n (y_i-\bar y)^2}$
-
-
-- Ordingary Least Squares fit/estimator **for MULTIPLE linaer regression** $\big(\hat \beta_0, \hat \beta_1, \hat \beta_2, \cdots)$
-
-| <img src="https://www.qualtrics.com/m/assets/support/wp-content/uploads/2017/07/Screen-Shot-2017-07-19-at-9.45.54-AM.png" alt="" style="width: 600px;"/> | OLS just means choosing coefficients<br>$\beta_0$ and $\beta_1$ and $\beta_2$ and ...<br>which make the models predictions <br>minimize the sum of the squared residuals<br><br>through the optimization problem: <br><br>$$\begin{align} & {}\min_{\hat \beta_0, \hat \beta_1, \hat  \beta_2, \cdots} \sum_{i=1}^n \epsilon_i^2 = \min_{\hat \beta_0, \hat \beta_1, \hat  \beta_2, \cdots} \sum_{i=1}^n (y_i-\hat y_i)^2 \\ = & {} \min_{\hat \beta_0, \hat  \beta_1, \hat  \beta_2, \cdots} \sum_{i=1}^n (y_i-\hat \beta_0 - \hat\beta_1 x_{1i} - \hat\beta_2 x_{2i} + \cdots )^2\end{align}$$ |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-Measure of model fit **coefficient of determination**: $$R^2 = r_{y\hat y}^2 = 1- \frac{\sum_{i=1}^n \epsilon_i^2}{\sum_{i=1}^n (y_i-\bar y)^2} = 1- \frac{\sum_{i=1}^n (y_i-\hat y_i)^2}{\sum_{i=1}^n (y_i-\bar y)^2}$$
-## Model and Optimizing MLR
-
-> 3. [Model and Optimizing MLR](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Model-and-Optimizing-MLR)
-
->    1. [Coefficient Interpretation](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Coefficient-Interpretation)
-
->    2. [Multicollinearity](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Multicollinearity)
-
->    3. [Fitting and Evaluations](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Fitting-and-Evaluations)
-
->    4. [Model Selection and Optimization](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Model-Selection-and-Optimization)
-
->    5. [Interaction Effects and Model Extensions](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Interaction-Effects-and-Model-Extensions)
-
->    6. [Diagnostics and Residual Analysis](https://github.com/pointOfive/STA130_ChatGPT/wiki/07-Multiple-Linear-Regression#Diagnostics-and-Residual-Analysis)
-
-
-Before we dive into interpreting coefficients, addressing multicollinearity, and exploring advanced model extensions, it’s crucial to revisit the core assumptions of Multiple Linear Regression (MLR). These assumptions form the foundation of a valid model, guiding everything from model fitting to diagnostics and evaluation.
-
-**Key Assumptions of MLR**:
-1. **Linearity**: The relationship between the predictors and the outcome is assumed to be linear. This means that changes in the predictors should lead to proportional changes in the outcome. Linearity is the cornerstone of MLR, and if this assumption doesn’t hold, your model might miss important relationships.
-2. **Independence of Errors**: The residuals (errors) should be independent of each other. In practical terms, this means that the outcome of one observation shouldn’t influence another. This is particularly important in time-series data or clustered observations.
-3. **Homoscedasticity**: The variance of the residuals should be constant across all levels of the predictors. If the spread of residuals increases or decreases as the predicted values change, it indicates heteroscedasticity, which can lead to inefficient and biased coefficient estimates.
-4. **Normality of Residuals**: The residuals should be approximately normally distributed. This assumption is critical for making valid inferences (e.g., hypothesis testing) from your model. If residuals are highly skewed or show heavy tails, it could indicate issues with model specification.
-5. **No Multicollinearity**: The predictors should not be too highly correlated with each other. Multicollinearity inflates the variance of the coefficient estimates, making them unstable and harder to interpret.
-
-**Why These Assumptions Matter**
-
-The assumptions above aren’t just academic exercises—they directly influence the validity and reliability of your model. If any of these assumptions are violated, your model’s coefficients, p-values, and predictions can be misleading. This is why it’s essential to:
-
-- Continuously check for these assumptions throughout the modeling process.
-- Understand that the diagnostics and model evaluation steps we’ll cover next are all about ensuring that these assumptions hold.
-
-### Coefficient Interpretation
-
-Understanding the coefficients in MLR is crucial because they tell you how much each predictor contributes to the dependent variable. Let’s break it down:
-
-- **Interpretation of Each Coefficient**: Each coefficient $\beta_i$ represents the expected change in the dependent variable $y$ for a one-unit change in predictor $x_i$, holding all other predictors constant. For instance, if $\beta_3 = 2$ in your model, it means that for every one-unit increase in $x_3$, $y$ is expected to increase by 2 units, assuming $x_1$, $x_2$, and all other predictors stay the same.
-
-- **Sign of the Coefficient**: The sign (positive or negative) tells you the direction of the relationship:
-  - A **positive coefficient** indicates that as the predictor increases, the dependent variable also increases.
-  - A **negative coefficient** indicates that as the predictor increases, the dependent variable decreases.
-
-- **Magnitude of the Coefficient**: The size of the coefficient indicates the strength of the relationship. Larger absolute values suggest stronger effects, while smaller values suggest weaker effects.
-
-- **Interpreting the Intercept**: The intercept ($\beta_0$) is the predicted value of $y$ when all predictors are zero. In practice, this might not always be meaningful, especially if it’s unrealistic for all predictors to be zero. For example, if one predictor is “years of education,” the intercept would represent the predicted outcome for someone with zero years of education, which might not make sense in some contexts.
-
-- **Interaction Terms**: If your model includes interaction terms (e.g., $\beta_{ij}x_ix_j$), interpreting the coefficients becomes more nuanced. Interaction terms capture how the effect of one predictor on $y$ changes depending on the level of another predictor.
-
-In summary, coefficient interpretation is about understanding how each predictor contributes to the prediction of $y$, both in direction and magnitude, while accounting for the presence of other predictors.
-
-### Multicollinearity
-
-Multicollinearity occurs when two or more predictors in a multiple linear regression model are highly correlated, making it difficult to determine the individual effect of each predictor on the dependent variable. When predictors are strongly correlated, the model can become unstable, leading to large standard errors for the coefficients and potentially misleading results.
-
-##### Why Is It a Problem?
-
-Imagine trying to determine how much each ingredient contributes to the taste of a cake, but two of the ingredients are almost identical—like using both granulated sugar and powdered sugar. It’s hard to know which one is doing more work, right? Multicollinearity creates the same confusion in regression models, making it tough to tell which predictor is actually influencing the outcome.
-
-##### How Do We Detect It? 
-
-There are many ways to detect multicollinearity. Some of the main methods we may use very often are Correlation Matrix (Pairwise Correlations) and Condition Number. Other than those, VIF (Variance Inflation Factor) also serves as a valid tool for spotting multicollinearity. 
-
-- **Correlation Matrix**
-A simple and common method is to look at a correlation matrix of the predictors. This matrix shows the pairwise correlation coefficients between all predictors. High correlation values (typically above 0.8 or 0.9) between two predictors indicate that multicollinearity may be present. The correlation matrix gives a quick visual snapshot of how predictors are related. If multiple predictors are highly correlated with each other, it suggests potential multicollinearity.
-
-<img src="https://r-graphics.org/R-Graphics-Cookbook-2e_files/figure-html/FIG-MISCGRAPH-CORRMATRIX-SHADE-NUM-1.png" alt="" style="width: 600px;"/>
-
-- **Condition Number**
-The condition number (Cond. No.) of the matrix of predictors (also seen in your regression output) is another way to detect multicollinearity. This method involves computing the eigenvalues of the predictor matrix. When the condition number is very large (typically above 30 or 1000, depending on context), it suggests that there’s severe multicollinearity. A high condition number indicates that some predictors are nearly linearly dependent on others.
-
-$$ \text{Condition Number} = \frac{\lambda_{\text{max}}}{\lambda_{\text{min}}} $$
-where: 
-- $\lambda_{\text{max}}$ is the largest eigenvalue of the predictor matrix. 
-- $\lambda_{\text{min}}$ is the smallest eigenvalue of the predictor matrix.
-
-Using `smf.ols` we can easily find our condition number (Cond. No.) of the model: 
-
-|                               |                        |                         |           |
-|-------------------------------|------------------------|-------------------------|-----------|
-| **Dep. Variable:**            | Q("Shuttlecock Price") | **R-squared:**          | 0.963     |
-| **Model:**                    | OLS                    | **Adj. R-squared:**     | 0.958     |
-| **Method:**                   | Least Squares          | **F-statistic:**        | 218.6     |
-| **Date:**                     | Wed, 07 Aug 2024       | **Prob (F-statistic):** | 7.46e-13  |
-| **Time:**                     | 19:52:00               | **Log-Likelihood:**     | 15.383    |
-| **No. Observations:**         | 20                     | **AIC:**                | -24.77    |
-| **Df Residuals:**             | 17                     | **BIC:**                | -21.78    |
-| **Df Model:**                 | 2                      |                         |           |
-| **Covariance Type:**          | nonrobust              |                         |           |
-
-||||||||
-|--------------------------------|----------|-------------|---------|---------|------------|------------|    
-|                                | **coef** | **std err** | **t**   | **P>\|t\|** | **[0.025** | **0.975]** |
-| **Intercept**                  | 0.5449   | 0.163       | 3.333   | 0.004   | 0.200      | 0.890      |
-| **Q("Bird Flu Cases")**        | 0.0023   | 0.000       | 19.562  | 0.000   | 0.002      | 0.003      |
-| **Promotion**                  | 0.0145   | 0.063       | 0.229   | 0.822   | -0.119     | 0.148      |
-
-|                        |           |                     |          |      |
-|------------------------|-----------|---------------------|----------|------|
-| **Omnibus:**           | 2.074     | **Durbin-Watson:**  | 0.972    |      |
-| **Prob(Omnibus):**     | 0.355     | **Jarque-Bera (JB):** | 1.077  |      |
-| **Skew:**              | -0.126    | **Prob(JB):**       | 0.584    |      |
-| **Kurtosis:**          | 1.891     | **Cond. No.:**      | 8.54e+03 |      |
-|                        |           |                     |          |      |
-
-
-- *Variance Inflation Factor (Extension)*
-VIF quantifies how much the variance of a coefficient is inflated due to correlation with other predictors. A VIF above 10 is usually a red flag, signaling that some predictors might be stepping on each other’s toes. You can also use correlation matrices to see which variables are overly friendly with one another.
-
-##### How to Handle It?
-
-If you find multicollinearity, you have a few options. You could remove one of the correlated predictors, especially if it’s not critical. *Alternatively, you can use regularization techniques like Ridge regression, which add a penalty for large coefficients, helping to keep multicollinearity in check.* (Extension)
-
-
-### Fitting and Evaluating the MLR Model
-
-Fitting a multiple linear regression (MLR) model involves estimating the coefficients that best predict the dependent variable based on the selected predictors. The most common approach for fitting an MLR model is the **Ordinary Least Squares (OLS)** method. OLS works by minimizing the sum of squared differences between the observed values and the predicted values. This process is key to finding the “best-fit” line (or surface) that captures the relationship between your predictors and the outcome.
-
-But fitting the model is only half the battle. Once you have a model, you need to evaluate how well it performs. This evaluation helps determine whether the model is reliable, generalizes well to new data, and whether it’s overfitting. Below are some of the key metrics and tests used to evaluate an MLR model.
-
-##### Adjusted $R^2$: Your Go-To Metric
-
-When evaluating model fit, you might first think of $R^2$, which tells you how well the model explains the variability in the dependent variable. However, $R^2$ has a tendency to get overly optimistic when more predictors are added to the model, even if those predictors don’t actually improve the model’s predictive power.
-
-This is where **Adjusted $R^2$** steps in. Unlike $R^2$, adjusted $R^2$ penalizes the model for including irrelevant predictors, providing a more realistic measure of model performance.
-
-- **Key Point**: If your adjusted $R^2$ is close to your $R^2$, that’s a sign that the predictors in your model are genuinely contributing to the explanation of the dependent variable, rather than just inflating the $R^2$ value.
-
-Measure of model fit **coefficient of determination**:  $$R^2 = r_{y\hat y}^2 = 1- \frac{\sum_{i=1}^n \epsilon_i^2}{\sum_{i=1}^n (y_i-\bar y)^2} = 1- \frac{\sum_{i=1}^n (y_i-\hat y_i)^2}{\sum_{i=1}^n (y_i-\bar y)^2}$$
-Here:
-
-- $\sum_{i=1}^n \epsilon_i^2$​ is the sum of squared residuals (how far off the predictions are).
-- $\sum_{i=1}^n (y_i - \bar y)^2$ is the total variability in the data.
-
-The closer $R^2$ is to 1, the better the model explains the variability in the outcome—but remember that adjusted $R^2$ gives you a truer picture by accounting for unnecessary predictors.
-
-##### The F-Test: A Big Picture Check
-
-While adjusted $R^2$ focuses on model fit, the **F-test** takes a broader view. It assesses whether the entire model, considering all predictors together, has a statistically significant impact on the dependent variable.
-
-- **What It Does**: The F-test evaluates whether your predictors, when taken as a group, significantly improve the model compared to a model with no predictors (just the intercept).
-- **Why It Matters**: If the F-statistic is large and the corresponding p-value is small (usually less than 0.05), this suggests that at least some of your predictors are having a meaningful impact on the outcome. In other words, your model is likely capturing real relationships, rather than just fitting random noise.
-
-The F-test is particularly useful in the context of MLR because it looks beyond individual predictors and assesses the overall model quality.
-
-##### Bringing It All Together: Fitting and Evaluating in Context
-
-When you fit an MLR model using OLS, you’re estimating the coefficients that minimize the error between the observed and predicted values. Once the model is fit, metrics like adjusted $R^2$ and the F-statistic help you determine whether your model is both accurate and meaningful. Adjusted $R^2$ ensures that your model isn’t overfitting by punishing unnecessary predictors, while the F-test confirms that your predictors, taken together, have a real impact.
-
-### Model Selection and Optimization
-
-Not all predictors deserve a place in your model—some might just be taking up space. Effective model selection ensures that you’re only using predictors that add real value, reducing noise and improving interpretability.
-
-##### Variable Selection Techniques
-
-Stepwise regression (forward, backward, and both directions) is like auditioning predictors one by one to see who gets the part. Forward selection starts with nothing and adds the most significant variables until there’s no further improvement. Backward elimination does the opposite, starting with everything and dropping the least significant variables. Both-direction selection is, as you might guess, a bit of both.
-
-##### Regularization: The Fine-Tuning Option (Extension)
-
-Sometimes, even well-chosen variables can cause trouble. Techniques like Lasso and Ridge regression add a penalty to large coefficients, preventing overfitting by shrinking less important variables toward zero. Lasso can even eliminate irrelevant predictors altogether, while Ridge keeps everything but reduces their impact.
-
-### Interaction Effects and Model Extensions
-
-In many real-world scenarios, the effect of one predictor on the outcome doesn’t act independently—it’s often influenced by the level of another predictor. To capture these complexities, we introduce **interaction effects** and **model extensions** that allow our regression models to account for non-additive and nonlinear relationships.
-
-##### Interaction Effects: When Predictors Work Together
-
-An interaction effect occurs when the impact of one predictor on the dependent variable depends on the level of another predictor. In simpler terms, it’s not just about how much each predictor individually affects the outcome, but how they work together.
-
-**Example Scenario: Education and Work Experience Impacting Salary**
-
-Imagine you’re trying to model salary based on two predictors: education level and years of work experience. Both predictors likely influence salary on their own, but their combined effect could be more than just adding them together. For example:
-
-- The salary increase due to years of experience might be higher if the person also has a high level of education.
-- Similarly, the return on education might be greater for those with substantial work experience.
-
-Mathematically, an interaction effect is captured by adding a term that multiplies the two predictors together:
-
-$$\text{Salary} = \beta_0 + \beta_1 (\text{Education}) + \beta_2 (\text{Experience}) + \beta_3 (\text{Education} \times \text{Experience})$$
-In this equation:
-
-- $\beta_3$​ represents the interaction effect, indicating how the relationship between education and salary depends on work experience (and vice versa).
-
-**Interpreting Interaction Terms**
-
-When interpreting interaction terms:
-
-- **Positive Interaction Coefficient ($\beta_3 > 0$)**: Suggests that as one predictor increases, the impact of the other predictor on the outcome becomes stronger.
-- **Negative Interaction Coefficient ($\beta_3 < 0$)**: Indicates that as one predictor increases, the effect of the other predictor diminishes.
-
-**Visualizing Interaction Effects**: Interaction effects can be visualized using 3D surface plots or interaction plots that illustrate how the effect of one predictor changes across different levels of another predictor.
+**Logistic regression** models allow the **outcome variable** to be **binary** rather than **continuous** as in **multiple linear regression**. To do this something called a **link function** is used which (in the case of **logistic regression**) transforms the **linear form** of the model in manner that allows it to be used as the probability prediction of the **binary outcome**.  This transformation means that the **coefficients** of the **logistic model** must now be interpreted on a so-called **log odds** scale which is quite different compared to how they are simply understood as "rise over run" **slope** or **contrast** group difference **parameters** (or any of the additionally increasingly sophisticated interpretations of **coefficient parameters** connected to **interactions** of the **predictor variables**).  But, this "increased complexity" of understanding and interpreting "the meaning" of **coefficient parameters** of **logistic regression** (compared to **multiple linear regression**) aside, the deployment and use of **logistic regression** is indeed a *quite minor* extension (requiring *very little* generalization) relative to the workflow of **multiple linear regression**. This is demonstrated below for **logistic regression** for our favourite Poke the Man dataset. 
 
 ```python
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
+# Here's an example of how you can do this
+import pandas as pd
+import statsmodels.formula.api as smf
 
-# Generate some sample data
-x1 = np.linspace(1, 10, 100)
-x2 = np.linspace(1, 10, 100)
-x1, x2 = np.meshgrid(x1, x2)
-# Define an interaction effect (for example, y = 2x1 + 3x2 + x1*x2)
-y = 2 * x1 + 3 * x2 + 1.5 * x1 * x2
+url = "https://raw.githubusercontent.com/KeithGalli/pandas/master/pokemon_data.csv"
+pokeaman = pd.read_csv(url).fillna('None')
 
-# Create a 3D surface plot
-fig = plt.figure()
-ax = fig.add_subplot(111, projection='3d')
-ax.plot_surface(x1, x2, y, cmap='viridis')
-
-# Labels and title
-ax.set_xlabel('Predictor x1')
-ax.set_ylabel('Predictor x2')
-ax.set_zlabel('Outcome y')
-ax.set_title('3D Surface Plot of Interaction Effect')
-
-plt.show()
+pokeaman['str8fyre'] = (pokeaman['Type 1']=='Fire').astype(int)
+linear_model_specification_formula = \
+'str8fyre ~ Attack*Legendary + Defense*I(Q("Type 2")=="None") + C(Generation)'
+# The "link function" for logistic regression is called the "logit" and hence the name of this function
+log_reg_fit = smf.logit(linear_model_specification_formula, data=pokeaman).fit()
+log_reg_fit.summary()
 ```
 
-##### Model Extensions: Capturing Nonlinear Relationships
+### Categorical to Binary Cat2Bin Variables
 
-Not all relationships in data are linear, and sometimes a straight line isn’t enough. When a relationship shows curvature or changing slopes, we need to extend our model to capture these nonlinear patterns.
+The **outcome variable** in the `smf.logit` functionality must literally be **binary** ($0$ or $1$).
 
-**Polynomial Regression**
+- That is why the `pokeaman['str8fyre'] = (pokeaman['Type 1']=='Fire').astype(int)` code is used
+- but this could always be used to analogously produce whatever group **binary subcategory indicator** was desired for use
 
-A simple way to introduce nonlinearity is through polynomial regression, where you include squared, cubic, or even higher-order terms for a predictor:
-$$y=\beta_0+\beta_1x+\beta_2x^2+\beta_3x^3+\epsilon$$
+The so-called "R style formula" syntax `I(Q("Type 2")=="None")` allows us to create a group indicator as part of the "R style formula", which can be convenient. Unfortunately you can't do this "on the fly for the outcome". 
 
-Here’s what each term does:
-- $\beta_1x$: Captures the basic linear relationship.
-- $\beta_2x^2$: Introduces curvature, allowing the slope to change direction as xxx increases.
-- $\beta_3x^3$: Adds more flexibility, capturing even more complex curves like S-shaped patterns.
+- In general, though, considering one of the groups of a **categorical variable** in it's **binary indicator variable** form is always an option when working with **categorical data*
+- and as you will quickly realize offers a much simplified approach to addressing and working with **categorical variables** that should be taken advantage of whenever possible to avoid the full complication of trying to fully grapple with MANY subcategories of a variable simultaneously.
+    - In the case of **predictor variables** do you really want or need EVERY level of the **categorical variable** as a **predictor**? Are they all EVEN *statistically significant* so as to suggest their relevance for inclusion into the model?
+    - And in the case of **outcome variables** it can be quickly seen that considering **binary outcomes** is MUST simple, and when you consider **categorical outcomes** that's actually in fact all you're doing but you're just having to do it all at once simultaneously which can indeed get complicated.
 
-**When to Use Polynomial Terms:**
+### And Beyond
 
-- When scatterplots show a clear curved relationship between predictors and the outcome.
-- When linear models consistently underperform because they can’t capture the curvature in the data.
+**Logistic regression** is what is known as a **generalized linear model**. 
+The point of **generalized linear models** is to allow us to mode other **outcome variables** besides **continuous outcome variables**. 
+Like, for example, how **logistic regression** allows us to model **binary outcome variables**.
+If you'd like to see how to model *even more* kinds of **outcome variables**, for example, if you were interested in modeling **categorical (single draw multinomial) outcome variables** (as I gather quite some number of most of you would like to) for the purposes of your **course project**, then have a look [here](https://www.statsmodels.org/dev/api.html#discrete-and-count-models) and what's available to you. It looks to me like you're going to be interested in `statsmodels.discrete.discrete_model.MNLogit`. I also found something called [ordinal regression](https://www.statsmodels.org/dev/examples/notebooks/generated/ordinal_regression.html) that looks quite promising for the course project...
 
-**Pros and Cons of Polynomial Regression:**
 
-- **Pros**: Polynomial terms allow for more accurate predictions when relationships aren’t strictly linear, all while staying within the linear regression framework.
-- **Cons**: Higher-order polynomials can lead to overfitting and become difficult to interpret, especially when going beyond quadratic or cubic terms.
-
-**Visualization Example Code**:
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import PolynomialFeatures
-
-# Generate some non-linear data
-np.random.seed(0)
-x = np.linspace(0, 10, 100)
-y = 2 - 1.5 * x + 0.5 * x**2 + np.random.normal(scale=3, size=x.shape)
-
-# Reshape x for sklearn
-x = x[:, np.newaxis]
-
-# Create polynomial features (up to quadratic, i.e., x^2)
-poly = PolynomialFeatures(degree=2)
-x_poly = poly.fit_transform(x)
-
-# Fit the model
-model = LinearRegression()
-model.fit(x_poly, y)
-
-# Generate predictions
-y_pred = model.predict(x_poly)
-
-# Plot the original data and the polynomial fit
-plt.scatter(x, y, color='blue', label='Data')
-plt.plot(x, y_pred, color='red', label='Polynomial Fit (degree=2)')
-plt.xlabel('Predictor x')
-plt.ylabel('Outcome y')
-plt.title('Polynomial Regression: Capturing Nonlinear Relationships')
-plt.legend()
-plt.show()
-```
-
-### Diagnostics and Residual Analysis
-
-Even after fitting your model, you’re not done yet. Why? Because no matter how well your model seems to perform on the surface, it’s crucial to ensure it meets key assumptions and isn’t being distorted by hidden problems like outliers, nonlinearity, or multicollinearity. This is where diagnostics and residual analysis come in—helping you validate the reliability and accuracy of your model before you can confidently use it for predictions or conclusions.
-
-##### Why Residual Analysis?
-
-Residuals—the differences between observed and predicted values—are like a magnifying glass for your model’s performance. If your model is well-specified, the residuals should behave randomly, showing no systematic patterns. This randomness indicates that your model has effectively captured all the key relationships in the data and left only the random noise.
-
-Here’s why this matters:
-
-- **Model Accuracy**: Patterns in the residuals suggest that there’s still some systematic variation in the data that your model is missing. For instance, if your residuals form a curve, it could mean that your model failed to capture a nonlinear relationship.
-- **Model Validity**: A well-behaved residual plot (one with no discernible patterns) gives you confidence that your model’s predictions are accurate and that it adheres to the linearity assumption—a key requirement for valid linear regression results.
-
-**Common Issues to Look For in Residual Plots**:
-
-- **Patterns**: If you see curves, waves, or clusters in your residuals, it’s a red flag that you may need to include additional terms, like interactions or polynomial terms, to better capture the relationship.
-- **Heteroscedasticity**: If the spread of residuals increases or decreases as the predicted values change, it indicates heteroscedasticity, where the error variance isn’t constant. This violates a core assumption of linear regression and can lead to inefficient and biased estimates.
-- **Outliers**: Residual plots can also highlight outliers—points that deviate substantially from the predicted values. Outliers can distort your model’s coefficients and lead to misleading interpretations.
-
-##### Why Care About Outliers and Influential Points?
-
-Not all data points have equal influence on your model. Some points—due to their unique values—can exert an outsized effect, distorting your model’s coefficients and predictions. These points are called **influential points**, and it’s essential to identify them and determine whether they represent genuine data or noise.
-
-**Why Is This Important?**
-
-- **Leverage and Cook’s Distance**: Leverage measures how much a data point’s value for the predictors is unusual, while Cook’s distance assesses how much the model’s predictions would change if that point were removed. High leverage points or those with large Cook’s distance values can disproportionately affect your model, so you need to decide whether to keep or address them.
-    
-- **Model Robustness**: Ignoring influential points could lead to biased models that are overly sensitive to a few unusual cases. Identifying these points lets you make informed decisions—like transforming variables or adding robust regression techniques to mitigate their influence.
-    
-
-##### Improving the Model
-
-Even after diagnostics, your model might still need tweaks to improve accuracy and generalizability. 
-
-- **Adding Complexity Where Needed**: If diagnostics reveal that your model is missing relationships (e.g., nonlinear trends), you may need to add interaction terms, polynomial terms, or transform variables to capture these patterns more effectively.
-- **Ensuring Generalizability**: The goal isn’t just to fit the current data well—it’s to ensure that the model performs equally well on new, unseen data. Addressing issues found during diagnostics helps prevent overfitting (where your model is too closely tailored to the training data and performs poorly on new data).
-- **Switching Models if Necessary**: If diagnostics suggest that your data doesn’t meet linear regression assumptions, it may be time to consider alternative models like generalized linear models (GLM), decision trees, or regularization methods like Ridge or Lasso regression.
