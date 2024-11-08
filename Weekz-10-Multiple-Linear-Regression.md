@@ -1,4 +1,4 @@
-# ~~Normal Distributions~~ Regression now gettin' jiggy wit it
+# ~~Normal Distributions~~ Now REGRESSION'S gettin' jiggy wit it
 
 **Tutorial/Homework: Topics**
 
