@@ -25,6 +25,14 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 2. [The Reproducibility Crisis](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#The-Reproducibility-Crisis)
 
 
+**Out of Scope**
+
+1. Material covered in future weeks
+2. Anything not substantively addressed above...
+3. Simulation versus theoretical hypothesis testing frameworks, z-tests and t-tests, parametric versus nonparametric hypothesis testing frameworks, other tests such as Fisher Exam or Chi-squared or F-tests, etc...
+4. Well, these above are indeed **out of scope** for the the STA130 **final exam** but it looks like they're going to be DEFINITELY *NOT out of scope* for the *course project**...
+
+
 ## Tutorial/Homework: Topics
 
 
