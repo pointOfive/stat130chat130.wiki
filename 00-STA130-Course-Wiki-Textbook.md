@@ -232,21 +232,21 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 **Tutorial/Homework: Topics**
 
-1. [Multiple Linear Regression](Weekz-10-Multiple-Linear-Regression#Multiple-Linear-Regression)
-    1. [Interactions](Weekz-10-Multiple-Linear-Regression#Interactions)
-    2. [Categoricals](Weekz-10-Multiple-Linear-Regression#Categoricals)
-2. [Model Fitting](Weekz-10-Multiple-Linear-Regression#Interactions)
-    1. [Evidence-based Model Building](Weekz-10-Multiple-Linear-Regression#evidence-based-model-building)
-    2. [Performance-based Model Building](Weekz-10-Multiple-Linear-Regression#performance-based-model-building)
-    3. [Complexity, Multicollinearity, and Generalizability](Weekz-10-Multiple-Linear-Regression#complexity-multicollinearity-and-generalizability)
+1. [Multiple Linear Regression](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#multiple-linear-regression)
+    1. [Interactions](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#interactions)
+    2. [Categoricals](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#categoricals)
+2. [Model Fitting](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#model-fitting)
+    1. [Evidence-based Model Building](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#evidence-based-model-building)
+    2. [Performance-based Model Building](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#performance-based-model-building)
+    3. [Complexity, Multicollinearity, and Generalizability](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#complexity-multicollinearity-and-generalizability)
 
 **Tutorial/Homework/Lecture Extensions**
 
 These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
-1. [Logistic Regression](Weekz-10-Multiple-Linear-Regression#logistic-regression)
-    1. [Categorical to Binary Cat2Bin Variables](Weekz-10-Multiple-Linear-Regression#Categorical-to-Binary-Cat2Bin-Variables)
-1. [And Beyond](Weekz-10-Multiple-Linear-Regression#and-beyond)
+1. [Logistic Regression](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#logistic-regression)
+    1. [Categorical to Binary Cat2Bin Variables](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#categorical-to-binary-cat2bin-variables)
+1. [And Beyond](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#and-beyond)
 
 **Lecture: New Topics**
 
