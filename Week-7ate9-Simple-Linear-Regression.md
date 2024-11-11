@@ -11,9 +11,9 @@
 **TUT/HW Topics**
 
 1. [_import statsmodels.formula.api as smf_](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#statsmodels)
-2. [_smf.ols_](week-7ate9-Simple-Linear-Regression#smf-ols])
-    1. ["R-style" formulas I](week-7ate9-Simple-Linear-Regression#r-style-formulas-i])
-    2. ["quoting" non-standard columns](week-7ate9-Simple-Linear-Regression#quoting])
+2. [_smf.ols_](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#smfols)
+    1. ["R-style" formulas I](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#r-style-formulas-i)
+    2. ["quoting" non-standard columns](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#quoting)
 3. [_smf.ols("y~x", data=df).fit()_ and _.params_](week-7ate9-Simple-Linear-Regression#fitting-models) $\hat \beta_k$ versus $\beta_k$
     1. [_.fittedvalues_](week-7ate9-Simple-Linear-Regression#fittedvalues)
     2. [_.rsquared_ "variation proportion explained"](week-7ate9-Simple-Linear-Regression#rsquared-variation-proportion-explained)
