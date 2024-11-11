@@ -14,27 +14,27 @@ This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/
 
 **Tutorial/Homework: Topics**
 
-1. importing libraries... like [_pandas_](week-01-Data-Summarization#import)
-2. loading data... with [_pd.read_csv()_](week-01-Data-Summarization#read_csv)
-3. counting missing values... with [_df.isna().sum()_](week-01-Data-Summarization#Missingness-I)
-4. observations (rows) and variables (columns)... [_df.shape_](week-01-Data-Summarization#Variables-and-Observations) and [_df.columns_](week-01-Data-Summarization#Variables-and-Observations)
-5. numeric versus non-numeric... [_df.describe()_](week-01-Data-Summarization#Types-I) and [_df.value_counts()_](week-01-Data-Summarization#Types-I)
-6. removing missing data... with [_df.dropna()_](week-01-Data-Summarization#Missingness-II) and [_del df['col']_](week-01-Data-Summarization#Missingness-II)
-7. grouping and aggregation.... with [_df.groupby("col1")["col2"].describe()_](week-01-Data-Summarization#Grouping-and-Aggregation)
+1. importing libraries... like [_pandas_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#import)
+2. loading data... with [_pd.read_csv()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#read_csv)
+3. counting missing values... with [_df.isna().sum()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Missingness-I)
+4. observations (rows) and variables (columns)... [_df.shape_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Variables-and-Observations) and [_df.columns_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Variables-and-Observations)
+5. numeric versus non-numeric... [_df.describe()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Types-I) and [_df.value_counts()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Types-I)
+6. removing missing data... with [_df.dropna()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Missingness-II) and [_del df['col']_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Missingness-II)
+7. grouping and aggregation.... with [_df.groupby("col1")["col2"].describe()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Grouping-and-Aggregation)
 
 **Tutorial/Homework: Lecture Extensions**
 
 > Topic numbers below correspond to extensions of topic items above.
 
-2\. [function/method arguments](week-01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
-3\. [boolean values and coercion](week-01-Data-Summarization#Boolean-Values-and-Coercion)\
-4\. _ i. [_.dtypes_ and _.astype()_](week-01-Data-Summarization#pandas-column-data-types)\
-___ ii. [statistic calculation functions](week-01-Data-Summarization#some-statistics-calculations) 
+2\. [function/method arguments](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#functionmethod-arguments) (like `encoding`, `dropna`, `inplace`, and return vs side-effect)\
+3\. [boolean values and coercion](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#Boolean-Values-and-Coercion)\
+4\. _ i. [_.dtypes_ and _.astype()_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#pandas-column-data-types)\
+___ ii. [statistic calculation functions](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#some-statistics-calculations) 
 
 **Lecture: New Topics**
 
-1. [sorting and (0-based) indexing](week-01-Data-Summarization#sorting-and-iloc-indexing)
-2. [subsetting via conditionals and boolean selection](week-01-Data-Summarization#logical-conditionals-boolean-selectionsubsetting-and-loc-indexing-v2)
+1. [sorting and (0-based) indexing](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#sorting-and-iloc-indexing)
+2. [subsetting via conditionals and boolean selection](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#logical-conditionals-boolean-selectionsubsetting-and-loc-indexing-v2)
 
 **Out of Scope**
 
