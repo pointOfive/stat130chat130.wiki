@@ -25,8 +25,10 @@
 
 1. Material covered in future weeks
 2. Anything not substantively addressed above...
-3. ...such as the **Central Limit Theorem (CLT)**, **Law of Large Numbers (LLN)**, and theoretical "x-bar plus/minus about 2 standard errors" confidence intervals (based on the so-called "pivot" form)
-4. ... the alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
+	1. **Central Limit Theorem (CLT)**
+	2. **Law of Large Numbers (LLN)**
+	3. Theoretical "x-bar ($\bar{x}$) $\pm$ about 2 standard errors" confidence intervals (based on the so-called "pivot" form)
+3. Alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
 
 
 
