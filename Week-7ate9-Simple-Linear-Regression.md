@@ -10,7 +10,7 @@
 
 **TUT/HW Topics**
 
-1. [_import statsmodels.formula.api as smf_](week-7ate9-Simple-Linear-Regression#statsmodel)
+1. [_import statsmodels.formula.api as smf_](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#statsmodels)
 2. [_smf.ols_](week-7ate9-Simple-Linear-Regression#smf-ols])
     1. ["R-style" formulas I](week-7ate9-Simple-Linear-Regression#r-style-formulas-i])
     2. ["quoting" non-standard columns](week-7ate9-Simple-Linear-Regression#quoting])
