@@ -2,33 +2,32 @@
 
 **Tutorial/Homework: Topic**
 
-1. [Simulation](week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
-2. [Sampling Distribution of the Sample Mean](week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
-3. [Standard Deviation versus Standard Error](week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
-4. [How n Drives Standard Error](week-04-Bootstrapping#How-n-drives-Standard-Error)
+1. [Simulation](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
+2. [Sampling Distribution of the Sample Mean](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#VariabilityUncertainty-of-the-Sample-Mean)
+3. [Standard Deviation versus Standard Error](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Standard-Deviation-versus-Standard-Error)
+4. [How n Drives Standard Error](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#how-n-drives-standard-error)
 
 **Tutorial/Homework: Lecture Extensions**
 
-1. [Independent Sampling](week-04-Bootstrapping#Independent-Samples) functions like `df.sample([n=n/frac=1], replace=False)`
-    1. [Are Sampling Distributions Skewed?](week-04-Bootstrapping#Are-Sampling-Distributions-Skewed)
-    2. [Bootstrapping](week-04-Bootstrapping#bootstrapping)
-    3. [Not Bootstrapping](week-04-Bootstrapping#not-bootstrapping)
+1. [Independent Sampling](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Independent-Samples) functions like `df.sample([n=n/frac=1], replace=False)`
+    1. [Are Sampling Distributions Skewed?](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Are-Sampling-Distributions-Skewed)
+    2. [Bootstrapping](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#bootstrapping)
+    3. [Not Bootstrapping](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#not-bootstrapping)
 
 **Lecture: New Topics**
 
-1. [Confidence Intervals](week-04-Bootstrapping#Confidence-Intervals)
-2. [Bootstrapped Confidence Intervals](week-04-Bootstrapping#Bootstrapped-Confidence-Intervals)
-3. ["Double" _for_ loops](week-04-Bootstrapping#double-for-loops)
-    1. [Proving Bootstrapped Confidence Intervals using Simulation](week-04-Bootstrapping#Proving-Bootstrapping)
+1. [Confidence Intervals](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Confidence-Intervals)
+2. [Bootstrapped Confidence Intervals](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Bootstrapped-Confidence-Intervals)
+3. ["Double" _for_ loops](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#double-for-loops)
+    1. [Proving Bootstrapped Confidence Intervals using Simulation](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Proving-Bootstrapping)
 
 **Out of Scope**
 
 1. Material covered in future weeks
 2. Anything not substantively addressed above...
-	1. **Central Limit Theorem (CLT)**
-	2. **Law of Large Numbers (LLN)**
-	3. Theoretical "x-bar ($\bar{x}$) $\pm$ about 2 standard errors" confidence intervals (based on the so-called "pivot" form)
-3. Alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
+3. ...such as the **Central Limit Theorem (CLT)**, **Law of Large Numbers (LLN)**, and theoretical "x-bar plus/minus about 2 standard errors" confidence intervals (based on the so-called "pivot" form)
+4. ... the alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
+
 
 
 ## Tutorial/Homework: Topic
