@@ -28,6 +28,14 @@
 1. [_from scipy import stats_, _stats.multinomial_, and probability](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#scipystats) (and `np.random.choice`)
     1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#conditional-probability-and-independence)
 
+**Out of Scope**
+
+1. Material covered in future weeks
+2. Anything not substantively addressed above...
+3. ...such as modular code design (with `def` based functions or `classes`)
+4. ...such as dictionary iteration (which has been removed from the above material)
+5. ...such as text manipulation with `.apply(lambda x: ...)`, `.replace()`, `re` (which are introduced but are generally out of scope for STA130)
+
 
 ## Tutorial/Homework: Topics
 
