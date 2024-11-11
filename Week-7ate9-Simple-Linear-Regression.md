@@ -14,18 +14,18 @@
 2. [_smf.ols_](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#smfols)
     1. ["R-style" formulas I](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#r-style-formulas-i)
     2. ["quoting" non-standard columns](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#quoting)
-3. [_smf.ols("y~x", data=df).fit()_ and _.params_](week-7ate9-Simple-Linear-Regression#fitting-models) $\hat \beta_k$ versus $\beta_k$
-    1. [_.fittedvalues_](week-7ate9-Simple-Linear-Regression#fittedvalues)
-    2. [_.rsquared_ "variation proportion explained"](week-7ate9-Simple-Linear-Regression#rsquared-variation-proportion-explained)
-    3. [_.resid_ residuals and assumption diagnostics](week-7ate9-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
-4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_ for Testing "On Average" Linear Association](week-7ate9-Simple-Linear-Regression#testing-on-average-linear-association)
+3. [_smf.ols("y~x", data=df).fit()_ and _.params_](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#fitting-models) $\hat \beta_k$ versus $\beta_k$
+    1. [_.fittedvalues_](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#fittedvalues)
+    2. [_.rsquared_ "variation proportion explained"](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#rsquared-variation-proportion-explained)
+    3. [_.resid_ residuals and assumption diagnostics](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#resid-residuals-and-assumption-diagnostics)
+4. [_smf.ols("y~x", data=df).fit().summary()_ and _.tables[1]_ for Testing "On Average" Linear Association](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#testing-on-average-linear-association)
 
 **LEC 2 New Topics / Extensions**
 
-1. [Two(2) unpaired samples group comparisons](week-7ate9-Simple-Linear-Regression#two2-unpaired-samples-group-comparisons)
-2. [Two(2) unpaired sample permutation tests](week-7ate9-Simple-Linear-Regression#two2-unpaired-sample-permutation-tests)
-3. [Two(2) unpaired sample bootstrapping](week-7ate9-Simple-Linear-Regression#two2-unpaired-sample-bootstrapping)
-4. [Indicator variables and contrasts linear regression](week-7ate9-Simple-Linear-Regression#indicator-variables-and-contrasts-linear-regression)
+1. [Two(2) unpaired samples group comparisons](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#two2-unpaired-samples-group-comparisons)
+2. [Two(2) unpaired sample permutation tests](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#two2-unpaired-sample-permutation-tests)
+3. [Two(2) unpaired sample bootstrapping](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#two2-unpaired-sample-bootstrapping)
+4. [Indicator variables and contrasts linear regression](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#indicator-variables-and-contrasts-linear-regression)
 
 **Out of scope:**
 
