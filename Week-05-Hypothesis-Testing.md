@@ -24,7 +24,6 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 1. [Type I and Type II Errors](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#Type-I-and-Type-II-errors)
 2. [The Reproducibility Crisis](https://github.com/pointOfive/stat130chat130/wiki/week-05-Hypothesis-Testing#The-Reproducibility-Crisis)
 
-
 **Out of Scope**
 
 1. Material covered in future weeks
