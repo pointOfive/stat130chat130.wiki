@@ -29,7 +29,6 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 3. ...the deep mathematical details condition numbers, variance inflation factors, K-Folds Cross-Validation...
 4. ...the actual deep details of log odds, link functions, generalized linear models...
 
-
 ## Tutorial/Homework: Topics
 
 ### Multiple Linear Regression
