@@ -2,11 +2,11 @@
 
 **LEC 1 New Topics**
 
-1. [Correlation Association (IS NOT Causation)](week-7ate9-Simple-Linear-Regression#Correlation-Association-IS-NOT-Causation)
-    1. [DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association](week-7ate9-Simple-Linear-Regression#DO-NOT-USE-Correlation-to-Measure-ANYTHING-EXCEPT-Straight-Line-Linear-Association)
-    2. [Correlation is just for Y = mx + b](week-7ate9-Simple-Linear-Regression#Correlation-is-just-for-y--mx--b)
-2. [Simple Linear Regression is Just a Normal Distribution](week-7ate9-Simple-Linear-Regression#Simple-Linear-Regression-is-Just-a-Normal-Distribution)
-    1. [Terminology: predictor, outcome, intercept and slope coefficients, and error terms](week-7ate9-Simple-Linear-Regression#Terminology-predictor-outcome-intercept-and-slope-coefficients-and-error-terms)
+1. [Correlation Association (IS NOT Causation)](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#Correlation-Association-IS-NOT-Causation)
+    1. [DO NOT USE Correlation to Measure ANYTHING EXCEPT "Straight Line" Linear Association](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#DO-NOT-USE-Correlation-to-Measure-ANYTHING-EXCEPT-Straight-Line-Linear-Association)
+    2. [Correlation is just for Y = mx + b](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#Correlation-is-just-for-y--mx--b)
+2. [Simple Linear Regression is Just a Normal Distribution](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#Simple-Linear-Regression-is-Just-a-Normal-Distribution)
+    1. [Terminology: predictor, outcome, intercept and slope coefficients, and error terms](https://github.com/pointOfive/stat130chat130/wiki/week-7ate9-Simple-Linear-Regression#Terminology-predictor-outcome-intercept-and-slope-coefficients-and-error-terms)
 
 **TUT/HW Topics**
 
