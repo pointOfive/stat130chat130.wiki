@@ -1,32 +1,32 @@
 # Chance is simple and Chat MAKES things simple
 
-**Tutorial/Homework: Topics**
+**Tutorial/Homework: Topic**
 
-1. python object types... [_tuple_](week-02-Coding#Types), [_list_](week-02-Coding#types), [_dict_](week-02-Coding#Types)
-2. another key data type... [_np.array_](week-02-Coding#np-array) (and `np.random.choice`)
-3. for loops... [_for i in range(n):_](week-02-Coding#for-loops)
-    1. [_print()_](week-02-Coding#for-loops)
-    2. [_for x in some_list:_](week-02-Coding#More-for-Loops)
-    3. [_for i,x in enumerate(some_list):_](week-02-Coding#More-for-Loops)
+1. python object types... [_tuple_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#types), [_list_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#types), [_dict_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#types)
+2. another key data type... [_np.array_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#nparary) (and `np.random.choice`)
+3. for loops... [_for i in range(n):_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#for-loops)
+    1. [_print()_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#for-loops)
+    2. [_for x in some_list:_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-for-loops)
+    3. [_for i,x in enumerate(some_list):_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-for-loops)
     4. ~`for key,val in dictionary.items()` and `dictionary.keys()` and `dictionary.values()`~
-4. logical flow control... [_if_](week-02-Coding#Logical-Flow-Control), [_elif_](week-02-Coding#Logical-Flow-Control), [_else_](week-02-Coding#Logical-Flow-Control)
-    1. ~[_try-except_ blocks](week-02-Coding#Logical-Flow-Control)~
+4. logical flow control... [_if_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#logical-flow-control), [_elif_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#logical-flow-control), [_else_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#logical-flow-control)
+    1. ~[_try-except_ blocks](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#logical-flow-control)~
 
 **Tutorial/Homework: Lecture Extensions**
 
-1. more object types... [_type()_](week-02-Coding#more-types) 
-    1. [more indexing for "lists"](week-02-Coding#more-indexing)
-    2. [more _np.array_ with _.dtype_](week-02-Coding#more-nparray) 
-    3. [more "list" behavior with _str_ and _.split()_](week-02-Coding#more-list-behavior-with-str-and-split)
+1. more object types... [_type()_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-types) 
+    1. [more indexing for "lists"](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-indexing)
+    2. [more _np.array_ with _.dtype_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-nparray) 
+    3. [more "list" behavior with _str_ and _.split()_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-list-behavior-with-str-and-split)
         1. ~text manipulation with `.apply(lambda x: ...)`, `.replace()`, and `re`~
-    4. [operator overloading](week-02-Coding#operator-overloading)
-2. [What are _pandas DataFrame objects_?](week-02-Coding#what-are-pddataframe-objects)
-3. [_for word_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding/week-02-Coding#More-for-Loops) _in_ [_sentence.split():_](week-02-Coding#more-list-behavior-with-str-and-split)
+    4. [operator overloading](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#operator-overloading)
+2. [What are _pandas DataFrame objects_?](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#what-are-pddataframe-objects)
+3. [_for word_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding/week-02-Coding#More-for-Loops) _in_ [_sentence.split():_](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#more-list-behavior-with-str-and-split)
 
 **Lecture: New Topics**
 
-1. [_from scipy import stats_, _stats.multinomial_, and probability](week-02-Coding#scipystats) (and `np.random.choice`)
-    1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](week-02-Coding#conditional-probability-and-independence)
+1. [_from scipy import stats_, _stats.multinomial_, and probability](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#scipystats) (and `np.random.choice`)
+    1. [conditional probability Pr(A|B) and independence Pr(A|B)=Pr(A)](https://github.com/pointOfive/stat130chat130/wiki/Week-02-Coding-and-Probability#conditional-probability-and-independence)
 
 
 ## Tutorial/Homework: Topics
