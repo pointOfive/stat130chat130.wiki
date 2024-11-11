@@ -31,7 +31,6 @@
 3. Alternative sampling function `np.random.choice(list_of_options, p, replace=True)` which will be introduced for different purposes later
 
 
-
 ## Tutorial/Homework: Topic
 
 ### Simulation
