@@ -2,14 +2,14 @@
 
 **Tutorial/Homework: Topics**
 
-1. [More Precise Data Types (As Opposed to Object Types)](week-03-Data-Visualization#continuous-discrete-nominal-and-ordinal-categorical-and-binary): continuous, discrete, nominal and ordinal categorical, and binary
-2. [Bar Plots and Modes](week-03-Data-Visualization#Bar-plots-and-modes)
-3. [Histograms](week-03-Data-Visualization#Histograms)
-4. [Box Plots, Range, IQR, and Outliers](week-03-Data-Visualization#Box-plots-and-spread)
-5. [Skew and Multimodality](week-03-Data-Visualization#skew-and-multimodality)
-    1. [Mean versus Median](week-03-Data-Visualization#skew-and-multimodality)
-    2. [Normality and Standard Deviations](week-03-Data-Visualization#normal-distributions)
-    3. [Characteristics of a Normal Distribution](week-03-Data-Visualization#characteristics-of-a-Normal-Distribution)
+1. [More Precise Data Types (As Opposed to Object Types)](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#continuous-discrete-nominal-and-ordinal-categorical-and-binary): continuous, discrete, nominal and ordinal categorical, and binary
+2. [Bar Plots and Modes](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#Bar-plots-and-modes)
+3. [Histograms](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#Histograms)
+4. [Box Plots, Range, IQR, and Outliers](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#Box-plots-and-spread)
+5. [Skew and Multimodality](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#skew-and-multimodality)
+    1. [Mean versus Median](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#skew-and-multimodality)
+    2. [Normality and Standard Deviations](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#normal-distributions)
+    3. [Characteristics of a Normal Distribution](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#characteristics-of-a-Normal-Distribution)
 
 **Tutorial/Homework: Lecture Extensions**
 
@@ -17,20 +17,20 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 > Topic numbers below correspond to extensions of topic items above.
 
-2\. [Plotting: Plotly, Seaborn, Matplotlib, Pandas, and other visualization tools.](week-03-Data-Visualization#modern-plotting)\
-___ i. [Legends, annotations, figure panels, etc.](week-03-Data-Visualization#legends-annotations-figure-panels-etc)\
-3\. [Kernel Density Estimation using Violin Plots](week-03-Data-Visualization#smoothed-histograms)\
-5\. [Log Transformations](week-03-Data-Visualization#log-transformations)
+2\. [Plotting: Plotly, Seaborn, Matplotlib, Pandas, and other visualization tools.](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#modern-plotting)\
+___ i. [Legends, annotations, figure panels, etc.](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#legends-annotations-figure-panels-etc)\
+3\. [Kernel Density Estimation using Violin Plots](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#smoothed-histograms)\
+5\. [Log Transformations](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#log-transformations)
 
 **Lecture: New Topics**
 
 This section introduces new concepts that are not covered in the tutorial/homework topics.
 
-1. [Populations](week-03-Data-Visualization#Populations) _from scipy import stats_ 
+1. [Populations](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#populations-and-distributions) _from scipy import stats_ 
 	1. `stats.multinomial` and `np.random.choice()` 
 	2. `stats.norm`, `stats.gamma`, and `stats.poisson`
-2. [Samples](week-03-Data-Visualization#Sampling) versus populations (distributions)
-3. [Statistical Inference](week-03-Data-Visualization#Statistics-Estimate-Parameters)
+2. [Samples](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#Sampling) versus populations (distributions)
+3. [Statistical Inference](https://github.com/pointOfive/stat130chat130/wiki/week-03-Data-Visualization#Statistics-Estimate-Parameters)
 
 **Out of Scope**
 
