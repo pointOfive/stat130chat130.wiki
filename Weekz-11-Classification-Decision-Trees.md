@@ -15,6 +15,7 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 1. [Model Fitting: Decision Trees Construction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#model-fitting-decision-trees-construction) 
 
 
+
 3. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
 
 4. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
