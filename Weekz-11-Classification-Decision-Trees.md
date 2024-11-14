@@ -2,9 +2,9 @@
 
 **Tutorial/Homework: Topics**
 
-1. [Classification Decision Trees](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#classification-decision-trees)
-    1. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#classification-versus-regression) 
-2. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-scikit-learn-versus-statsmodels)
+1. [Classification Decision Trees](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-decision-trees)
+    1. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-versus-regression) 
+2. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#scikit-learn-versus-statsmodels)
 3. [Confusion Matrices](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#confusion-matrices)
 4. [In Sample versus Out of Sample](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#in-sample-versus-out-of-sample)
 
@@ -12,7 +12,7 @@
 
 These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
-1. [Model Fitting: Decision Trees Construction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#model-fitting-decision-trees-construction) 
+1. [Model Fitting: Decision Trees Construction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-fitting-decision-trees-construction) 
 2. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
 3. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
 
