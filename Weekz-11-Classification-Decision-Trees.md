@@ -17,7 +17,6 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 
 3. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
-
 4. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
 
 **Lecture: New Topics**
