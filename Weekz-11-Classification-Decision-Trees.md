@@ -3,21 +3,18 @@
 **Tutorial/Homework: Topics**
 
 1. [Classification Decision Trees](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#classification-decision-trees)
-2. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#classification-versus-regression) 
-3. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-scikit-learn-versus-statsmodels)
-4. [Confusion Matrices](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#confusion-matrices)
-5. [In Sample versus Out of Sample](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#in-sample-versus-out-of-sample)
+    1. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#classification-versus-regression) 
+2. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-scikit-learn-versus-statsmodels)
+3. [Confusion Matrices](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#confusion-matrices)
+4. [In Sample versus Out of Sample](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#in-sample-versus-out-of-sample)
 
 **Tutorial/Homework/Lecture Extensions**
 
 These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
 1. [Model Fitting: Decision Trees Construction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-decision-trees#model-fitting-decision-trees-construction) 
-
-
-
-3. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
-4. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
+2. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
+3. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
 
 **Lecture: New Topics**
 
@@ -45,7 +42,7 @@ In the first, "It's mine / I don't want it" example below, the first level of th
 |-|
 |![](https://images.datacamp.com/image/upload/v1677504957/decision_tree_for_heart_attack_prevention_2140bd762d.png)|
 
-### Classification versus Regression
+#### Classification versus Regression
 
 The **outcomes** predicted by **Decision Trees** can be **numeric** or **categorical**. 
 
