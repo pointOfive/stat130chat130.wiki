@@ -6,6 +6,8 @@
     1. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-versus-regression) 
 2. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#scikit-learn-versus-statsmodels)
 3. [Confusion Matrices](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#confusion-matrices)
+    1. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
+
 4. [In Sample versus Out of Sample](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#in-sample-versus-out-of-sample)
 
 **Tutorial/Homework/Lecture Extensions**
@@ -14,7 +16,6 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 1. [Model Fitting: Decision Trees Construction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-fitting-decision-trees-construction) 
 2. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
-3. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
 
 **Lecture: New Topics**
 
@@ -153,6 +154,27 @@ the consideration of which is known as a **confusion matrix**.
 | Actually "Positive" | **False** *Negative* (FN) | **True** *Positive* (TP)  |
 
 
+#### Metrics
+
+There are a [great variety](https://en.wikipedia.org/wiki/Sensitivity_and_specificity) of so-called **metrics** by which the **confusion matrix** may be examined. The following are the "most common **metrics**" that students will initially come across. But certainly the many different **metrics** even beyond these each have their own particular use-cases and purposes depending on the specific contexts at play. 
+
+1. **Accuracy** measures the proportion of true results (both true positives and true negatives) in the population.
+
+$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$
+    
+2. **Sensitivity** measures the proportion of actual positives that are correctly identified.
+
+$$\text{Sensitivity} = \frac{TP}{TP + FN}$$
+
+3. **Specificity** measures the proportion of actual negatives that are correctly identified.
+
+$$\text{Specificity} = \frac{TN}{TN + FP}$$
+
+4. **Precision** measures the proportion of positive identifications that were actually correct.
+
+$$\text{Precision} = \frac{TP}{TP + FP}$$
+
+
 ### In Sample Versus Out of Sample
 
 Obviously we'd prefer for most predictions made by a model to be **True** rather than **False** with respect to the **confusion matrix** of the previous section. But here we have a second question to ask. Namely, for what data do we *REALLY* care about the predictions being **True** rather than **False**? And the answer is: we really only care about predictions for *new data since we don't need predictions for the data we already have.* This consideration was [discussed previously last week](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#performance-based-model-building) and is concerned with the notion of "in sample" versus "out of sample" **model performance**. Respectively, this refers to *data used to fit the model* (which we'd expect the model to be able to predict fairly well since it's already "seen" this data) and *new data not used to fit the model* (which present a much more interesting prediction proposition for the model since "it's being asked make predictions for new data it hasn't seen before").  
@@ -248,4 +270,4 @@ The section up above *scikit-learn* versus *statsmodels*
 
 Last week contrasted [Evidence-based Model Building](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#evidence-based-model-building) with [Performance-based Model Building](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#performance-based-model-building) and therefore arrived at an initial introduction to the topics of [Complexity, Multicollinearity, and Generalizability](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#complexity-multicollinearity-and-generalizability). We'll now return to illustrating and considering these concepts through the specific example of **Classification Decision Trees**. This allows us to concretely examine the perspective of **Machine Learning** which views **predictive performance** through the lens of **Model Complexity**. 
  
-### Metrics
+
