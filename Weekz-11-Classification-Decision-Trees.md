@@ -5,6 +5,7 @@
 1. [Classification Decision Trees](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-decision-trees)
     1. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-versus-regression) 
 2. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#scikit-learn-versus-statsmodels)
+    1. [Feature Importances](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#feature-importances)
 3. [Confusion Matrices](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#confusion-matrices)
     1. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
 
@@ -38,12 +39,18 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 ### Classification Decision Trees
 
-**Decision Trees** predict the value of an **outcome** based on the sequential application of **rules** based on **predictor variables**.
+**Decision Trees** predict the value of an **outcome** based on the sequential application of **rules** relative specific **predictor variables**.
 In the first, "It's mine / I don't want it" example below, the first level of the **Tree** is a **predictor variable**, the second level is the **rule**, and the final level is the **outcome prediction**. This particular "cat example" **Decision Tree** intends to represent a humorous infinite loop so it's a bit ill-defined as far as **outcome predictions** and **predictor variables** are concerned, but it conveys the basic idea of a **Decision Tree**. A *more true* example of **Decision Tree** is provided after the first example. 
 
 |![](https://i.pinimg.com/736x/59/5e/fe/595efe7ce27a4572c682846366d17a16.jpg)|
 |-|
 |![](https://images.datacamp.com/image/upload/v1677504957/decision_tree_for_heart_attack_prevention_2140bd762d.png)|
+
+The **predictor variables** in the **Decision Tree** above are "Age", "Weight", and "Smoking" status.
+And the **decision rules** are choices based on each of these, with the **decision rules** attached to "Weight" and "Smoking"
+occurring *after* the **decision rules** associated with "Age" (and therefore representing an **interaction** in the same manner as previously encountered in **Multiple Linear Regression**).
+While it may at first seem strange, it would be possible to repeatedly re-use the same **predictor variables** with different **decision rules** in the same **Decision Tree**. This can actually be quickly seen by the fact that, unlike the example above which has *three* possible outcomes for the **decision rule** associated "Age", *most* **Decision Tree** are actually so-called **Binary Decision Trees** which means each **node** has only a "left" and "right" **decision rule**. So if the "cancer risk" **Decision Tree** above were to be re-expressed as a **Binary Decision Trees** the first **decision rule** would only be `>30` or not which would point "left" to the same "Age" variable which would then split on `<18` where the `18-30` would point to the "right" to "Low Risk" and the "left" decision would then point to the currently existing **decision rule** for "Weight".
+
 
 #### Classification versus Regression
 
@@ -117,6 +124,7 @@ So what the **Machine Learning** framework provides beyond the **classical stati
 ```python
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 import matplotlib.pyplot as plt
+import numpy as np
 
 # Make Benign 0 and Malignant 1
 # JUST RUN THIS ONCE!!
@@ -138,6 +146,35 @@ plot_tree(clf, feature_names=cancer_data.feature_names.tolist(),
           filled=True, rounded=True)
 plt.title("Decision Tree (Depth = "+str(Model_Complexity_Tuning_Parameter)+")")
 plt.show()
+```
+
+#### Feature Importances
+
+Unlike with **linear models** which have some interpretable mathematical expression which determines predictions,
+predictions from **Decision Trees** require the traversal down a **tree** based on a number of **decision rules** 
+made at each **node** of the **tree**. Another difference is that there are no **coefficient parameters** 
+which indicate the nature of the relationship between the **outcome** and **predictor variables**. Instead, 
+in a **Decision Trees** it's the **decision rules** encountered at each **node** in the traversal down a **tree**
+which capture the nature of the relationship between the **outcome** and **predictor variables**. 
+
+Interestingly, the way predictions are made in **Decision Trees** actually offers an additional opportunity to understand the relationship of the **outcome** and **predictor variables** in a manner that does not immediately come to mind when considering the **linear prediction form** of a **linear model**. Besides just "reading down the tree" to understand how the **outcome** is driven by **predictor variables**, since each **decision rule** in the **tree** "explains" (in some manner) some amount of the **outcomes** in the data, we can determine the proportion of the explanation of the **outcomes** in the data that should be attributable to each **predictor variables** (since each **decision rule** is attached to a single **predictor variable**). 
+
+```python
+import plotly.express as px
+
+feature_importance_df = pd.DataFrame({
+    'Feature': cancer_data.feature_names.tolist(),
+    'Importance': clf.feature_importances_
+}).sort_values(by='Importance', ascending=False).reset_index()
+
+fig = px.bar(feature_importance_df[:15], y='Feature', x='Importance', 
+             title='Feature Importance')
+fig.show()
+
+# #https://stackoverflow.com/questions/52771328/plotly-chart-not-showing-in-jupyter-notebook
+# import plotly.offline as pyo
+# # Set notebook mode to work in offline
+# pyo.init_notebook_mode()
 ```
 
 ### Confusion Matrices
