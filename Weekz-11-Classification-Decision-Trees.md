@@ -175,6 +175,20 @@ $$\text{Specificity} = \frac{TN}{TN + FP}$$
 $$\text{Precision} = \frac{TP}{TP + FP}$$
 
 
+> You have already seen in the link above how many different **metrics** there are. 
+> This is because of how many different applications are interested in **classification**
+> and then results from the nature of the differences in the objectives and priorities of these different domains.
+> It's worse than that though as there are many *synonyms* and highly related *terminologies*.  
+> For example, **Sensitivity** is also called **Recall**, and there is something call the **ROC curve** which usually visualizes **Sensitivity** versus **Specificity**, but there is also the alternative **Recall-Precision** curve visualizes
+which **Sensitivity** (i.e., **Recall**) versus **Specificity**.  And **Sensitivity** and **Recall** are also called the
+> **True Positive Rate** whereas **Specificity** is called the **True Negative Rate**. 
+> The **False Positive Rate** is 1-**True Negative Rate** (or 1- **Specificity**)
+> and the **False Negative Rate** 1-**True Positive Rate** (or 1- **Sensitivity** or (or 1- **Recall**)).
+> The **False Positive Rate** is also the same concept as **Type I** error $\alpha$ in **hypothesis testing**
+> while the **False Negative Rate** is also the same concept as **Type II** error $\beta$ in **hypothesis testing**.
+> Indeed, there are a lot of concepts, and a lot of terminology, and a lot of relationships and equivalences, 
+> and it can indeed get very confusing very quickly if you let it!
+
 ### In Sample Versus Out of Sample
 
 Obviously we'd prefer for most predictions made by a model to be **True** rather than **False** with respect to the **confusion matrix** of the previous section. But here we have a second question to ask. Namely, for what data do we *REALLY* care about the predictions being **True** rather than **False**? And the answer is: we really only care about predictions for *new data since we don't need predictions for the data we already have.* This consideration was [discussed previously last week](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#performance-based-model-building) and is concerned with the notion of "in sample" versus "out of sample" **model performance**. Respectively, this refers to *data used to fit the model* (which we'd expect the model to be able to predict fairly well since it's already "seen" this data) and *new data not used to fit the model* (which present a much more interesting prediction proposition for the model since "it's being asked make predictions for new data it hasn't seen before").  
