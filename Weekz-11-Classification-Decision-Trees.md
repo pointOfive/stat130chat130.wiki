@@ -310,17 +310,263 @@ The process of **model fitting** for a **Decision Tree** is the determination of
 
 - This **model fitting** process actually just amounts to the "exhaustive" search of every possible **decision rule** that could be added to an existing **Decision Tree**, and then constructing the **Decision Tree** by adding the identified "optimal" **rule** to sequentially "grow" the **Decision Tree**. 
 - The "sequentially optimal" nature of this **Decision Tree** construction process makes this **model fitting** process a so-called "greedy search algorithm", where the meaning of "optimality" must be defined according to some "arbitrary" criterion.
-- In the case of **regression** the "arbitrary" criterion determining "optimality" is typically **mean squared error** (which is just an ever-so-slight reformulation of $R^2$) along with a so-called **complexity penalty** or **stopping rule** (which we shall discuss later).
+- In the case of **regression** the "arbitrary" criterion determining "optimality" is typically **mean squared error** (which is just an ever-so-slight reformulation of $R^2$) along with a so-called **complexity penalty** or **stopping rule** (which we shall discuss soon).
 
 $$R^2 = \frac{\sum_{i}(y_{i}-\hat y_{i})^{2}}{\sum_{i}(y_{i}-{\bar {y}})^{2}} \quad \quad MSE = \frac{\sum_{i}(y_{i}-\hat y_{i})^{2}}{n}$$
 
-- In the case of **classification** the "arbitrary" criterion determining "optimality" is typically **Gini impurity** or **entropy** again along with with a so-called **complexity penalty** or **stopping rule** (which again we shall discuss later).
+- In the case of **classification** the "arbitrary" criterion determining "optimality" is typically **Gini impurity** or **Shannon entropy** again along with with a so-called **complexity penalty** or **stopping rule** (which again we shall discuss soon).
 
 
 ### Model Complexity and Machine Learning
 
-The section up above *scikit-learn* versus *statsmodels*
+The [section above](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#scikit-learn-versus-statsmodels) comparing and contrasting `scikit-learn` and `statsmodels` 
+introduces the **Machine Learning** paradigm as a re-imagination of the domain of **classic statistical inference**. 
+In some senses **Machine Learning** extends **traditional statistical modeling**.
+- **Machine Learning** models *literally* extend statistical models with **regularization tuning parameters**
+- which in turn allows for greatly improved **out of sample predictive performance** over **traditional statistical modeling**.
+
+Of course, on the other hand, the adjusted focus towards **predictive performance** solely which **Machine Learning** pursues comes at a cost.  **Machine Learning** loses and does not offer an alternative path towards the characterization of statistical evidence regarding understanding of **parameters** for the purposes of **hypothesis testing** or **inference**.  And it's not the case that these tools have suddenly become obsolete through the conceptualizations of **Machine Learning**. Rather, what's really happening is that we can now understand that there exists a spectrum of data modeling, on one side of which lies "**interpretability**" of the "**linear model**" form, while on the other lies the pursuit of raw **predictive performance**.  
 
 Last week contrasted [Evidence-based Model Building](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#evidence-based-model-building) with [Performance-based Model Building](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#performance-based-model-building) and therefore arrived at an initial introduction to the topics of [Complexity, Multicollinearity, and Generalizability](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#complexity-multicollinearity-and-generalizability). We'll now return to illustrating and considering these concepts through the specific example of **Classification Decision Trees**. This allows us to concretely examine the perspective of **Machine Learning** which views **predictive performance** through the lens of **Model Complexity**. 
- 
 
+It's not unusual to mistake **Decision Trees** for a simple model when they're first encountered.
+But **Decision Trees** are in fact **incredibly complex** models.
+Have a look at the **Decision Trees** produced by the following code for a data that's trying to predict
+the genre of a newspaper article. If the increasing scale alone of the number of **decision rules**
+of the increasingly "deep" **Decision Trees** doesn't along convince you, have a look at the **out of sample accuracy metric**
+of the predictive performance of these models and you'll see that **Decision Trees** can quickly become 
+super **overfit** to the data they're trained on, demonstrating the utterly **incredible complexity** potential of the **Decision Tree** models. 
+
+```python
+from sklearn.datasets import fetch_20newsgroups_vectorized
+newsgroups_vectorized = fetch_20newsgroups_vectorized(subset='train')
+newsgroups_vectorized_test = fetch_20newsgroups_vectorized(subset='test')
+
+for depth in np.logspace(1, 5, num=5, base=2, dtype=int):
+    newsboys = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    newsboys.fit(X=newsgroups_vectorized.data, 
+                 y=newsgroups_vectorized.target)
+
+    plt.figure(figsize=(12, 4), dpi=200)
+    plot_tree(newsboys, feature_names=newsgroups_vectorized.feature_names.tolist(), 
+              class_names=newsgroups_vectorized.target_names, 
+              filled=True, rounded=True)
+    plt.title("Decision Tree (Depth = "+str(depth)+")")
+    plt.show()
+
+    print("In sample accuracy",
+      (newsboys.predict(newsgroups_vectorized.data)==newsgroups_vectorized.target).sum()/len(newsgroups_vectorized.target),
+      "\nOut of sample accuracy",
+      (newsboys.predict(newsgroups_vectorized_test.data)==newsgroups_vectorized_test.target).sum()/len(newsgroups_vectorized_test.target))
+```
+
+This example of **Decision Trees** *perfectly illustrates* what the idea of **Machine Learning** is. 
+**Machine Learning** introduces models which can be made **incredibly complex** such as **Decision Trees**
+and then uses **regularization tuning parameters** to determine what the appropriate **complexity** of the model 
+should be for a given dataset to all the **predictive performance** of the model to **generalize** to the 
+**out of sample** context. In the example here, the **regularization tuning parameter** used is the 
+`max_depth` of the constructed **Decision Tree**, but other alternative **regularization tuning parameter** 
+options for **Decision Trees** are
+
+- `min_samples_split`
+- `min_samples_leaf`
+- `min_weight_fraction_leaf`
+- `max_features`
+- `max_leaf_nodes`
+- `min_impurity_decrease`
+
+and
+
+- `ccp_alpha`
+
+The meaning of these **regularization tuning parameters** can be examined by 
+looking at the documentation provided when `DecisionTreeClassifier?` is run. 
+But what can be said in general of the 
+first group of **regularization tuning parameters** is that they are all so-called **stopping rules**
+meaning that they specify hard constraints which limit the model fitting process. 
+On the other hand, the `ccp_alpha` is a slightly different kind of 
+**regularization tuning parameter** in that it measures the **complexity** of a fitted **Decision Tree**
+and then chooses a final **Decision Tree** as a tradeoff between this **complexity** and the 
+**in sample predictive performance** of the **Decision Tree**.
+
+> The `ccp_alpha` **regularization tuning parameter** is described as follows:
+>
+> - Complexity parameter used for Minimal Cost-Complexity Pruning. The
+>   subtree with the largest cost complexity that is smaller than
+>   `ccp_alpha` will be chosen. By default, no pruning is performed. See
+>   "minimal_cost_complexity_pruning" for details.
+
+A **regularization tuning parameter** like `ccp_alpha` which adds a **model complexity penalization** 
+to **in sample predictive performance** represents a very typical **Machine Learning** strategy.
+In this strategy a spectrum of models with different **in sample predictive performances** can be considered
+by "dialing in" to *different* **model complexities** based on a **model complexity penalization** choice.
+All these models can then be test on **out of sample predictive performance** and the "best" model can then be chosen.
+
+The basic idea of choosing "the best model" by testing the **out of sample predictive performance**
+using a **test dataset** if of course though the fundamental methodology used by **Machine Learning**
+to identify "optimal" **predictive performance**. In the example above, of the choices available, 
+it seems the tree depth of `8` offers good **generalizability** of **predictive performance**
+with a **training accuracy** of ~28% compared to a **testing accuracy** of ~26%.  
+The **generalizability** of **predictive performance** greatly deteriorates from there. 
+However, even without the consistent **generalizability** of **predictive performance**,
+the the tree depth of `32` is able to achieve ~45% accuracy.
+So in terms of raw **predictive performance**, it seems the "deeper" **Decision Tree** model
+may still be preferred. 
+
+**Machine Learning** does a little bit more than this tough.
+**Machine Learning** is the introduction of the idea that *algorithms* can be used 
+to create data prediction models.  Here's an idea call **Random Forests**: 
+make hundreds of different **Decision Trees** using **bootstrapped samples**
+and then *average* the predictions from all the **Decision Trees**. Here's the 
+performance that an "algorithmic" model like this can provide. 
+Spoiler: no **linear model** can *even get close* to matching the **predictive performance** of **Random Forests**. 
+
+```python
+from sklearn.ensemble import RandomForestClassifier
+
+# Fit 1000 Decision Trees with a max depth of 16 and use their average predictions
+rfc = RandomForestClassifier(n_estimators=1000, max_depth=16, random_state=1)
+rfc.fit(X=newsgroups_vectorized.data, 
+        y=newsgroups_vectorized.target)
+
+print("In sample accuracy",
+      (rfc.predict(newsgroups_vectorized.data)==newsgroups_vectorized.target).sum()/len(newsgroups_vectorized.target),
+      "\nOut of sample accuracy",
+      (rfc.predict(newsgroups_vectorized_test.data)==newsgroups_vectorized_test.target).sum()/len(newsgroups_vectorized_test.target))
+```
+
+
+### Prediction
+
+While not directly emphasized so far, the `.predict(X)` **method** of a **fitted model**
+has started to make an appearance in the context of **Machine Learning**. 
+In the contexts of **Multiple Linear Regression** and **Logistic Regression**
+the focus of *prediction* is always on the **linear form** of the model since this defines the *predictions*.
+However, it has always been possible to make predictions from these models using 
+their `.predict(X)` **methods** once the models have been **fit**. 
+
+```python
+import statsmodels.api as sm
+# using this above for convenience of 
+# demonstration rather than the usual
+# import statsmodels.formula.api as smf
+
+MLR_fit.predict(cancer_df)
+
+X = (cancer_df-cancer_df.mean())/cancer_df.std()
+y = cancer_data.target
+LR_fit = sm.Logit(exog=X, endog=y).fit()
+display(LR_fit.summary())
+LR_fit.predict(X)
+```
+
+These of course show **in sample training prediction** so these two demonstrations are not concerned with
+**out of sample predictive performance** in their current forms.
+Rather, they are simply making the predictions of the **linear forms** of their models.
+Well, at least the **Multiple Linear Regression** model is.
+The **Logistic Regression** model, as you might remember, is wrapped around a **linear model form** 
+but then this needs to get transformed into a **probability prediction** (and that's what the so-called **inverse logit**
+transformation of the so-called **log-odds** of the **linear form** of the **Logistic Regression** model does). 
+In the case of **Logistic Regression** then, if we want to visualize the predictions in terms of its **probability predictions**,
+then we need to `.predict(X)` **method** of the **fitted Logistic Regression model**. Otherwise, 
+it's a bit too advanced for us at the moment to try to figure out how we need to transform the **fitted linear form** of the **Logistic Regression model** to get its **probability predictions**. 
+
+Both `sklearn` and `statmodels` **fitted model** objects have `.predict(X)` **methods**. 
+So indeed, as we have already seen, the **Decision Tree** and **Random Forest** models encountered above likewise have  `.predict(X)` **methods**. Examples are given below for completeness, but here note that these are the **predictions** for **out of sample** 
+data in the manner prescribed by **Machine Learning**. 
+
+And there is one more important and interesting thing to note. 
+The predictions for **Logistic Regression** above were noted as being, and can be seen to be **probabilities** 
+(although in the example above *most* of the probabilities are close to 0 and 1). 
+But the predictions below are integers, 0 and 1 for `clf`, and integers representing 
+newspaper articles in the case of the latter two (`newsboys` and `rfc`) **classification models**. 
+
+```python
+clf.predict(cancer_df.iloc[testing_indices, :])
+newsboys.predict(newsgroups_vectorized_test.data)
+rfc.predict(newsgroups_vectorized_test.data)
+```
+
+We can actually ALSO get **probability predictions from these `sklearn` models, too, as follows. 
+
+```python
+clf.predict_proba(cancer_df.iloc[testing_indices, :])
+newsboys.predict_proba(newsgroups_vectorized_test.data)
+rfc.predict_proba(newsgroups_vectorized_test.data)
+```
+
+
+#### ROC curves
+
+We have previously seen **confusion matrices** which are based on the 
+classes of **TP**, **TN**, **FP**, and **FN**. But what constitutes a "positive" versus a "negative" prediction? 
+Since **binary classification** predicts 0's and 1's (or *negatives* and *positives*),
+and since the output of **binary classification models** (such as **Logistic Regression**, **Binary Classification Decision Trees**, and **Binary Classification Random Forests**) are **probabilities**, it's very natural to predict 0 if the probability is less than
+0.5 and to predict 1 if the probability is greater than 0.5.
+But this threshold is **arbitrary**. 
+Here's a question. How does the **sensitivity** and **specificity** of a prediction change if we change the **threshold**?
+
+- If we *increase* the **threshold** then we'll make fewer *positive** predictions so **sensitivity** must *decrease* and **specificity** must *increase*
+- If we *decrease* the **threshold** then we'll make more *positive** predictions so **sensitivity** must *increase* and **specificity** must *decrease*
+
+Here's how this effect looks if we predict the 16th news article genre in the data we've most recently considered. 
+Hover over the curve to see how the **sensitivity** and **specificity** change as a function of the **threshold**.
+And remember, the **threshold** is what determines if the model chooses to predict a 0 or 1.
+If the **probability prediction** is greater than the **threshold** then the model predicts a 1, otherwise it predicts a 0.
+
+```python
+from sklearn.metrics import roc_curve, roc_auc_score
+
+# fpr: 1-specificity
+# tpr: sensitivity
+fpr, tpr, thresholds = roc_curve((newsgroups_vectorized_test.target==15).astype(int), 
+                                 rfc.predict_proba(newsgroups_vectorized_test.data)[:,15])
+roc_df = pd.DataFrame({'False Positive Rate': fpr, 'True Positive Rate': tpr,
+                       'Threshold': thresholds})
+# Compute AUC score
+auc_score = roc_auc_score((newsgroups_vectorized_test.target==15).astype(int), 
+                          rfc.predict_proba(newsgroups_vectorized_test.data)[:,15])
+
+fig = px.area(roc_df, x='False Positive Rate', y='True Positive Rate',
+              title=f"ROC Curve (AUC = {auc_score:.2f})",
+              labels={'False Positive Rate': 'One minus Specificity', 
+              'True Positive Rate': 'Sensitivity'},
+              hover_data={'Threshold': ':.3f'})
+
+# Add diagonal line (random model)
+fig.add_shape(type='line', x0=0, y0=0, x1=1, y1=1, 
+              line=dict(dash='dash', color='gray'))
+
+fig.update_layout(title_x=0.5)  # Center the title
+fig.show()
+```
+
+
+#### Partial Dependency Plots
+
+Even though many **Machine Learning** models don't have **linear forms**
+and they make their predictions in other "algorithmic" ways, we can still see the relationship
+between **outcomes** and **predictor variables** through so-called **Partial Dependency Plots**.
+Here are examples for the news dataset that we've been demonstrating things with.
+
+```python
+from sklearn.inspection import PartialDependenceDisplay
+# https://scikit-learn.org/stable/modules/partial_dependence.html#pdps-for-multi-class-classification
+X = newsgroups_vectorized_test.data.toarray()[np.random.choice(np.arange(7532,dtype=int), size=100, replace=False),:]
+x = 89362  # np.argmin((newsgroups_vectorized_test.data.toarray()==0).sum(axis=0))
+           # np.argmax(rfc.feature_importances_)
+#px.scatter(pd.DataFrame({'fi': rfc.feature_importances_,
+#                         '!0': (newsgroups_vectorized_test.data.toarray()!=0).sum(axis=0),
+#                         'ix': np.arange(len(rfc.feature_importances_))}),
+#           x='fi', y='!0', hover_data={'ix': ':.1f'})
+    
+X = X[X[:,x]!=0, :]
+
+fig,ax = plt.subplots(4,5, figsize=(12,8))
+ax = ax.flatten()
+for i in range(20):
+    PartialDependenceDisplay.from_estimator(rfc, X, (x,), target=i, ax=ax[i])
+
+fig.tight_layout()
+plt.show()
+```
