@@ -10,7 +10,7 @@
     1. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
 4. [In Sample versus Out of Sample](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#in-sample-versus-out-of-sample)
 
-**Tutorial/Homework/Lecture Extensions**
+**Tutorial/Homework Extensions/New Topics for Lecture**
 
 These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
 
@@ -20,17 +20,13 @@ These are topics introduced in the lecture that build upon the tutorial/homework
     1. [ROC curves](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#roc-curves)
     2. [Partial Dependency Plots](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#partial-dependency-plots)
 
-**Lecture: New Topics**
-
-1. Let's see...
-
 
 **Out of scope:**
 
-1. Material covered in future weeks
-2. Anything not substantively addressed above...
-3. ...the deep mathematical details condition numbers, variance inflation factors, K-Folds Cross-Validation...
-4. ...the actual deep details of log odds, link functions, generalized linear models...
+1. Additional **classification metrics** and additional considerations around **confusion matrices** beyond those discussed above [previously, "Material covered in future weeks"]
+2. Deeper details of **Decision Tree** and **Random Forest** construction (**model fitting**) processes [previously, "Anything not substantively addressed above"]
+3. ...the actual deep details of log odds, link functions, generalized linear models, and now **multi-class classification** since we can instead just use `.predict()` and we now know about `predict_proba()`...
+4. ...other **Machine Learning** models and the rest of `scikit-learn`, e.g., K-Folds Cross-Validation and **model complexity regularization tuning** with `sklearn.model_selection.GridSearchCV`, etc.
 
 
 
