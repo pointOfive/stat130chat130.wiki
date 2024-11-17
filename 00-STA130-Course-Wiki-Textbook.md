@@ -49,7 +49,7 @@ ___ ii. [statistic calculation functions](https://github.com/pointOfive/stat130c
 
 ## Week 02 Coding and Probability
 
-> Chance is simple and use AI ChatBots to make coding and understand code simple
+> Chance is intuitive and use AI ChatBots<br> to make coding and understanding code easier
 
 **Tutorial/Homework: Topic**
 
@@ -89,6 +89,9 @@ ___ ii. [statistic calculation functions](https://github.com/pointOfive/stat130c
 
 
 ## Week 03 Data Visualization
+
+> Populations and Sampling and more interesting EDA  
+> by making figures with AI ChatBots 
 
 **Tutorial/Homework: Topics**
 
@@ -133,6 +136,9 @@ This section introduces new concepts that are not covered in the tutorial/homewo
 
 ## Week 04 Bootstrapping
 
+> Confidence Intervals and Statistical Inference  
+> (as opposed to just Estimation) using Sampling Distributions
+
 **Tutorial/Homework: Topic**
 
 1. [Simulation](https://github.com/pointOfive/stat130chat130/wiki/week-04-Bootstrapping#Simulation) (with `for` loops and `from scipy import stats`)
@@ -163,6 +169,8 @@ This section introduces new concepts that are not covered in the tutorial/homewo
 
 
 ## Week 05 Hypothesis Testing
+
+> P-values And How To Use And Not Use Them
 
 **Tutorial/Homework: Topics**
 
@@ -197,6 +205,8 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 
 ## Week 7ate9 Simple Linear Regression
+
+> Normal Distributions gettin' jiggy wit it
 
 **LEC 1 New Topics**
 
@@ -235,6 +245,8 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 
 ## Weeks 10 Multiple Linear Regression
 
+> ~~Normal Distributions~~ Now REGRESSION'S gettin' jiggy wit it
+
 **Tutorial/Homework: Topics**
 
 1. [Multiple Linear Regression](https://github.com/pointOfive/stat130chat130/wiki/Weekz-10-Multiple-Linear-Regression#multiple-linear-regression)
@@ -265,6 +277,8 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 4. ...the actual deep details of log odds, link functions, generalized linear models...
 
 Weekz 11 Classification Decision Trees
+
+> Machine Learning
 
 **Tutorial/Homework: Topics**
 
