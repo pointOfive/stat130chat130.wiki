@@ -12,6 +12,8 @@ This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/
 
 ## Week 01 Data Summarization
 
+> Simple numerical summaries and AI ChatBots are Very Good (at some things)
+
 **Tutorial/Homework: Topics**
 
 1. importing libraries... like [_pandas_](https://github.com/pointOfive/stat130chat130/wiki/week-01-Data-Summarization#import)
