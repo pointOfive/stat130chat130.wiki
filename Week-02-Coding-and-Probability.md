@@ -1,4 +1,4 @@
-# Chance is simple and use AI ChatBots<br> to make coding and understand code simple
+# Chance is intuitive and use AI ChatBots<br> to make coding and understanding code easier
 
 **Tutorial/Homework: Topic**
 
