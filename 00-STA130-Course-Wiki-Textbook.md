@@ -12,8 +12,7 @@ This is the course [wiki-textbook](https://github.com/pointOfive/stat130chat130/
 
 ## Week 01 Data Summarization
 
-> Simple exploratory data analysis (EDA)
-> 
+> Simple exploratory data analysis (EDA)  
 > and AI ChatBots are Very Good (at some things)
 
 **Tutorial/Homework: Topics**
@@ -49,6 +48,8 @@ ___ ii. [statistic calculation functions](https://github.com/pointOfive/stat130c
 
 
 ## Week 02 Coding and Probability
+
+> Chance is simple and use AI ChatBots to make coding and understand code simple
 
 **Tutorial/Homework: Topic**
 
