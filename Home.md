@@ -2,7 +2,7 @@ Click the [00 STA130 Course Wiki-Textbook](https://github.com/pointOfive/stat130
 
 To get an **STA130 Custom NBLM ChatBot** (which allows you to interact to interact with a ChatBot that wants to answer ALL your questions as if they could be answered based on the STA130 wiki-textbook, TUT, LEC, and HW materials) download the MarkDown conversions of course documents stored at https://github.com/pointOfive/chat130 and upload them as markdown files (adding new files each week) into a notebook on https://notebooklm.google/.
 
-(Click this video for the super easy "how to build" demo)
+(Click this video thumbnail for the super easy "how to build" demo)
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/yQNkrVq-iIY/0.jpg)](http://www.youtube.com/watch?v=yQNkrVq-iIY)
 
 - This requires a google account, but you can connect your UofT email to a google account as described [here](https://support.google.com/accounts/answer/27441?hl=en#:~:text=You%20don't%20need%20to,address%20to%20create%20one%20instead.&text=More-,Go%20to%20the%20Google%20Account%20Sign%20In,Tap%20Create%20account.) if you prefer
