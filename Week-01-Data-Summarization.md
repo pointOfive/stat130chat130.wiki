@@ -1,4 +1,4 @@
-# Simple data summaries and AI ChatBots are Very Good (at some things)
+# Simple exploratory data analysis (EDA) and AI ChatBots are Very Good (at some things)
 
 **Tutorial/Homework: Topics**
 
