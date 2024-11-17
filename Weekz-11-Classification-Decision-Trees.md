@@ -218,7 +218,7 @@ $$\text{Precision} = \frac{TP}{TP + FP}$$
 which **Sensitivity** (i.e., **Recall**) versus **Specificity**.  And **Sensitivity** and **Recall** are also called the
 > **True Positive Rate** whereas **Specificity** is called the **True Negative Rate**. 
 > The **False Positive Rate** is 1-**True Negative Rate** (or 1- **Specificity**)
-> and the **False Negative Rate** 1-**True Positive Rate** (or 1- **Sensitivity** or (or 1- **Recall**)).
+> and the **False Negative Rate** is 1-**True Positive Rate** (or 1- **Sensitivity** or (or 1- **Recall**)).
 > The **False Positive Rate** is also the same concept as **Type I** error $\alpha$ in **hypothesis testing**
 > while the **False Negative Rate** is also the same concept as **Type II** error $\beta$ in **hypothesis testing**.
 > Indeed, there are a lot of concepts, and a lot of terminology, and a lot of relationships and equivalences, 
