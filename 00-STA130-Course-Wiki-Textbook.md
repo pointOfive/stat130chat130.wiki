@@ -228,7 +228,7 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 4. ...such as the mathematical formulas correlation, but just noting that they sort of just look like formulas for variance...
 
 
-## Week 10 Multiple Linear Regression
+## Weeks 10 Multiple Linear Regression
 
 **Tutorial/Homework: Topics**
 
@@ -259,3 +259,32 @@ These are topics introduced in the lecture that build upon the tutorial/homework
 3. ...the deep mathematical details condition numbers, variance inflation factors, K-Folds Cross-Validation...
 4. ...the actual deep details of log odds, link functions, generalized linear models...
 
+Weekz 11 Classification Decision Trees
+
+**Tutorial/Homework: Topics**
+
+1. [Classification Decision Trees](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-decision-trees)
+    1. [Classification versus Regression](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#classification-versus-regression) 
+2. [`scikit-learn` versus `statsmodels`](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#scikit-learn-versus-statsmodels)
+    1. [Feature Importances](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#feature-importances)
+3. [Confusion Matrices](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#confusion-matrices)
+    1. [Metrics](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#metrics)
+4. [In Sample versus Out of Sample](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#in-sample-versus-out-of-sample)
+
+**Tutorial/Homework Extensions/New Topics for Lecture**
+
+These are topics introduced in the lecture that build upon the tutorial/homework topics discussed above
+
+1. [Model Fitting: Decision Trees Construction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-fitting-decision-trees-construction) 
+2. [Model Complexity and Machine Learning](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#model-complexity-and-machine-learning)
+3. [Prediction](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#prediction)
+    1. [ROC curves](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#roc-curves)
+    2. [Partial Dependency Plots](https://github.com/pointOfive/stat130chat130/wiki/weekz-11-classification-decision-trees#partial-dependency-plots)
+
+
+**Out of scope:**
+
+1. Additional **classification metrics** and additional considerations around **confusion matrices** beyond those discussed above [previously, "Material covered in future weeks"]
+2. Deeper details of **Decision Tree** and **Random Forest** construction (**model fitting**) processes [previously, "Anything not substantively addressed above"]
+3. ...the actual deep details of log odds, link functions, generalized linear models, and now **multi-class classification** since we can instead just use `.predict()` and we now know about `predict_proba()`...
+4. ...other **Machine Learning** models and the rest of `scikit-learn`, e.g., K-Folds Cross-Validation and **model complexity regularization tuning** with `sklearn.model_selection.GridSearchCV`, etc.
