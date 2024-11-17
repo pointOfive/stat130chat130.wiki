@@ -1,4 +1,4 @@
-# Populations and Sampling and making figures with chat
+# Populations and Sampling and more interesting EDA by making figures with AI ChatBots 
 
 **Tutorial/Homework: Topics**
 
