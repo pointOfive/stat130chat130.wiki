@@ -65,7 +65,7 @@ This latter "quadratic" specification allows the model to fit (quadratic) parabo
 
 When a **predictor variable** is **categorical** it can be represented by $K-1$ **binary indicator variables**.
 
-$$Y_i = \beta_0 + \beta_2 1_{[\textrm{some{ }group{ }2}]}(k_i}) + \beta_2 1_{[\textrm{some{ }group{ }3}]}(k_i}) + \cdots + \beta_K 1_{[\textrm{some{ }group{ }K}]}(k_i})  + \epsilon_i$$
+$$Y_i = \beta_0 + \beta_2 1_{[\textrm{some{ }group{ }2}]}({k_i}) + \beta_2 1_{[\textrm{some{ }group{ }3}]}({k_i}) + \cdots + \beta_K 1_{[\textrm{some{ }group{ }K}]}({k_i})  + \epsilon_i$$
 
 The reason for only needing $K-1$ **binary indicator variables** is that the **coefficients** of **binary indicator variables** (as you will recall) define so-called **contrast** (differences) between two groups. And in the case of a **categorical predictor variable**, this **contrast** will be relative to the so-called **baseline** group.  In the specification above this has been chosen to be "some group 1", but obviously the group index names here mean arbitrary group could be the **baseline** group and then all other group **coefficients** will provide "offets" relative to that. 
 
