@@ -53,7 +53,7 @@ $$Y_i = \beta_0 + \beta_1 x_{i} + \beta_2 1_{[\textrm{some{ }group{ }1}]}(k_i}) 
 
 It is also possible to have **interactions** between two different **continuous predictor variables** 
 
-$$Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \beta_3 x_{2i}\times\beta_3 x_{2i} + \epsilon_i$$
+$$Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \beta_3 x_{2i}\times\beta_3 x_{2i} + \epsilon_{i}$$
 
 or even for the *same*  **continuous predictor variable** with *itself*!
 
