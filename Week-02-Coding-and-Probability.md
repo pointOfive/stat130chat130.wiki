@@ -73,7 +73,7 @@ The use of **dictionaries** to rename the columns of `pandas DataFrame objects` 
 "[What are _pd.DataFrame objects_?](week-02-Coding#what-are-pddataframe-objects)" section below.
 
 
-### _np.arary_
+### _np.array_
 
 NumPy is a `Python` library that contains the most efficient versions of standard numerical routines.
 For example, a NumPy `np.array` is preferred over a list for its speed and functionality in numerical tasks.
